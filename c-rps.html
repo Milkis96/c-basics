@@ -141,279 +141,293 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .hands{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .hand{width:72px;height:72px;border-radius:14px;background:var(--surface);border:3px solid var(--accent);display:grid;place-items:center;font-size:34px;line-height:1}
 .hand small{display:block;font-size:12px;font-family:var(--font-mono);color:var(--muted)}
-.vs{font-family:var(--font-head);font-size:22px;color:var(--muted)}
-.pick{display:flex;gap:8px;flex-wrap:wrap}
-.pick button{font-size:16px}
-.out{white-space:pre-wrap;word-break:break-all;min-height:9.5em;font-size:15px;line-height:1.6}
-.board{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.board .ac small{font-size:12.5px;color:var(--muted)}
-.lab select{max-width:100%;font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
-.lab .chk{display:flex;gap:6px;align-items:center;font-weight:600;font-size:15px;min-width:0}
-.lab-note.warn{color:var(--bad);font-weight:600}
+.step{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 16px;margin:16px 0}
+.step h3{margin-top:0}
+.step .todo{font-weight:700}
+.think{background:var(--tag-soft);border-radius:10px;padding:10px 14px;margin:10px 0}
+.think>b{display:block;font-size:14px;color:var(--muted)}
+.think ul{margin:4px 0 0;padding-left:20px}
 .judge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:420px;font-size:14px;text-align:center}
-.judge div{padding:6px 2px;border-radius:8px;background:var(--bg)}
+.judge>div,.judge>button{padding:6px 2px;border-radius:8px;background:var(--bg);min-width:0;font-size:14px}
 .judge .h{font-weight:700;background:var(--accent-soft)}
 .judge .w{background:var(--ok-soft);color:var(--ok);font-weight:700}
 .judge .l{background:var(--bad-soft);color:var(--bad);font-weight:700}
+.judge button{border:2px solid var(--line);font-weight:700;color:var(--fg)}
+.judge button.ok{border-color:var(--ok)}
+.judge button.no{border-color:var(--bad);background:var(--bad-soft)}
+.judge .hit{outline:3px solid var(--tag);outline-offset:-1px}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.out{white-space:pre-wrap;word-break:break-all;min-height:4.8em;font-size:15px;line-height:1.6}
+.lab select{max-width:100%;font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.lab .tr-code{border-radius:10px}
+.lab .tr-line.on{background:rgba(245,198,74,.22)}
+.lab .tr-line.chk{background:rgba(140,194,240,.10)}
+.sample{white-space:pre-wrap;word-break:break-all;font-size:15px}
 </style>
 
 <div class="wrap">
 <header>
   <div class="crumb">1개월차 · 4주차 · C언어 실습</div>
-  <h1>가위바위보 게임<span class="sub">배운 걸 모아 컴퓨터와 대결</span></h1>
-  <p class="lead">입력, 랜덤, 조건문, 반복문, 배열, 함수. 지금까지 배운 걸 모두 써서 진짜로 돌아가는 게임을 만들어요. 게임 1에서 한 판을 만들고, 게임 2에서 여러 판과 점수까지 다듬어요.</p>
+  <h1>가위바위보 게임<span class="sub">처음부터 직접 만들어 보기</span></h1>
+  <p class="lead">이번에는 코드를 보고 따라 치지 않아요. 빈 화면에서 시작해서, 한 단계씩 생각하며 직접 만들어요. 함수도 배열도 없이 <b>if만으로</b> 먼저 완성하고, 다 되면 더 짧게 줄여 봐요.</p>
 </header>
 
 <div class="hero" aria-label="가위, 바위, 보"><div class="hands"><span class="hand">✌️<small>0</small></span><span class="hand">✊<small>1</small></span><span class="hand">✋<small>2</small></span></div></div>
 
 <nav class="steps" aria-label="학습 단계">
-  <a href="#s1"><b>1</b>어떤 게임?</a><a href="#s2"><b>2</b>필요한 재료</a><a href="#s3"><b>3</b>게임 1: 한 판</a><a href="#s4"><b>4</b>게임 2: 다듬기</a><a href="#s5"><b>5</b>직접 해 보기</a><a href="#s6"><b>6</b>문제 풀기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>다음에 배울 것</a>
+  <a href="#s1"><b>1</b>무엇을 만들까?</a><a href="#s2"><b>2</b>1단계: 보여 주기</a><a href="#s3"><b>3</b>2단계: 9가지 판정</a><a href="#s4"><b>4</b>3단계: 줄이기</a><a href="#s5"><b>5</b>4단계: 2차원 배열</a><a href="#s6"><b>6</b>비교해 보기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>더 해 보기</a>
 </nav>
 
 <section id="s1">
-  <h2><span class="n">1</span>어떤 게임?</h2>
-  <div class="key">가위·바위·보를 숫자 0, 1, 2로 바꿔서 비교해요.<small>컴퓨터는 글자보다 숫자를 비교하기 쉬워요. 가위 = 0, 바위 = 1, 보 = 2로 정해요.</small></div>
-  <p>내가 숫자를 입력하고, 컴퓨터는 랜덤으로 0~2 중 하나를 골라요. 둘을 비교해서 이김, 짐, 비김을 알려 주면 끝이에요. 아래 표에서 가로줄이 나, 세로줄이 컴퓨터예요.</p>
-  <div class="judge" aria-label="승부 표">
-    <div class="h">나 \ 컴</div><div class="h">가위 0</div><div class="h">바위 1</div><div class="h">보 2</div>
-    <div class="h">가위 0</div><div>비김</div><div class="l">짐</div><div class="w">이김</div>
-    <div class="h">바위 1</div><div class="w">이김</div><div>비김</div><div class="l">짐</div>
-    <div class="h">보 2</div><div class="l">짐</div><div class="w">이김</div><div>비김</div>
+  <h2><span class="n">1</span>무엇을 만들까?</h2>
+  <div class="key">다 만들면 이렇게 돌아가요.<small>내가 숫자로 내고, 컴퓨터는 랜덤으로 내고, 누가 이겼는지 알려 줘요.</small></div>
+  <div class="screen sample">가위(0) 바위(1) 보(2) 중 하나를 내세요: 1
+나: 바위
+컴퓨터: 가위
+이겼어요!</div>
+  <p>컴퓨터는 "가위"라는 글자보다 숫자를 비교하기가 쉬워요. 그래서 먼저 약속을 정해요.</p>
+  <div class="cards">
+    <div class="card"><span class="t">0</span><span class="w">가위 ✌️</span></div>
+    <div class="card"><span class="t">1</span><span class="w">바위 ✊</span></div>
+    <div class="card"><span class="t">2</span><span class="w">보 ✋</span></div>
   </div>
+  <div class="think"><b>만들기 전에 생각해 보기</b>이 게임은 어떤 순서로 일을 해야 할까요? 종이에 순서를 적어 본 다음 아래를 열어 보세요.</div>
+  <details><summary>순서 보기</summary><div class="ans"><p>① 내가 낼 것을 입력받기 → ② 컴퓨터가 낼 것을 랜덤으로 고르기 → ③ 둘이 낸 것을 글자로 보여 주기 → ④ 이김·짐·비김 판정하기</p><p>①~③이 1단계, ④가 2단계예요. 한 번에 다 짜지 말고, 한 단계 만들 때마다 <b>실행해서 확인</b>하고 넘어가요.</p></div></details>
 </section>
 
 <section id="s2">
-  <h2><span class="n">2</span>필요한 재료</h2>
-  <div class="cards">
-    <div class="card"><span class="t">scanf_s</span><span class="w">입력</span><span class="e">내가 낸 것(0, 1, 2)을 받아요</span></div>
-    <div class="card"><span class="t">rand() % 3</span><span class="w">랜덤</span><span class="e">컴퓨터가 낼 것을 골라요</span></div>
-    <div class="card"><span class="t">if / else if</span><span class="w">조건문</span><span class="e">이김·짐·비김을 갈라요</span></div>
-    <div class="card"><span class="t">while</span><span class="w">반복문</span><span class="e">그만할 때까지 계속 해요 (게임 2)</span></div>
-    <div class="card"><span class="t">int score[3]</span><span class="w">배열</span><span class="e">비김·이김·짐 횟수를 한 번에 세요 (게임 2)</span></div>
-    <div class="card"><span class="t">judge()</span><span class="w">함수</span><span class="e">승부 판정을 한곳에 모아요 (게임 2)</span></div>
+  <h2><span class="n">2</span>1단계: 입력받고 보여 주기</h2>
+
+  <div class="step"><h3>1-1. 준비하기</h3>
+    <p class="todo">할 일: 빈 main을 만들고, 랜덤을 쓸 준비를 해요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>printf, scanf_s, rand, srand, time을 쓰려면 어떤 #include가 필요할까요?</li><li>srand는 어디에, 몇 번 써야 할까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><a href="c-random.html">랜덤</a> 시간에 쓴 세 줄을 떠올려요. srand는 main 맨 앞에서 딱 한 번이에요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+int main(void) {
+    srand((unsigned)time(NULL));
+
+    return 0;
+}</pre></div></details>
+  </div>
+
+  <div class="step"><h3>1-2. 내가 낼 것 입력받기</h3>
+    <p class="todo">할 일: "가위(0) 바위(1) 보(2) 중 하나를 내세요: "를 보여 주고 숫자를 입력받아요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>입력받은 숫자는 어디에 넣어 둘까요? 변수 이름은 뭐가 좋을까요?</li><li>scanf_s에서 변수 앞에 꼭 붙이는 기호는?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><code class="i">int me;</code>를 만들고 <a href="c-io.html">입/출력</a>에서 배운 <code class="i">scanf_s("%d", &amp;변수);</code>를 써요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code">int me;
+printf("가위(0) 바위(1) 보(2) 중 하나를 내세요: ");
+scanf_s("%d", &amp;me);</pre></div></details>
+  </div>
+
+  <div class="step"><h3>1-3. 컴퓨터가 낼 것 고르기</h3>
+    <p class="todo">할 일: 컴퓨터가 0, 1, 2 중 하나를 랜덤으로 골라 변수에 넣어요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>rand()로 0, 1, 2 세 가지만 나오게 하려면 무엇으로 나눈 나머지를 쓸까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><code class="i">rand() % 6</code>은 0~5였어요. 세 가지면?</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code">int com = rand() % 3;</pre></div></details>
+  </div>
+
+  <div class="step"><h3>1-4. 글자로 보여 주기</h3>
+    <p class="todo">할 일: me가 0이면 "나: 가위", 1이면 "나: 바위", 2면 "나: 보"를 출력해요. 컴퓨터도 똑같이 해요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>me가 될 수 있는 값은 몇 가지예요? 그러면 if는 몇 개가 필요할까요?</li><li>같은지 비교할 때 <code class="i">=</code>와 <code class="i">==</code> 중 어느 것을 쓸까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>세 가지라서 <code class="i">if</code> → <code class="i">else if</code> → <code class="i">else if</code>로 써요. 컴퓨터 쪽은 me를 com으로 바꿔서 한 번 더 써요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code">if (me == 0) printf("나: 가위\n");
+else if (me == 1) printf("나: 바위\n");
+else if (me == 2) printf("나: 보\n");
+
+if (com == 0) printf("컴퓨터: 가위\n");
+else if (com == 1) printf("컴퓨터: 바위\n");
+else if (com == 2) printf("컴퓨터: 보\n");</pre><p>여기까지 만들고 <b>꼭 실행해 보세요.</b> 0, 1, 2를 넣어 보고, 컴퓨터 것이 매번 바뀌는지 확인해요.</p></div></details>
   </div>
 </section>
 
 <section id="s3">
-  <h2><span class="n">3</span>게임 1: 한 판 하기</h2>
-  <p>먼저 딱 한 판만 하는 프로그램이에요. 맨 위에는 랜덤 시간에 배운 <code class="i">#include &lt;stdio.h&gt;</code>, <code class="i">&lt;stdlib.h&gt;</code>, <code class="i">&lt;time.h&gt;</code>를 넣어요. 내가 <b>바위(1)</b>를 내고 컴퓨터가 <b>가위(0)</b>를 냈다고 해 볼게요. "다음 줄 실행"을 눌러 한 줄씩 따라가 보세요.</p>
-  <div id="tracer"></div>
-  <p>비김은 <code class="i">me == com</code> 하나로 끝나요. 이기는 경우 3가지를 <code class="i">||</code>(또는)로 묶고, 나머지는 전부 짐이에요.</p>
+  <h2><span class="n">3</span>2단계: 승무패 9가지 다 적기</h2>
+  <p>나는 3가지, 컴퓨터도 3가지를 낼 수 있어요. 그러면 경우는 3 × 3 = <b>9가지</b>예요. 처음에는 꾀부리지 말고 9가지를 전부 적어요.</p>
+  <div class="step"><h3>2-1. 먼저 표부터 채워요</h3>
+    <p class="todo">할 일: 칸을 눌러 무 → 승 → 패를 골라요. 가로줄이 나, 세로줄이 컴퓨터예요.</p>
+    <div class="judge" id="fill" aria-label="승부 표 채우기">
+      <div class="h">나 \ 컴</div><div class="h">가위 0</div><div class="h">바위 1</div><div class="h">보 2</div>
+    </div>
+    <div class="lab-row" style="margin-top:10px"><button type="button" class="primary" id="fill-chk">채점하기</button><button type="button" id="fill-clr">다시 하기</button></div>
+    <p class="lab-note" id="fill-note" aria-live="polite">9칸을 다 채운 다음 채점해 보세요.</p>
+  </div>
+  <div class="step"><h3>2-2. 표를 그대로 코드로 옮기기</h3>
+    <p class="todo">할 일: 표의 한 칸 = if 한 줄이에요. 9칸을 9줄로 옮겨요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>"나는 가위이고 컴퓨터도 가위"처럼 조건 두 개가 <b>둘 다</b> 맞아야 할 때 어떤 연산자를 쓸까요?</li><li>첫 줄은 if, 나머지 8줄은 무엇으로 시작할까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>"그리고"는 <code class="i">&amp;&amp;</code>예요. 첫 줄은 이렇게 생겼어요.</p><pre class="code">if (me == 0 &amp;&amp; com == 0) printf("비겼어요\n");</pre></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code">if (me == 0 &amp;&amp; com == 0) printf("비겼어요\n");
+else if (me == 0 &amp;&amp; com == 1) printf("졌어요\n");
+else if (me == 0 &amp;&amp; com == 2) printf("이겼어요!\n");
+else if (me == 1 &amp;&amp; com == 0) printf("이겼어요!\n");
+else if (me == 1 &amp;&amp; com == 1) printf("비겼어요\n");
+else if (me == 1 &amp;&amp; com == 2) printf("졌어요\n");
+else if (me == 2 &amp;&amp; com == 0) printf("졌어요\n");
+else if (me == 2 &amp;&amp; com == 1) printf("이겼어요!\n");
+else if (me == 2 &amp;&amp; com == 2) printf("비겼어요\n");</pre><p>이걸로 게임이 <b>완성</b>이에요. 길지만 틀릴 일이 적고, 표와 한 줄씩 맞춰 보기 쉬워요.</p></div></details>
+  </div>
 </section>
 
 <section id="s4">
-  <h2><span class="n">4</span>게임 2: 배열과 함수로 다듬기</h2>
-  <p>게임 1은 한 판 하고 끝나요. 이번에는 <b>그만(-1)을 입력할 때까지</b> 계속하고, 마지막에 몇 승 몇 패인지 보여 줘요.</p>
-  <h3>승부 판정을 한 줄로</h3>
-  <p><code class="i">(me - com + 3) % 3</code>을 계산하면 결과가 딱 세 가지로 나와요. 1번 표와 맞춰 보세요.</p>
-  <div class="tablewrap"><table>
-    <thead><tr><th>(me - com + 3) % 3</th><th>뜻</th><th>예</th></tr></thead>
-    <tbody>
-      <tr><td class="m">0</td><td>비김</td><td class="m">바위 vs 바위: (1 - 1 + 3) % 3 = 0</td></tr>
-      <tr><td class="m">1</td><td>이김</td><td class="m">가위 vs 보: (0 - 2 + 3) % 3 = 1</td></tr>
-      <tr><td class="m">2</td><td>짐</td><td class="m">가위 vs 바위: (0 - 1 + 3) % 3 = 2</td></tr>
-    </tbody></table></div>
-  <p><b>+3</b>은 빼기 결과가 음수가 되는 걸 막아요. C에서 <code class="i">-2 % 3</code>은 1이 아니라 <b>-2</b>예요.</p>
-  <h3>전체 코드</h3>
-<pre class="code">#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;time.h&gt;
-
-// 0, 1, 2를 글자로 보여 주는 함수
-void printHand(int h) {
-    if (h == 0) printf("가위");
-    else if (h == 1) printf("바위");
-    else printf("보");
-}
-
-// 0: 비김, 1: 이김, 2: 짐
-int judge(int me, int com) {
-    return (me - com + 3) % 3;
-}
-
-int main(void) {
-    srand((unsigned)time(NULL));   // 씨앗은 딱 한 번
-    int score[3] = { 0 };          // [0] 비김, [1] 이김, [2] 짐
-
-    while (1) {
-        int me;
-        printf("가위(0) 바위(1) 보(2), 그만(-1): ");
-        scanf_s("%d", &amp;me);
-        if (me == -1) break;               // 반복문 빠져나가기
-        if (me &lt; 0 || me &gt; 2) {
-            printf("0, 1, 2 중에서 골라요\n");
-            continue;                      // 이번 판은 건너뛰기
-        }
-
-        int com = rand() % 3;
-        printf("나: ");
-        printHand(me);
-        printf("  컴퓨터: ");
-        printHand(com);
-        printf("\n");
-
-        int r = judge(me, com);
-        if (r == 0) printf("비겼어요\n");
-        else if (r == 1) printf("이겼어요!\n");
-        else printf("졌어요\n");
-        score[r]++;                        // 결과 번호 칸을 1 올리기
-    }
-    printf("%d승 %d패 %d무\n", score[1], score[2], score[0]);
-    return 0;
-}</pre>
-  <div class="cards">
-    <div class="card"><span class="t">printHand(h)</span><span class="w">글자로 보여 주기</span><span class="e">나와 컴퓨터 두 번 쓰니까 함수로 묶었어요</span></div>
-    <div class="card"><span class="t">judge(me, com)</span><span class="w">판정 함수</span><span class="e">0, 1, 2 중 하나를 돌려줘요</span></div>
-    <div class="card"><span class="t">score[r]++</span><span class="w">배열로 세기</span><span class="e">판정 결과가 곧 배열 칸 번호라 if 없이 세요</span></div>
+  <h2><span class="n">4</span>3단계: 무승부 → 승리 → 패배로 줄이기</h2>
+  <p>9줄을 다시 보면 같은 말이 여러 번 나와요. "비겼어요"가 3번, "이겼어요"가 3번, "졌어요"가 3번이에요.</p>
+  <div class="step"><h3>3-1. 비김을 한 줄로</h3>
+    <div class="think"><b>생각해 보기</b><ul><li>비기는 3칸(0과 0, 1과 1, 2와 2)은 공통점이 뭘까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>두 숫자가 <b>같아요</b>. 그러면 조건 하나로 쓸 수 있어요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code">if (me == com) printf("비겼어요\n");</pre></div></details>
   </div>
+  <div class="step"><h3>3-2. 이기는 3가지만 적고, 나머지는 패배</h3>
+    <div class="think"><b>생각해 보기</b><ul><li>비김을 먼저 걸렀어요. 남은 6칸 중 이기는 칸은 몇 개예요?</li><li>이기는 경우를 다 적고 나면, 남은 건 전부 무엇일까요? 그걸 조건 없이 쓰는 방법은?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>이기는 칸은 가위-보, 바위-가위, 보-바위 3개예요. 마지막은 조건 없는 <code class="i">else</code>로 "졌어요"를 써요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code">if (me == com) printf("비겼어요\n");
+else if (me == 0 &amp;&amp; com == 2) printf("이겼어요!\n");   // 가위 &gt; 보
+else if (me == 1 &amp;&amp; com == 0) printf("이겼어요!\n");   // 바위 &gt; 가위
+else if (me == 2 &amp;&amp; com == 1) printf("이겼어요!\n");   // 보 &gt; 바위
+else printf("졌어요\n");</pre><p>9줄이 5줄이 됐어요. 이기는 3줄은 <code class="i">||</code>(또는)로 묶어서 한 줄로 만들 수도 있어요.</p>
+<pre class="code">else if ((me == 0 &amp;&amp; com == 2) || (me == 1 &amp;&amp; com == 0) || (me == 2 &amp;&amp; com == 1))
+    printf("이겼어요!\n");</pre></div></details>
+  </div>
+  <div class="q"><div class="q-head"><b>확인</b><span class="q-type">생각하기</span></div><p>3-2 코드에서 맨 위 <code class="i">if (me == com)</code> 줄을 빼먹으면 어떻게 될까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>비긴 판이 이기는 3가지에도 안 맞으니까 else로 가서 <b>"졌어요"</b>가 나와요. else는 "위에서 안 걸린 전부"라서, 위에서 걸러야 할 걸 빠짐없이 걸러야 해요.</p></div></details></div>
 </section>
 
 <section id="s5">
-  <h2><span class="n">5</span>직접 해 보기</h2>
-  <p>게임 2 프로그램을 화면에서 돌려 봐요. 컴퓨터의 선택은 Visual Studio의 rand()와 같은 계산으로 뽑아요.</p>
-  <div class="lab">
-    <div class="lab-row pick"><button type="button" class="primary" data-me="0">✌️ 가위 (0)</button><button type="button" class="primary" data-me="1">✊ 바위 (1)</button><button type="button" class="primary" data-me="2">✋ 보 (2)</button><button type="button" data-me="3">3 입력</button><button type="button" data-me="-1">그만 (-1)</button></div>
-    <div class="lab-row"><label class="chk"><input type="checkbox" id="g-seed" checked> srand(time(NULL)) 쓰기</label><button type="button" id="g-restart">프로그램 다시 실행</button></div>
-    <div class="lab-row"><label for="g-judge">판정 코드</label><select id="g-judge"><option value="f">(me - com + 3) % 3</option><option value="if">if로 9가지 비교 (게임 1)</option><option value="bug">(me - com) % 3 ← +3 빼먹음</option></select></div>
-    <pre class="code" id="g-code"></pre>
-    <div class="screen out" id="g-out" aria-live="polite"></div>
-    <div class="board"><span class="note-small">int score[3]</span><div class="arr" id="g-score"></div></div>
-    <div class="lab-note" id="g-note"></div>
+  <h2><span class="n">5</span>4단계: 2차원 배열로 판정표 만들기</h2>
+  <p>2단계에서 채운 표, 기억나죠? 그 표를 <b>그대로 배열에 넣어 두면</b> if 9줄 없이 칸을 찾아보기만 하면 돼요.</p>
+  <div class="key">2차원 배열은 줄과 칸이 있는 표예요.<small>int result[3][3]은 3줄 × 3칸 = 9칸. result[줄][칸]으로 한 칸을 꺼내요.</small></div>
+  <div class="step"><h3>4-1. 결과에 번호 붙이기</h3>
+    <p>배열에는 글자 대신 숫자를 넣을 거예요. <b>0 = 비김, 1 = 이김, 2 = 짐</b>으로 약속해요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>줄 번호는 me, 칸 번호는 com으로 하면, 나 가위(0)·컴퓨터 보(2)는 result[?][?]이고 값은 몇이어야 할까요?</li></ul></div>
+    <details><summary>정답 보기</summary><div class="ans"><p>result[0][2]이고, 가위가 보를 이기니까 값은 <b>1</b>이에요.</p></div></details>
   </div>
-  <p class="note-small">srand를 끄고 "프로그램 다시 실행"을 여러 번 눌러 보세요. 컴퓨터가 늘 같은 순서로 내서, 순서를 외우면 계속 이길 수 있어요. 판정 코드를 "+3 빼먹음"으로 바꾸고 가위를 여러 번 내 보세요.</p>
+  <div class="step"><h3>4-2. 표를 배열로 옮기기</h3>
+    <p class="todo">할 일: 2-1에서 채운 표를 한 줄씩 { } 안에 옮겨요.</p>
+    <details><summary>힌트</summary><div class="ans"><p>첫 줄(나 가위)은 컴퓨터가 가위·바위·보일 때 비김·짐·이김이니까 <code class="i">{ 0, 2, 1 }</code>이에요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code">int result[3][3] = {
+//    컴:가위 바위  보
+    {  0,   2,   1 },   // 나: 가위
+    {  1,   0,   2 },   // 나: 바위
+    {  2,   1,   0 }    // 나: 보
+};                      // 0 비김, 1 이김, 2 짐
+
+int r = result[me][com];   // 표에서 칸 하나 꺼내기
+if (r == 0) printf("비겼어요\n");
+else if (r == 1) printf("이겼어요!\n");
+else printf("졌어요\n");</pre><p>판정 if가 9줄 → 5줄 → <b>3줄</b>이 됐어요. 규칙을 바꾸고 싶으면(예: 비기면 컴퓨터 승) 배열 숫자만 바꾸면 돼요.</p></div></details>
+  </div>
+  <div class="q"><div class="q-head"><b>확인</b><span class="q-type">계산하기</span></div><p>나 보(2), 컴퓨터 바위(1)일 때 <code class="i">result[me][com]</code>은 몇이고, 무슨 뜻이에요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>result[2][1] = <b>1</b>, 이김이에요. 셋째 줄 { 2, 1, 0 }의 둘째 칸이에요.</p><div class="trap">많이 틀리는 답: result[2][1]을 둘째 줄 첫째 칸으로 세기 (번호는 0부터 세요)</div></div></details></div>
 </section>
 
 <section id="s6">
-  <h2><span class="n">6</span>문제 풀기</h2>
-  <div class="q"><div class="q-head"><b>1번</b><span class="q-type">계산하기</span></div><p>내가 보(2), 컴퓨터가 바위(1)를 냈어요. <code class="i">(me - com + 3) % 3</code>은 얼마이고, 무슨 뜻일까요?</p>
-    <details><summary>정답 보기</summary><div class="ans"><p>(2 - 1 + 3) % 3 = 4 % 3 = <b>1</b>, 이김이에요. 보는 바위를 이겨요.</p></div></details></div>
-  <div class="q"><div class="q-head"><b>2번</b><span class="q-type">생각하기</span></div><p>판정 식에서 +3을 빼고 <code class="i">(me - com) % 3</code>으로 쓰면, 어떤 판에서 틀릴까요?</p>
-    <details><summary>정답 보기</summary><div class="ans"><p>나 가위(0), 컴퓨터 보(2)일 때예요. (0 - 2) % 3은 C에서 <b>-2</b>라서 0도 1도 아니고, else로 가서 "졌어요"가 나와요. 원래는 이긴 판이에요.</p><div class="trap">많이 틀리는 답: "-2 % 3은 1이라 괜찮아요" (수학 시간 계산이고, C는 앞의 수 부호를 따라가요)</div></div></details></div>
-  <div class="q"><div class="q-head"><b>3번</b><span class="q-type">써 보기</span></div><p>게임 1 코드에서 컴퓨터가 낸 것을 숫자 대신 "가위", "바위", "보" 글자로 출력해 보세요.</p>
-    <details><summary>정답 보기</summary><div class="ans"><pre class="code">printf("컴퓨터: ");
-if (com == 0) printf("가위\n");
-else if (com == 1) printf("바위\n");
-else printf("보\n");</pre><p>나와 컴퓨터 둘 다 하려면 같은 코드를 두 번 써야 해요. 그래서 게임 2에서 printHand 함수로 묶었어요.</p></div></details></div>
-  <div class="q"><div class="q-head"><b>4번</b><span class="q-type">생각하기</span></div><p>게임 2에서 <code class="i">score[r]++;</code> 한 줄로 이김·짐·비김을 모두 셀 수 있는 이유는 뭘까요?</p>
-    <details><summary>정답 보기</summary><div class="ans"><p>judge가 돌려주는 값 r이 0, 1, 2 중 하나라서, 배열 칸 번호로 그대로 쓸 수 있어요. 이기면 score[1], 지면 score[2], 비기면 score[0]이 1 올라가요.</p></div></details></div>
-  <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><p>게임 2를 바꿔서, 내가 <b>3번 먼저 이기거나</b> 컴퓨터가 3번 먼저 이기면 끝나게 해 보세요.</p>
-    <details><summary>정답 보기</summary><div class="ans"><pre class="code">while (score[1] &lt; 3 &amp;&amp; score[2] &lt; 3) {
-    // 안쪽은 게임 2와 같아요
-}
-if (score[1] == 3) printf("최종 승리!\n");
-else printf("최종 패배...\n");</pre><p>while (1) 대신 "둘 다 아직 3승이 아니면 계속"이라는 조건을 써요.</p></div></details></div>
+  <h2><span class="n">6</span>세 방법 비교해 보기</h2>
+  <p>2·3·4단계 코드는 결과가 똑같아요. 다른 건 <b>컴퓨터가 몇 번 비교하느냐</b>와 코드 길이예요. 손을 내고, 어느 줄이 실행되는지 보세요.</p>
+  <div class="lab">
+    <div class="lab-row"><label for="v-sel">판정 코드</label><select id="v-sel"><option value="9">2단계: 9가지 다 적기</option><option value="5">3단계: 비김·승리·패배</option><option value="a">4단계: 2차원 배열</option></select></div>
+    <div class="lab-row pick"><button type="button" class="primary" data-me="0">✌️ 가위 (0)</button><button type="button" class="primary" data-me="1">✊ 바위 (1)</button><button type="button" class="primary" data-me="2">✋ 보 (2)</button></div>
+    <div class="tr-code" id="v-code"></div>
+    <div class="screen out" id="v-out" aria-live="polite"></div>
+    <div class="judge" id="v-grid" aria-label="판정표"></div>
+    <div class="lab-note" id="v-note"></div>
+  </div>
 </section>
 
 <section id="s7">
   <h2><span class="n">7</span>이럴 땐?</h2>
-  <div class="err"><div class="err-sym"><span class="s1">가위로 보를 이겼는데 "졌어요"가 나와요</span><span class="msg">int r = (me - com) % 3;   // r = -2</span></div>
-    <div class="err-body"><div class="row"><b>왜?</b><span>빼기 결과가 음수면 나머지도 음수가 돼요.</span></div>
-      <div class="row"><b>어떻게?</b><span><code class="i">(me - com + 3) % 3</code>처럼 3을 더해서 음수가 안 되게 해요.</span></div></div></div>
-  <div class="err"><div class="err-sym"><span class="s1">컴퓨터가 실행할 때마다 같은 순서로 내요</span><span class="msg">보, 보, 바위, 바위, 보 ... (매번 똑같음)</span></div>
-    <div class="err-body"><div class="row"><b>왜?</b><span>srand를 안 썼거나, 반복문 안에 넣었어요.</span></div>
-      <div class="row"><b>어떻게?</b><span>main 맨 앞, while 밖에서 <code class="i">srand((unsigned)time(NULL));</code>을 딱 한 번 써요.</span></div></div></div>
-  <div class="err"><div class="err-sym"><span class="s1">글자(a)를 넣었더니 같은 문장이 끝없이 나와요</span><span class="msg">가위(0) 바위(1) 보(2), 그만(-1): 가위(0) 바위(1) 보(2), 그만(-1): ...</span></div>
-    <div class="err-body"><div class="row"><b>왜?</b><span>scanf_s가 숫자를 못 읽으면 글자가 입력 칸에 그대로 남아요. 다음 판에서 또 못 읽고, 또 남아요.</span></div>
-      <div class="row"><b>어떻게?</b><span>scanf_s가 1을 돌려주는지(숫자 1개를 읽었는지) 확인하고, 아니면 남은 글자를 줄바꿈까지 버려요.</span></div>
-<pre class="code">if (scanf_s("%d", &amp;me) != 1) {
-    while (getchar() != '\n');   // 남은 글자 버리기
-    printf("숫자로 입력해요\n");
-    continue;
-}</pre></div></div>
-  <div class="err"><div class="err-sym"><span class="s1">3이나 5를 넣었는데 게임이 그냥 진행돼요</span><span class="msg">나: 보  컴퓨터: 가위 (3을 넣었는데?)</span></div>
-    <div class="err-body"><div class="row"><b>왜?</b><span>입력 범위를 확인하지 않았어요. printHand는 0, 1이 아니면 전부 "보"로 보여 줘요.</span></div>
-      <div class="row"><b>어떻게?</b><span><code class="i">if (me &lt; 0 || me &gt; 2)</code>로 걸러 내고 <code class="i">continue</code>로 다시 입력받아요.</span></div></div></div>
-  <div class="err"><div class="err-sym"><span class="s1">늘 "비겼어요"만 나와요</span><span class="msg">if (me = com)</span></div>
-    <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">=</code>는 넣기, <code class="i">==</code>는 비교예요. me에 com을 넣어 버려서, 컴퓨터가 0(가위)이 아니면 늘 참이 돼요.</span></div>
+  <div class="err"><div class="err-sym"><span class="s1">자꾸 "비겼어요"만 나와요</span><span class="msg">if (me = com)</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">=</code>는 넣기, <code class="i">==</code>는 비교예요. me에 com을 넣어 버려서 둘이 같아져요.</span></div>
       <div class="row"><b>어떻게?</b><span>비교할 때는 <code class="i">==</code>를 써요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">한 판에 결과가 두 줄 나와요</span><span class="msg">비겼어요 · 졌어요</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>두 번째 줄부터 <code class="i">else</code>를 빼고 <code class="i">if</code>만 썼어요. 그러면 위에서 맞았어도 아래 if를 또 검사해요. 마지막 줄이 else면 거기도 들어가요.</span></div>
+      <div class="row"><b>어떻게?</b><span>한 판의 판정은 <code class="i">if</code> → <code class="i">else if</code> … → <code class="i">else</code>로 한 묶음으로 써요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">컴퓨터가 실행할 때마다 같은 걸 내요</span><span class="msg">실행할 때마다 컴퓨터: 보 (첫 판이 늘 같음)</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>srand를 안 썼어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>main 맨 앞에 <code class="i">srand((unsigned)time(NULL));</code>을 딱 한 번 써요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">3을 넣었더니 "나:" 줄이 안 나와요</span><span class="msg">컴퓨터: 바위 · 졌어요</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>0, 1, 2가 아니면 1-4의 if에 하나도 안 걸려요. 판정은 이기는 경우에도 안 맞아서 else로 가요. 배열 버전은 result[3][…]처럼 표 밖 칸을 읽어서 엉뚱한 값이 나와요.</span></div>
+      <div class="row"><b>어떻게?</b><span>입력받은 바로 뒤에 범위를 검사해요.</span></div>
+<pre class="code">if (me &lt; 0 || me &gt; 2) {
+    printf("0, 1, 2 중에서 내요\n");
+    return 0;
+}</pre></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">if 뒤에 ;를 붙였더니 이상해요</span><span class="msg">if (me == 0);  printf("나: 가위\n");</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>if 바로 뒤의 <code class="i">;</code>가 "할 일 없음"이 돼서, 아래 printf는 if와 상관없이 늘 실행돼요.</span></div>
+      <div class="row"><b>어떻게?</b><span>if ( ) 뒤에는 <code class="i">;</code>를 붙이지 않아요.</span></div></div></div>
 </section>
 
 <section id="s8">
-  <h2><span class="n">8</span>다음에 배울 것</h2>
+  <h2><span class="n">8</span>더 해 보기</h2>
+  <p>한 판짜리 게임이 됐으면, 아래 도전을 하나씩 붙여 봐요. 여기서도 함수 없이 해요.</p>
+  <div class="q"><div class="q-head"><b>도전 1</b><span class="q-type">반복문</span></div><p>-1을 넣을 때까지 계속 게임하게 해 보세요.</p>
+    <details><summary>힌트</summary><div class="ans"><p>입력부터 판정까지를 <code class="i">while (1) { }</code> 안에 넣고, 입력 바로 뒤에 <code class="i">if (me == -1) break;</code>를 써요. srand는 while 밖에 둬요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>도전 2</b><span class="q-type">변수</span></div><p>그만할 때 "3승 2패 1무"처럼 전적을 보여 주세요.</p>
+    <details><summary>힌트</summary><div class="ans"><p>while 밖에 <code class="i">int win = 0, lose = 0, draw = 0;</code>을 만들고, 판정하는 곳마다 <code class="i">win++;</code> 같은 줄을 붙여요. if 하나에서 두 가지를 하려면 <code class="i">{ }</code>로 묶어요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>도전 3</b><span class="q-type hard">조건</span></div><p>먼저 3번 이긴 쪽이 최종 승리하고 게임이 끝나게 해 보세요.</p>
+    <details><summary>힌트</summary><div class="ans"><p><code class="i">while (win &lt; 3 &amp;&amp; lose &lt; 3)</code>처럼 "둘 다 아직 3승이 아니면 계속"이라는 조건을 써요.</p></div></details></div>
   <div class="links">
-    <div class="lk"><span class="when">2개월차 1주차</span><span class="what">포인터</span><span class="why">"가위", "바위", "보" 글자 자체를 배열에 담는 방법(const char*)을 알게 돼요</span></div>
-    <div class="lk"><span class="when">2개월차 1주차</span><span class="what">구조체</span><span class="why">이름, 승, 패를 묶어 플레이어 하나로 다뤄요</span></div>
+    <div class="lk"><span class="when">1개월차 3주차</span><span class="what">함수</span><span class="why">"나: 가위" 출력을 함수로 묶으면 나·컴퓨터에 한 번씩 부르기만 하면 돼요</span></div>
+    <div class="lk"><span class="when">2개월차 1주차</span><span class="what">포인터</span><span class="why">"가위", "바위", "보" 글자 자체를 배열에 담는 방법을 배워요</span></div>
     <div class="lk"><span class="when">3개월차</span><span class="what">유니티의 Random</span><span class="why">rand() % 3 대신 Random.Range(0, 3)을 써요</span></div>
   </div>
 </section>
 <footer>C 기초 학습 자료 · 가위바위보 게임 · 이전: 랜덤 · 다음: 포인터</footer>
 </div>
 <script>
-window.TRACE={code:[
-'int main(void) {',
-'    srand((unsigned)time(NULL));',
-'    int me, com;',
-'    printf("가위(0) 바위(1) 보(2): ");',
-'    scanf_s("%d", &me);',
-'    com = rand() % 3;',
-'    printf("나 %d, 컴퓨터 %d\\n", me, com);',
-'    if (me == com) {',
-'        printf("비겼어요\\n");',
-'    } else if ((me == 0 && com == 2) ||  // 가위 > 보',
-'               (me == 1 && com == 0) ||  // 바위 > 가위',
-'               (me == 2 && com == 1)) {  // 보 > 바위',
-'        printf("이겼어요!\\n");',
-'    } else {',
-'        printf("졌어요\\n");',
-'    }',
-'    return 0;',
-'}'],
-steps:[
-{ln:1,note:'씨앗을 뿌려요. 실행할 때마다 컴퓨터가 다른 걸 내게 돼요.'},
-{ln:2,mem:{me:'?',com:'?'},note:'내 것과 컴퓨터 것을 담을 변수 두 개를 만들어요. 아직 값은 몰라요.'},
-{ln:3,out:'가위(0) 바위(1) 보(2): ',note:'무엇을 낼지 물어봐요.'},
-{ln:4,mem:{me:1},out:'1\n',note:'키보드로 1(바위)을 입력했어요. me에 1이 들어가요.'},
-{ln:5,mem:{com:0},note:'rand() % 3은 0, 1, 2 중 하나예요. 이번엔 0(가위)이 나왔다고 해 볼게요.'},
-{ln:6,out:'나 1, 컴퓨터 0\n',note:'둘이 낸 걸 숫자로 보여 줘요.'},
-{ln:7,note:'me == com? 1 == 0은 거짓이라 비김이 아니에요. else if로 넘어가요.'},
-{ln:9,note:'me == 0 && com == 2? me가 0이 아니라 거짓이에요. || 뒤를 봐요.'},
-{ln:10,note:'me == 1 && com == 0? 둘 다 맞아서 참이에요. 셋 중 하나만 참이어도 전체가 참이에요.'},
-{ln:12,out:'이겼어요!\n',note:'바위가 가위를 이겼어요. else 부분은 건너뛰어요.'},
-{ln:16,note:'게임 1은 여기서 끝나요. 한 판 더 하려면 다시 실행해야 해요. 그래서 게임 2에서 while을 써요.'}
-]};
 window.addEventListener('DOMContentLoaded',function(){
   const $=id=>document.getElementById(id);
-  const NM=['가위','바위','보'];
-  const PROMPT='가위(0) 바위(1) 보(2), 그만(-1): ';
-  let next=1,score=[0,0,0],lines=[],ended=false;
-  function rnd(){next=(next*214013+2531011)>>>0;return (next>>>16)&0x7FFF;}
-  function hand(h){return h===0?'가위':h===1?'바위':'보';}
-  const CODE={
-    f:'int judge(int me, int com) {\n    return (me - com + 3) % 3;\n}',
-    if:'if (me == com) r = 0;              // 비김\nelse if ((me == 0 && com == 2) ||\n         (me == 1 && com == 0) ||\n         (me == 2 && com == 1)) r = 1;   // 이김\nelse r = 2;                        // 짐',
-    bug:'int judge(int me, int com) {\n    return (me - com) % 3;   // +3 빼먹음\n}'
+  const hl=s=>window.hlC?window.hlC(s):s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const NM=['가위','바위','보'],RES=['무','승','패'],CLS=['','w','l'];
+  const T=[[0,2,1],[1,0,2],[2,1,0]];
+  /* 표 채우기 */
+  const fill=$('fill');let F;
+  function buildFill(){
+    F=[[-1,-1,-1],[-1,-1,-1],[-1,-1,-1]];
+    fill.querySelectorAll('.r').forEach(e=>e.remove());
+    for(let m=0;m<3;m++){
+      const h=document.createElement('div');h.className='h r';h.textContent=NM[m]+' '+m;fill.appendChild(h);
+      for(let c=0;c<3;c++){const b=document.createElement('button');b.type='button';b.className='r';b.textContent='?';b.setAttribute('aria-label','나 '+NM[m]+', 컴퓨터 '+NM[c]);
+        b.onclick=()=>{F[m][c]=(F[m][c]+1)%3;b.textContent=RES[F[m][c]];b.classList.remove('ok','no');};fill.appendChild(b);}
+    }
+    $('fill-note').textContent='9칸을 다 채운 다음 채점해 보세요.';
+  }
+  $('fill-chk').onclick=()=>{
+    const bs=[...fill.querySelectorAll('button')];let ok=0,empty=0;
+    bs.forEach((b,i)=>{const m=Math.floor(i/3),c=i%3;b.classList.remove('ok','no');if(F[m][c]<0){empty++;return;}if(F[m][c]===T[m][c]){ok++;b.classList.add('ok');}else b.classList.add('no');});
+    $('fill-note').textContent=empty?'아직 '+empty+'칸이 비었어요.':ok===9?'9칸 모두 맞았어요! 이 표를 그대로 코드로 옮기면 돼요.':(9-ok)+'칸이 틀렸어요(빨간 칸). 그 칸만 다시 생각해 봐요.';
   };
-  function judge(me,com,mode){
-    if(mode==='bug')return (me-com)%3;
-    return (me-com+3)%3;
+  $('fill-clr').onclick=buildFill;buildFill();
+  /* 세 방법 비교 */
+  const CODE={
+    '9':['if (me == 0 && com == 0) printf("비겼어요\\n");','else if (me == 0 && com == 1) printf("졌어요\\n");','else if (me == 0 && com == 2) printf("이겼어요!\\n");','else if (me == 1 && com == 0) printf("이겼어요!\\n");','else if (me == 1 && com == 1) printf("비겼어요\\n");','else if (me == 1 && com == 2) printf("졌어요\\n");','else if (me == 2 && com == 0) printf("졌어요\\n");','else if (me == 2 && com == 1) printf("이겼어요!\\n");','else if (me == 2 && com == 2) printf("비겼어요\\n");'],
+    '5':['if (me == com) printf("비겼어요\\n");','else if (me == 0 && com == 2) printf("이겼어요!\\n");','else if (me == 1 && com == 0) printf("이겼어요!\\n");','else if (me == 2 && com == 1) printf("이겼어요!\\n");','else printf("졌어요\\n");'],
+    'a':['int r = result[me][com];','if (r == 0) printf("비겼어요\\n");','else if (r == 1) printf("이겼어요!\\n");','else printf("졌어요\\n");']
+  };
+  let next=(Math.floor(Date.now()/1000))>>>0;
+  function rnd(){next=(next*214013+2531011)>>>0;return (next>>>16)&0x7FFF;}
+  function run(v,me,com){ /* chk: 검사하고 지나간 줄, on: 실행된 줄, n: 조건 검사 횟수 */
+    if(v==='9'){const hit=me*3+com;return {chk:[...Array(hit).keys()],on:hit,n:hit+1};}
+    if(v==='5'){if(me===com)return {chk:[],on:0,n:1};const w=[[0,2],[1,0],[2,1]].findIndex(p=>p[0]===me&&p[1]===com);if(w>=0)return {chk:[...Array(w+1).keys()],on:w+1,n:w+2};return {chk:[0,1,2,3],on:4,n:4};}
+    const r=T[me][com];return {chk:[0].concat(r>0?[1]:[]).concat(r>1?[2]:[]),on:r+1,n:r===2?2:r+1};
   }
-  function seedNow(){next=$('g-seed').checked?(Math.floor(Date.now()/1000)>>>0):1;}
-  function code(){const m=$('g-judge').value,c=($('g-seed').checked?'srand((unsigned)time(NULL));\n':'// srand 없음 → 씨앗은 늘 1\n')+CODE[m];$('g-code').innerHTML=window.hlC?window.hlC(c):c;}
-  function draw(msg,warn){
-    $('g-out').textContent=lines.slice(-9).join('\n')+(ended?'':(lines.length?'\n':'')+PROMPT);
-    const lab=['비김','이김','짐'];
-    $('g-score').innerHTML=score.map((v,i)=>'<div class="ac"><span class="cell">'+v+'</span><small>['+i+'] '+lab[i]+'</small></div>').join('');
-    const n=$('g-note');n.textContent=msg;n.classList.toggle('warn',!!warn);
+  function draw(st){
+    const v=$('v-sel').value;
+    $('v-code').innerHTML=CODE[v].map((l,i)=>'<div class="tr-line'+(st&&st.on===i?' on':st&&st.chk.includes(i)?' chk':'')+'"><span class="ln">'+(i+1)+'</span><span>'+hl(l)+'</span></div>').join('');
+    let g='<div class="h">나 \\ 컴</div><div class="h">가위 0</div><div class="h">바위 1</div><div class="h">보 2</div>';
+    for(let m=0;m<3;m++){g+='<div class="h">'+NM[m]+' '+m+'</div>';for(let c=0;c<3;c++){const r=T[m][c],hit=st&&st.me===m&&st.com===c;g+='<div class="'+CLS[r]+(hit?' hit':'')+'">'+(v==='a'?r+' '+RES[r]:RES[r])+'</div>';}}
+    $('v-grid').innerHTML=g;
   }
-  function restart(){seedNow();score=[0,0,0];lines=[];ended=false;code();
-    draw($('g-seed').checked?'프로그램을 새로 실행했어요. 버튼을 눌러 내 손을 입력해요.':'srand가 없어서 씨앗이 늘 1이에요. 컴퓨터는 보, 보, 바위, 바위, 보… 순서로 내요.');}
   function play(me){
-    if(ended){draw('프로그램이 끝났어요. "프로그램 다시 실행"을 눌러요.');return;}
-    if(me===-1){lines.push(PROMPT+'-1');lines.push(score[1]+'승 '+score[2]+'패 '+score[0]+'무');ended=true;draw('break로 while을 빠져나와서 결과를 보여 주고 끝났어요.');return;}
-    if(me<0||me>2){lines.push(PROMPT+me);lines.push('0, 1, 2 중에서 골라요');draw('범위 밖이라 continue로 이번 판을 건너뛰었어요. 컴퓨터는 아직 안 냈어요.');return;}
-    const com=rnd()%3,mode=$('g-judge').value,r=judge(me,com,mode),right=(me-com+3)%3;
-    lines.push(PROMPT+me);lines.push('나: '+hand(me)+'  컴퓨터: '+hand(com));
-    const k=r===0?0:r===1?1:2;
-    lines.push(k===0?'비겼어요':k===1?'이겼어요!':'졌어요');
-    score[k]++;
-    if(k!==right)draw('잘못된 판정! '+NM[me]+'는 '+NM[com]+'를 이기는데 "졌어요"가 나왔어요. ('+me+' - '+com+') % 3 = '+r+', 0도 1도 아니라서 else로 갔어요.',true);
-    else draw(mode==='if'?'if로 비교해도 결과는 같아요. 다만 코드가 길어요.':'('+me+' - '+com+' + 3) % 3 = '+r+' → score['+r+']++');
+    const v=$('v-sel').value,com=rnd()%3,st=run(v,me,com);st.me=me;st.com=com;
+    const r=T[me][com];
+    $('v-out').textContent='나: '+NM[me]+'\n컴퓨터: '+NM[com]+'\n'+['비겼어요','이겼어요!','졌어요'][r];
+    draw(st);
+    $('v-note').textContent=(v==='a'?'result['+me+']['+com+'] = '+r+' → ':'')+'조건을 '+st.n+'번 검사하고 '+(st.on+1)+'번 줄이 실행됐어요.'+(v==='9'?' 9가지 버전은 나 보·컴퓨터 보일 때 9번이나 검사해요.':v==='5'?' else는 조건이 없어서, 위가 다 아니면 바로 실행돼요.':' 표에서 노란 테두리 칸을 꺼내 왔어요.');
   }
   document.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>play(+b.dataset.me));
-  $('g-restart').onclick=restart;
-  $('g-seed').onchange=restart;
-  $('g-judge').onchange=()=>{code();draw('판정 코드를 바꿨어요. 이어서 해 보세요.');};
-  restart();
+  $('v-sel').onchange=()=>{draw(null);$('v-out').textContent='';$('v-note').textContent='손을 내 보세요.';};
+  draw(null);$('v-note').textContent='판정 코드를 고르고 손을 내 보세요.';
 });
 </script>
 <script>
