@@ -116,7 +116,8 @@ const LINKS = { "변수, 상수":"c-variable.html", "자료형":"c-datatype.html
   "충돌과 트리거":"u-collision.html", "프리팹과 Instantiate · Destroy":"u-prefab.html", "엔진 구조":"u-editor.html",
   "유니티의 Random":"u-random.html", "다른 오브젝트 값 바꾸기":"u-getcomponent.html", "Rigidbody2D로 움직이기":"u-rigidbody2d.html",
   "시간 다루기":"u-timer.html", "씬 전환과 게임 오버":"u-scene.html",
-  "마우스 클릭과 이펙트":"u-click.html", "저장하기 (PlayerPrefs)":"u-save.html", "3D 기초":"u-3d.html", "Rigidbody와 물리 재질":"u-rigidbody3d.html" };
+  "마우스 클릭과 이펙트":"u-click.html", "저장하기 (PlayerPrefs)":"u-save.html", "3D 기초":"u-3d.html", "Rigidbody와 물리 재질":"u-rigidbody3d.html",
+  "마우스로 화면 돌리기":"u-mouselook.html", "레이캐스트":"u-raycast.html", "NavMesh로 추적":"u-navmesh.html", "멀티플레이와 Photon 기초":"u-photon.html" };
 const DATA = [
   { m:1, track:"c", title:"C언어", sub:"프로그래밍 기초 문법", weeks:[
     { items:[["변수, 상수","데이터를 저장하는 변수와 변하지 않는 값인 상수"],["자료형","자료형의 종류"],["연산자","기본 연산 (+, -, /, %)"],["입/출력","입력 및 출력"],["조건문","if, switch 조건문"]] },
@@ -143,13 +144,13 @@ const DATA = [
     { project:true, items:[["Roll a Ball (3D) 2/2",["점프대 추가","핀볼 만들기"]]] },
   ]},
   { m:5, track:"u", title:"유니티 3", sub:"3D FPS 제작", weeks:[
-    { project:true, items:[["FPS (3D) 1/4",["마우스로 화면 제어","총과 총알 구현","레이캐스트를 이용한 저격총 구현"]]] },
-    { project:true, items:[["FPS (3D) 2/4",["샷건 추가","AI 적 추가","NavMesh로 플레이어 추적"]]] },
+    { project:true, items:[["마우스로 화면 돌리기","Mouse X · Mouse Y, 몸과 카메라 나눠 돌리기, 각도 제한"],["레이캐스트","Physics.Raycast와 RaycastHit, LayerMask"],["FPS (3D) 1/4",["마우스로 화면 제어","총과 총알 구현","레이캐스트를 이용한 저격총 구현"]]] },
+    { project:true, items:[["NavMesh로 추적","NavMesh Bake, NavMeshAgent.SetDestination"],["FPS (3D) 2/4",["샷건 추가","AI 적 추가","NavMesh로 플레이어 추적"]]] },
     { project:true, items:[["FPS (3D) 3/4","기능 보완 및 버그 수정"]] },
     { project:true, items:[["FPS (3D) 4/4","마무리 및 완성"]] },
   ]},
   { m:6, track:"u", title:"유니티 4", sub:"멀티플레이와 최종 제작", weeks:[
-    { items:[["멀티 (Photon) 1/2",["네트워크 이해","포톤의 이해","방(Room) 만들기","큐브 동기화"]]] },
+    { items:[["멀티플레이와 Photon 기초","접속 · 방 · PhotonView.IsMine · RPC (PUN 2)"],["멀티 (Photon) 1/2",["네트워크 이해","포톤의 이해","방(Room) 만들기","큐브 동기화"]]] },
     { items:[["멀티 (Photon) 2/2",["포톤 심화","포톤 메시지 보내기","포톤 씬 전환","시간 동기화"]]] },
     { project:true, items:[["간단한 게임 제작 1/2","배운 내용으로 게임 제작"]] },
     { project:true, items:[["간단한 게임 제작 2/2","배운 내용으로 게임 완성"]] },

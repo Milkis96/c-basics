@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}code,pre,kbd,.tr-code,.screen{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<title>유니티 기초 · NavMesh로 추적</title>
+
+</head>
+<body>
+<a href="./" style="display:inline-block;margin:14px 16px 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft,#e3edf9);color:var(--accent,#2d63a6);font:600 14px/1.4 'IBM Plex Sans KR','Malgun Gothic',sans-serif;text-decoration:none">← 전체 목차</a>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: C 기초 학습 자료 공통 틀. 한 칼럼, 강의 8단계 섹션, 이름표 상자 그림 */
+:root{--bg:#f3f6fa;--surface:#ffffff;--fg:#1d2533;--muted:#5c6779;--line:#dde3ec;--accent:#2d63a6;--accent-soft:#e3edf9;--tag:#f5c64a;--tag-fg:#3a2c00;--tag-soft:#fdf4d9;--code-bg:#1d2430;--code-fg:#e3e8ef;--code-dim:#8793a3;--code-kw:#8cc2f0;--code-num:#f2b77a;--code-str:#9fd6a8;--ok:#1d7357;--ok-soft:#e1f3ea;--bad:#b23b3b;--bad-soft:#fae5e5;--font-head:"Jua","IBM Plex Sans KR","Malgun Gothic",sans-serif;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:14px;margin-bottom:24px}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.2;text-wrap:balance}
+h1 .sub{display:block;font-size:.5em;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:60ch;font-size:17.5px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:6px 0 30px}
+.hero .eq{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:26px;font-weight:700;padding:8px 18px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.chip.y{background:var(--tag);color:var(--tag-fg)}
+.named{display:grid;justify-items:center;gap:6px}
+.nametag{font-family:var(--font-head);font-size:19px;background:var(--tag);color:var(--tag-fg);padding:2px 16px;border-radius:8px;transform:rotate(-3deg)}
+.cell{font-family:var(--font-mono);font-size:24px;font-weight:700;min-width:80px;text-align:center;padding:10px 14px;border:3px solid var(--accent);border-radius:14px;background:var(--surface)}
+.named small{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
+nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+nav.steps a{font-size:14.5px;text-decoration:none;color:var(--fg);padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.steps a b{color:var(--accent);margin-right:5px}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--accent);outline:none}
+section{margin-bottom:52px;scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:400;font-size:28px;margin:0 0 16px;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:20px;flex-shrink:0}
+h3{font-family:var(--font-head);font-weight:400;font-size:21px;margin:26px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.key{background:var(--tag-soft);border-radius:14px;padding:16px 20px;margin:0 0 18px;font-size:20px;font-weight:700;line-height:1.5}
+.key small{display:block;font-weight:400;font-size:15.5px;color:var(--muted);margin-top:6px}
+code.i{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.story>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.story .who{font-weight:700;margin-bottom:4px}.story .bad{color:var(--bad)}.story .good{color:var(--ok)}
+.story .res{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.story{grid-template-columns:1fr}}
+pre.code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:15px;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:0 0 16px}
+.c{color:var(--code-dim)}.k{color:var(--code-kw)}.nm{color:var(--code-num)}.s{color:var(--code-str)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0 18px}
+.part{display:grid;justify-items:center;gap:6px}
+.part code{font-family:var(--font-mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--surface);border:2px solid var(--line)}
+.part span{font-size:13.5px;color:var(--muted);font-weight:600}
+.part.p-a code{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.part.p-b code{background:var(--tag);border-color:var(--tag);color:var(--tag-fg)}
+.part.p-c code{color:var(--code-num);border-color:var(--code-num)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;display:grid;gap:12px}
+.way.main{border:2px solid var(--accent)}
+.way-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.way-head h3{margin:0}
+.badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--surface)}
+.way pre.code,.way p,.way .tablewrap{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .t{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent)}
+.card .w{font-weight:700}.card .e{font-size:15px;color:var(--muted)}
+.card pre{margin:4px 0 0;font-family:var(--font-mono);font-size:14px;background:var(--bg);padding:7px 11px;border-radius:8px;overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+td.m{font-family:var(--font-mono)}
+.secret{background:var(--surface);border:2px dashed var(--tag);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.secret h3{margin:0 0 8px}.secret pre.code{margin:8px 0}
+.tracer{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:620px){.tr-body{grid-template-columns:1fr}}
+.tr-code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:14.5px;padding:14px 0;overflow-x:auto;min-width:0}
+.tr-line{padding:3px 16px;white-space:pre;display:flex;gap:12px;border-left:4px solid transparent}
+.tr-line .ln{color:var(--code-dim);width:1.4em;text-align:right;flex-shrink:0}
+.tr-line.on{background:rgba(140,194,240,.18);border-left-color:var(--tag)}
+.tr-state{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.tr-mem{display:flex;gap:16px;flex-wrap:wrap;min-height:100px;align-items:flex-end}
+.tr-mem .cell{font-size:20px;min-width:64px}
+.tr-mem .named.changed>.cell,.tr-mem .named.changed .rec,.tr-mem .named.changed .arr{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.arr{display:flex;gap:4px;flex-wrap:wrap}.arr .ac{display:grid;justify-items:center;gap:2px}
+.arr .cell{min-width:48px;font-size:18px;padding:8px}
+.arr small{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.rec{border:3px solid var(--accent);border-radius:14px;background:var(--surface);padding:8px 14px;font-family:var(--font-mono);font-size:15px;display:grid;gap:2px}
+.empty{color:var(--muted);font-size:15px}
+.tr-out{font-family:var(--font-mono);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;min-height:64px;white-space:pre-wrap}
+.tr-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px;min-height:50px}
+.tr-ctrl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-ctrl .pos{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:14px;margin-bottom:16px}
+.lab-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab label{font-weight:700;font-size:14.5px;min-width:7em}
+.lab input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+.lab .val{font-family:var(--font-mono);font-weight:700;font-size:18px;min-width:2em}
+.lab pre.code{margin:0}
+.screen{font-family:var(--font-mono);font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.lab-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.q-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-head b{font-family:var(--font-head);font-weight:400;font-size:22px;color:var(--accent)}
+.q-type{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.q-type.hard{background:var(--tag-soft);color:var(--tag-fg)}
+.q p{margin-bottom:10px}.q ul{margin:0 0 10px;padding-left:22px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .ans{padding-top:8px}details .ans p{margin-bottom:6px}
+.trap{font-size:14.5px;background:var(--tag-soft);border-radius:10px;padding:8px 14px;margin-top:6px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.err-sym{padding:14px 20px;background:var(--bad-soft);display:grid;gap:4px}
+.err-sym .s1{font-weight:700;color:var(--bad);font-size:17.5px}
+.err-sym .msg{font-family:var(--font-mono);font-size:13px;color:var(--fg);opacity:.85;word-break:break-all}
+.err-body{padding:14px 20px;display:grid;gap:8px}
+.err-body .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.err-body .row b{color:var(--muted);font-size:14.5px;padding-top:2px}
+.err-body .row>span{min-width:0}
+.err-body pre.code{margin:6px 0 0;font-size:14px;padding:10px 14px}
+@media (max-width:480px){.err-body .row{grid-template-columns:1fr;gap:0}}
+.note-small{font-size:14px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.lk .when{font-size:13px;color:var(--accent);font-weight:700}
+.lk .what{font-family:var(--font-head);font-size:19px}
+.lk .why{font-size:14.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.nv-hero{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.nv-hero svg{width:260px;height:130px;max-width:100%}
+.nv-hero small{display:block;text-align:center;font-size:13px;color:var(--muted)}
+.nv{display:grid;gap:10px}
+.nv .opts{display:grid;gap:4px}
+.nv .opts label{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.nv .ctl .lab-row label{min-width:8em}
+.nv .ctl input[type=range]{max-width:130px}
+.nvmap{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:#e9efe3;touch-action:none;cursor:pointer}
+.nvmap svg{position:absolute;inset:0;width:100%;height:100%}
+.nvinfo{font-family:var(--font-mono);font-size:13px;background:var(--bg);border-radius:10px;padding:8px 12px;white-space:pre-wrap;min-height:2.6em}
+.nvinfo.e{color:var(--bad)}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="crumb">5개월차 · 2주차 · 유니티 기초</div>
+  <h1>NavMesh로 추적<span class="sub">벽을 돌아서 쫓아오는 적</span></h1>
+  <p class="lead">적이 플레이어 쪽으로 <code class="i">Translate</code>로 똑바로 오면 벽에 막혀 멈춰요. 유니티는 바닥에서 <b>걸어 다닐 수 있는 곳</b>을 미리 계산해 지도(NavMesh)로 만들어 두고, 적이 그 지도를 보고 <b>벽을 돌아가는 길</b>을 찾아가게 해 줘요.</p>
+</header>
+
+<div class="hero" aria-label="파란 영역이 걸을 수 있는 곳이고, 빨간 적이 회색 벽을 돌아 초록 플레이어에게 가는 점선 경로">
+  <div class="nv-hero"><div><svg viewBox="0 0 260 130" aria-hidden="true"><rect x="5" y="5" width="250" height="120" rx="8" fill="#9fd0ff66"/><rect x="120" y="5" width="20" height="85" fill="#6b7686"/><circle cx="40" cy="40" r="10" fill="#e2574c"/><circle cx="220" cy="40" r="10" fill="#1d7357"/><path d="M40 40 L110 100 L150 100 L220 40" fill="none" stroke="#2d63a6" stroke-width="3" stroke-dasharray="6 4"/></svg><small>파란 곳 = NavMesh (걸을 수 있는 곳)</small></div></div>
+</div>
+
+<nav class="steps" aria-label="학습 단계">
+  <a href="#s1"><b>1</b>NavMesh란?</a><a href="#s2"><b>2</b>왜 필요해?</a><a href="#s3"><b>3</b>만들고 쫓아가기</a><a href="#s4"><b>4</b>부품과 설정</a><a href="#s5"><b>5</b>직접 해 보기</a><a href="#s6"><b>6</b>문제 풀기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>다음에 배울 것</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>NavMesh란?</h2>
+  <div class="key">바닥 중에서 캐릭터가 걸어 다닐 수 있는 곳을 미리 계산해 둔 길 지도예요.<small>Navigation Mesh. 만드는 일을 Bake(굽기)라고 해요</small></div>
+  <p>Bake를 하면 Scene 창에 바닥이 <b>파랗게</b> 칠해져요. 벽과 너무 가파른 비탈은 빠져요. 이 지도 위에 <b>NavMeshAgent</b> 부품을 붙인 적이 서 있으면, <code class="i">SetDestination(목적지)</code> 한 줄로 길을 찾아 걸어가요.</p>
+  <p>길 찾기 계산, 돌아가기, 속도 줄이기, 다른 적과 부딪히지 않기를 Agent가 다 해 줘요.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>왜 필요해?</h2>
+  <div class="cards">
+    <div class="card"><span class="w">똑바로 오면 벽에 막혀요</span><span class="e"><code class="i">(player - enemy)</code> 방향으로만 움직이면 벽 앞에서 제자리 걸음이에요.</span></div>
+    <div class="card"><span class="w">길 찾기는 어려워요</span><span class="e">미로에서 가장 짧은 길을 직접 짜려면 알고리즘 공부가 한참 필요해요. 유니티가 대신 해 줘요.</span></div>
+    <div class="card"><span class="w">계속 따라와요</span><span class="e">플레이어가 움직이면 Update에서 목적지를 새로 알려 주면 돼요.</span></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>만들고 쫓아가기</h2>
+  <ol style="padding-left:1.3em;display:grid;gap:8px;margin:0 0 16px">
+    <li><b>Window → Package Manager</b>에서 <b>AI Navigation</b> 패키지를 설치해요 (Unity 6 3D 템플릿에는 들어 있을 수 있어요).</li>
+    <li>바닥(Plane)을 고르고 <b>Add Component → NavMesh Surface</b>, <b>Bake</b> 버튼을 눌러요. Scene 창에 파란 영역이 생겨요.</li>
+    <li>적(Capsule)에 <b>Add Component → Nav Mesh Agent</b>. 파란 바닥 위에 놓아요.</li>
+    <li>적에게 아래 스크립트를 붙이고, Target 칸에 Player를 끌어다 놓아요.</li>
+  </ol>
+  <div class="way main">
+    <div class="way-head"><span class="badge">Enemy</span><h3>플레이어 쫓아가기</h3></div>
+<pre class="code cs">using UnityEngine;
+using UnityEngine.AI;                  // NavMeshAgent를 쓰려면 꼭
+
+public class EnemyChase : MonoBehaviour
+{
+    public Transform target;            // Player
+    NavMeshAgent agent;
+
+    void Start()
+    {
+        agent = GetComponent&lt;NavMeshAgent&gt;();
+    }
+
+    void Update()
+    {
+        agent.SetDestination(target.position);   // 매 프레임 "저기로 가"
+    }
+}</pre>
+  </div>
+  <div class="secret">
+    <h3>벽을 옮겼다면 다시 Bake</h3>
+    <p>NavMesh는 Bake한 순간의 사진이에요. 벽을 옮기거나 새로 놓으면 <b>Bake를 다시</b> 눌러야 지도도 바뀌어요. 게임 중에 움직이는 상자는 <b>NavMesh Obstacle</b> 부품에 <b>Carve</b>를 켜면 지도에 구멍을 뚫어 줘요.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>부품과 설정</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>부품</th><th>붙이는 곳</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><td class="m">NavMesh Surface</td><td>바닥 (또는 빈 오브젝트)</td><td>걸을 수 있는 곳 계산 (Bake)</td></tr>
+      <tr><td class="m">Nav Mesh Agent</td><td>적, NPC</td><td>길 찾아 걷기</td></tr>
+      <tr><td class="m">Nav Mesh Obstacle</td><td>움직이는 상자, 문</td><td>Agent가 피해 가게 (Carve)</td></tr>
+    </tbody></table></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Agent 설정 / 코드</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td class="m">Speed</td><td>최고 속도 (1초에 몇 칸)</td></tr>
+      <tr><td class="m">Angular Speed</td><td>도는 빠르기</td></tr>
+      <tr><td class="m">Stopping Distance</td><td>목적지에서 이만큼 남으면 멈춤 (공격 거리)</td></tr>
+      <tr><td class="m">agent.SetDestination(위치)</td><td>목적지 정하기</td></tr>
+      <tr><td class="m">agent.remainingDistance</td><td>남은 거리 (공격할지 판단)</td></tr>
+      <tr><td class="m">agent.isStopped = true</td><td>잠깐 멈추기 (죽었을 때)</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>직접 해 보기</h2>
+  <p>지도를 눌러 초록 플레이어를 옮겨 보세요. 빨간 적이 길을 찾아 쫓아가요. 아래 설정을 바꿔 보세요.</p>
+  <div class="lab nv" id="nv">
+    <div class="opts">
+      <label><input type="checkbox" id="nv-bake" checked> NavMesh Bake 됨</label>
+      <label><input type="checkbox" id="nv-nav" checked> NavMeshAgent로 이동 (끄면 Translate로 똑바로)</label>
+      <label><input type="checkbox" id="nv-box"> 노란 상자(장애물) 놓기</label>
+      <label><input type="checkbox" id="nv-carve" checked> 상자에 NavMesh Obstacle + Carve</label>
+    </div>
+    <div class="ctl">
+      <div class="lab-row"><label for="nv-sp">Speed</label><input type="range" id="nv-sp" min="1" max="8" step="0.5" value="3.5" style="max-width:160px"><span class="val" id="nv-spv">3.5</span></div>
+      <div class="lab-row"><label for="nv-st">Stopping Distance</label><input type="range" id="nv-st" min="0" max="3" step="0.5" value="0" style="max-width:160px"><span class="val" id="nv-stv">0</span></div>
+    </div>
+    <div class="nvmap" id="nv-map" aria-label="지도. 누르면 플레이어 이동"><svg viewBox="0 0 16 9" id="nv-svg"></svg></div>
+    <div class="nvinfo" id="nv-info" aria-live="polite"></div>
+    <div class="lab-row"><button type="button" id="nv-reset">처음으로</button></div>
+  </div>
+  <p class="lab-note">Translate로 똑바로 오면 벽 앞에서 막혀요. 상자를 놓고 Carve를 끄면 지도가 상자를 모르고 길을 짜서, 적이 상자에 걸려요. Stopping Distance를 2로 하면 플레이어 앞 2칸에서 멈춰요.</p>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>문제 풀기</h2>
+  <div class="q"><div class="q-head"><b>1번</b><span class="q-type">순서 맞히기</span></div><p>적이 길을 찾아 걷게 하려면 무엇을 먼저 해야 할까요? ① SetDestination 코드 ② 바닥에 NavMesh Surface + Bake ③ 적에 Nav Mesh Agent</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>② → ③ → ①</b>이에요. 지도가 있어야 Agent가 그 위에 설 수 있고, 그다음 목적지를 알려 줘요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>2번</b><span class="q-type">원인 찾기</span></div><p>Scene 창에서 벽을 새로 놓았는데, 적이 벽을 뚫고 가려다 걸려요. 왜일까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>NavMesh를 <b>다시 Bake하지 않았어요</b>. 지도는 Bake한 순간의 모습이라 새 벽을 몰라요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>3번</b><span class="q-type">설정 고르기</span></div><p>적이 플레이어에게 딱 붙지 말고 <b>2칸 앞</b>에서 멈춰 공격하게 하려면 어떤 값을 바꿀까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>Stopping Distance</b>를 2로 해요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>4번</b><span class="q-type">고쳐 보기</span></div><pre class="code cs">void Start()
+{
+    agent = GetComponent&lt;NavMeshAgent&gt;();
+    agent.SetDestination(target.position);
+}</pre><p>적이 처음 플레이어 자리까지만 가고, 플레이어가 움직여도 안 따라와요. 고쳐 보세요.</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>SetDestination을 <b>Update</b>로 옮겨요. Start에서는 한 번만 목적지를 알려 줘요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><p>적이 죽으면 그 자리에 멈추게 하고 싶어요. 코드 한 줄은?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><code class="i">agent.isStopped = true;</code> 또는 <code class="i">agent.enabled = false;</code>예요.</p></div></details></div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>이럴 땐?</h2>
+  <div class="err"><div class="err-sym"><span class="s1">SetDestination에서 에러</span><span class="msg">"SetDestination" can only be called on an active agent that has been placed on a NavMesh.</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>① Bake를 안 했거나 ② 적이 파란 영역 밖(공중, 벽 안)에 있거나 ③ Agent가 꺼져 있어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>바닥 NavMesh Surface에서 Bake를 누르고, Scene 창에서 파란 영역이 보이는지 확인해요. 적을 파란 바닥 위에 놓아요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">NavMeshAgent를 모른대요</span><span class="msg">error CS0246: The type or namespace name 'NavMeshAgent' could not be found (are you missing a using directive or an assembly reference?)</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>맨 위에 <code class="i">using UnityEngine.AI;</code>가 없어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>추가해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">NavMesh Surface 메뉴가 없어요</span><span class="msg">Add Component에서 검색이 안 됨</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>AI Navigation 패키지가 설치되지 않았어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Window → Package Manager → Unity Registry에서 AI Navigation을 설치해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">적이 덜덜 떨거나 이상하게 튀어요</span><span class="msg">에러 없음</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Nav Mesh Agent와 Rigidbody(중력 켜짐)가 서로 위치를 바꾸려고 싸워요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Agent로 움직이는 적은 Rigidbody를 빼거나 <b>Is Kinematic</b>을 켜요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">적이 플레이어 속으로 파고들어요</span><span class="msg">에러 없음. 겹쳐서 밀어냄</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Stopping Distance가 0이에요.</span></div>
+      <div class="row"><b>어떻게?</b><span>1.5 정도로 올리고, <code class="i">agent.remainingDistance &lt;= agent.stoppingDistance</code>일 때 공격해요.</span></div></div></div>
+  <p class="note-small">메뉴 이름과 메시지는 Unity 6 기준이에요. 버전에 따라 조금 다를 수 있어요.</p>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>다음에 배울 것</h2>
+  <div class="links">
+    <div class="lk"><span class="when">5개월차 2주차</span><span class="what">FPS (3D) 2/4</span><span class="why">AI 적 추가, NavMesh로 플레이어 추적</span></div>
+    <div class="lk"><span class="when">6개월차 1주차</span><span class="what">멀티플레이와 Photon 기초</span><span class="why">친구와 같은 방에서 플레이</span></div>
+    <div class="lk"><span class="when">6개월차</span><span class="what">간단한 게임 제작</span><span class="why">쫓아오는 적이 있는 내 게임</span></div>
+  </div>
+</section>
+<footer>유니티 기초 학습 자료 · NavMesh로 추적 · 이전: 레이캐스트 · 다음: 멀티플레이와 Photon 기초</footer>
+</div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const svg=$('nv-svg'),map=$('nv-map'),info=$('nv-info'),bake=$('nv-bake'),nav=$('nv-nav'),box=$('nv-box'),carve=$('nv-carve'),sp=$('nv-sp'),st=$('nv-st');
+  const W=16,H=9;
+  const WALLS=[[5,0,6,6],[10,3,11,9]]; // [x1,y1,x2,y2] 칸
+  const BOX=[7,6,9,8];
+  const inR=(x,y,r)=>x>=r[0]&&x<r[2]&&y>=r[1]&&y<r[3];
+  let enemy={x:1.5,y:1.5},player={x:14.5,y:1.5},path=[],raf=null,last=0,errShown=false;
+  function blockedMap(withBox){const g=[];for(let y=0;y<H;y++){g[y]=[];for(let x=0;x<W;x++)g[y][x]=WALLS.some(r=>inR(x,y,r))||(withBox&&inR(x,y,BOX));}return g;}
+  function realBlocked(x,y){const cx=Math.floor(x),cy=Math.floor(y);if(cx<0||cy<0||cx>=W||cy>=H)return true;return WALLS.some(r=>inR(cx,cy,r))||(box.checked&&inR(cx,cy,BOX));}
+  function findPath(){ // 8방향 A*
+    const g=blockedMap(box.checked&&carve.checked);
+    const sx=Math.floor(enemy.x),sy=Math.floor(enemy.y),tx=Math.floor(player.x),ty=Math.floor(player.y);
+    if(g[ty][tx])return [];
+    const key=(x,y)=>y*W+x,open=[[sx,sy]],gs={},from={};gs[key(sx,sy)]=0;
+    const hh=(x,y)=>Math.hypot(x-tx,y-ty);const closed=new Set();
+    while(open.length){open.sort((a,b)=>(gs[key(...a)]+hh(...a))-(gs[key(...b)]+hh(...b)));const [x,y]=open.shift();const k=key(x,y);
+      if(x===tx&&y===ty){const p=[];let c=k;while(c!==undefined){p.unshift([c%W+.5,Math.floor(c/W)+.5]);c=from[c];}p[p.length-1]=[player.x,player.y];return p.slice(1);}
+      if(closed.has(k))continue;closed.add(k);
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H||g[ny][nx])continue;if(dx&&dy&&(g[y][nx]||g[ny][x]))continue;
+        const ng=gs[k]+Math.hypot(dx,dy),nk=key(nx,ny);if(gs[nk]===undefined||ng<gs[nk]){gs[nk]=ng;from[nk]=k;open.push([nx,ny]);}}}
+    return [];
+  }
+  function draw(){
+    const g=blockedMap(box.checked&&carve.checked);let h='';
+    if(bake.checked)for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!g[y][x])h+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#9fd0ff" fill-opacity="0.45" stroke="#e9efe3" stroke-width="0.04"/>';
+    WALLS.forEach(r=>h+='<rect x="'+r[0]+'" y="'+r[1]+'" width="'+(r[2]-r[0])+'" height="'+(r[3]-r[1])+'" fill="#6b7686"/>');
+    if(box.checked)h+='<rect x="'+BOX[0]+'" y="'+BOX[1]+'" width="2" height="2" fill="#f5c64a" stroke="#b8901d" stroke-width="0.08"/>';
+    if(path.length&&nav.checked&&bake.checked){h+='<polyline points="'+[[enemy.x,enemy.y]].concat(path).map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#2d63a6" stroke-width="0.08" stroke-dasharray="0.25 0.15"/>';}
+    const sd=+st.value;if(sd>0)h+='<circle cx="'+player.x+'" cy="'+player.y+'" r="'+sd+'" fill="none" stroke="#1d7357" stroke-width="0.05" stroke-dasharray="0.15 0.1"/>';
+    h+='<circle cx="'+player.x+'" cy="'+player.y+'" r="0.38" fill="#1d7357"/><circle cx="'+enemy.x+'" cy="'+enemy.y+'" r="0.38" fill="#e2574c"/>';
+    svg.innerHTML=h;
+  }
+  function setInfo(t,e){info.textContent=t;info.className='nvinfo'+(e?' e':'');}
+  function step(n){
+    const dt=Math.min(.05,(n-last)/1000);last=n;
+    const speed=+sp.value,sd=+st.value,dist=Math.hypot(player.x-enemy.x,player.y-enemy.y);
+    let moving=false;
+    if(!nav.checked){
+      if(dist>Math.max(sd,0.75)){const dx=(player.x-enemy.x)/dist,dy=(player.y-enemy.y)/dist,nx=enemy.x+dx*speed*dt,ny=enemy.y+dy*speed*dt;
+        if(!realBlocked(nx+dx*.38,ny+dy*.38)){enemy.x=nx;enemy.y=ny;moving=true;setInfo('transform.Translate로 똑바로 가는 중');}
+        else setInfo('벽에 막혀서 제자리예요. 똑바로만 가면 돌아갈 줄 몰라요.',true);}
+      else setInfo('도착했어요');
+    }else if(!bake.checked){setInfo('"SetDestination" can only be called on an active agent that has been placed on a NavMesh.',true);}
+    else{
+      if(dist<=Math.max(sd,0.05)||!path.length){setInfo(path.length||dist<=Math.max(sd,0.05)?'도착! remainingDistance = '+dist.toFixed(1)+(sd?' (Stopping Distance '+sd+')':''):'갈 수 있는 길이 없어요');}
+      else{let budget=speed*dt;
+        while(budget>0&&path.length){const [tx,ty]=path[0],d=Math.hypot(tx-enemy.x,ty-enemy.y);
+          if(d<=budget){
+            if(box.checked&&!carve.checked&&realBlocked(tx,ty)){budget=0;setInfo('지도(NavMesh)는 상자를 몰라서 그대로 가다가 상자에 걸렸어요. Carve를 켜거나 다시 Bake해요.',true);break;}
+            enemy.x=tx;enemy.y=ty;path.shift();budget-=d;}
+          else{const nx=enemy.x+(tx-enemy.x)/d*budget,ny=enemy.y+(ty-enemy.y)/d*budget;
+            if(box.checked&&!carve.checked&&realBlocked(nx+(tx-enemy.x)/d*.38,ny+(ty-enemy.y)/d*.38)){setInfo('지도(NavMesh)는 상자를 몰라서 그대로 가다가 상자에 걸렸어요. Carve를 켜거나 다시 Bake해요.',true);budget=0;break;}
+            enemy.x=nx;enemy.y=ny;budget=0;moving=true;setInfo('agent.SetDestination(target.position)  → 길 찾아 가는 중');}
+          if(Math.hypot(player.x-enemy.x,player.y-enemy.y)<=sd){path=[];break;}
+        }
+      }
+    }
+    draw();
+    raf=moving?requestAnimationFrame(step):null;
+  }
+  function go(){path=(nav.checked&&bake.checked)?findPath():[];if(raf)cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(step);}
+  map.addEventListener('pointerdown',e=>{const r=map.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+    if(realBlocked(x,y)){setInfo('벽이나 상자 위에는 놓을 수 없어요.',true);return;}player={x,y};go();});
+  [bake,nav,box,carve].forEach(el=>el.addEventListener('change',()=>{draw();go();}));
+  sp.addEventListener('input',()=>{$('nv-spv').textContent=sp.value;});
+  st.addEventListener('input',()=>{$('nv-stv').textContent=st.value;draw();go();});
+  $('nv-reset').addEventListener('click',()=>{enemy={x:1.5,y:1.5};player={x:14.5,y:1.5};go();});
+  draw();go();
+})();
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const RX=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|NULL|typedef|new|delete|nullptr)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  const CSK=/^(public|private|protected|class|using|static|string|bool|true|false|foreach|in|var|null|this|override|ref|out|base|namespace)$/;
+  const CK=/^(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|new|delete|typedef)$/;
+  const RXC=/(\/\/[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  function hlCs(src){let out='',last=0;src.replace(RXC,(m,c,s,p,w,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;const kw=w&&(CSK.test(w)||CK.test(w));out+=(w&&!kw)?esc(m):'<span class="'+(c?'c':s?'s':(p||kw)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  function hl(src,cs){if(cs)return hlCs(src);let out='',last=0;src.replace(RX,(m,c,s,p,k,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;out+='<span class="'+(c?'c':s?'s':(p||k)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  window.hlC=hl;
+  document.querySelectorAll('pre.code').forEach(p=>{p.innerHTML=hl(p.textContent,p.classList.contains('cs'))});
+  function build(root,T){
+  if(!T||!root) return;
+  root.className='tracer';
+  root.innerHTML='<div class="tr-body"><div class="tr-code"></div><div class="tr-state"><div><div class="lbl">'+(T.memLabel||'지금 있는 변수')+'</div><div class="tr-mem"></div></div><div><div class="lbl">'+(T.outLabel||'화면에 나온 글자')+'</div><div class="tr-out"></div></div><div class="tr-note" aria-live="polite"></div></div></div><div class="tr-ctrl"><button type="button" data-a="reset">처음으로</button><button type="button" data-a="prev">한 줄 뒤로</button><button type="button" data-a="next" class="primary">다음 줄 실행</button><span class="pos"></span></div>';
+  const q=s=>root.querySelector(s);
+  q('.tr-code').innerHTML=T.code.map((l,i)=>'<div class="tr-line"><span class="ln">'+(i+1)+'</span><span>'+(hl(l,T.cs)||' ')+'</span></div>').join('');
+  const lines=[...root.querySelectorAll('.tr-line')];
+  let step=0;
+  function stateAt(n){const mem={};let out='';for(let i=0;i<n;i++){const s=T.steps[i];if(s.mem)for(const k in s.mem){if(s.mem[k]===null)delete mem[k];else mem[k]=s.mem[k];}if(s.out)out+=s.out;}return{mem,out};}
+  function show(v){
+    if(Array.isArray(v))return '<div class="arr">'+v.map((x,i)=>'<div class="ac"><span class="cell">'+esc(x)+'</span><small>['+i+']</small></div>').join('')+'</div>';
+    if(v&&typeof v==='object'&&v.f)return '<div class="rec">'+Object.keys(v.f).map(k=>'<span>'+esc(k)+' : <b>'+esc(v.f[k])+'</b></span>').join('')+'</div>'+(v.a?'<small>'+esc(v.a)+'</small>':'');
+    if(v&&typeof v==='object')return '<span class="cell">'+esc(v.v)+'</span><small>'+esc(v.a)+'</small>';
+    return '<span class="cell">'+esc(v)+'</span>';
+  }
+  function render(){
+    const cur=stateAt(step),prev=stateAt(Math.max(0,step-1));
+    lines.forEach((el,i)=>el.classList.toggle('on',step>0&&T.steps[step-1].ln===i));
+    const keys=Object.keys(cur.mem);
+    q('.tr-mem').innerHTML=keys.length?keys.map(k=>'<div class="named'+(step>0&&JSON.stringify(cur.mem[k])!==JSON.stringify(prev.mem[k])?' changed':'')+'"><span class="nametag">'+esc(k)+'</span>'+show(cur.mem[k])+'</div>').join(''):'<span class="empty">아직 만든 변수가 없어요</span>';
+    q('.tr-out').textContent=cur.out;
+    q('.tr-note').textContent=step===0?'"다음 줄 실행"을 눌러 시작해요.':T.steps[step-1].note;
+    q('.pos').textContent=step+' / '+T.steps.length;
+    q('[data-a=prev]').disabled=q('[data-a=reset]').disabled=step===0;
+    q('[data-a=next]').disabled=step===T.steps.length;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='next'&&step<T.steps.length)step++;else if(a==='prev'&&step>0)step--;else if(a==='reset')step=0;else return;render();});
+  render();
+  }
+  build(document.getElementById('tracer'),window.TRACE);
+  document.querySelectorAll('[data-trace]').forEach(el=>build(el,(window.TRACES||{})[el.dataset.trace]));
+})();
+</script>
+
+</body>
+</html>
