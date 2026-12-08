@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}code,pre,kbd,.tr-code,.screen{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<title>유니티 기초 · Transform과 Vector3</title>
+
+</head>
+<body>
+<a href="./" style="display:inline-block;margin:14px 16px 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft,#e3edf9);color:var(--accent,#2d63a6);font:600 14px/1.4 'IBM Plex Sans KR','Malgun Gothic',sans-serif;text-decoration:none">← 전체 목차</a>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: C 기초 학습 자료 공통 틀. 한 칼럼, 강의 8단계 섹션, 이름표 상자 그림 */
+:root{--bg:#f3f6fa;--surface:#ffffff;--fg:#1d2533;--muted:#5c6779;--line:#dde3ec;--accent:#2d63a6;--accent-soft:#e3edf9;--tag:#f5c64a;--tag-fg:#3a2c00;--tag-soft:#fdf4d9;--code-bg:#1d2430;--code-fg:#e3e8ef;--code-dim:#8793a3;--code-kw:#8cc2f0;--code-num:#f2b77a;--code-str:#9fd6a8;--ok:#1d7357;--ok-soft:#e1f3ea;--bad:#b23b3b;--bad-soft:#fae5e5;--font-head:"Jua","IBM Plex Sans KR","Malgun Gothic",sans-serif;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:14px;margin-bottom:24px}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.2;text-wrap:balance}
+h1 .sub{display:block;font-size:.5em;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:60ch;font-size:17.5px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:6px 0 30px}
+.hero .eq{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:26px;font-weight:700;padding:8px 18px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.chip.y{background:var(--tag);color:var(--tag-fg)}
+.named{display:grid;justify-items:center;gap:6px}
+.nametag{font-family:var(--font-head);font-size:19px;background:var(--tag);color:var(--tag-fg);padding:2px 16px;border-radius:8px;transform:rotate(-3deg)}
+.cell{font-family:var(--font-mono);font-size:24px;font-weight:700;min-width:80px;text-align:center;padding:10px 14px;border:3px solid var(--accent);border-radius:14px;background:var(--surface)}
+.named small{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
+nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+nav.steps a{font-size:14.5px;text-decoration:none;color:var(--fg);padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.steps a b{color:var(--accent);margin-right:5px}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--accent);outline:none}
+section{margin-bottom:52px;scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:400;font-size:28px;margin:0 0 16px;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:20px;flex-shrink:0}
+h3{font-family:var(--font-head);font-weight:400;font-size:21px;margin:26px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.key{background:var(--tag-soft);border-radius:14px;padding:16px 20px;margin:0 0 18px;font-size:20px;font-weight:700;line-height:1.5}
+.key small{display:block;font-weight:400;font-size:15.5px;color:var(--muted);margin-top:6px}
+code.i{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.story>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.story .who{font-weight:700;margin-bottom:4px}.story .bad{color:var(--bad)}.story .good{color:var(--ok)}
+.story .res{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.story{grid-template-columns:1fr}}
+pre.code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:15px;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:0 0 16px}
+.c{color:var(--code-dim)}.k{color:var(--code-kw)}.nm{color:var(--code-num)}.s{color:var(--code-str)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0 18px}
+.part{display:grid;justify-items:center;gap:6px}
+.part code{font-family:var(--font-mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--surface);border:2px solid var(--line)}
+.part span{font-size:13.5px;color:var(--muted);font-weight:600}
+.part.p-a code{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.part.p-b code{background:var(--tag);border-color:var(--tag);color:var(--tag-fg)}
+.part.p-c code{color:var(--code-num);border-color:var(--code-num)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;display:grid;gap:12px}
+.way.main{border:2px solid var(--accent)}
+.way-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.way-head h3{margin:0}
+.badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--surface)}
+.way pre.code,.way p,.way .tablewrap{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .t{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent)}
+.card .w{font-weight:700}.card .e{font-size:15px;color:var(--muted)}
+.card pre{margin:4px 0 0;font-family:var(--font-mono);font-size:14px;background:var(--bg);padding:7px 11px;border-radius:8px;overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+td.m{font-family:var(--font-mono)}
+.secret{background:var(--surface);border:2px dashed var(--tag);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.secret h3{margin:0 0 8px}.secret pre.code{margin:8px 0}
+.tracer{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:620px){.tr-body{grid-template-columns:1fr}}
+.tr-code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:14.5px;padding:14px 0;overflow-x:auto;min-width:0}
+.tr-line{padding:3px 16px;white-space:pre;display:flex;gap:12px;border-left:4px solid transparent}
+.tr-line .ln{color:var(--code-dim);width:1.4em;text-align:right;flex-shrink:0}
+.tr-line.on{background:rgba(140,194,240,.18);border-left-color:var(--tag)}
+.tr-state{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.tr-mem{display:flex;gap:16px;flex-wrap:wrap;min-height:100px;align-items:flex-end}
+.tr-mem .cell{font-size:20px;min-width:64px}
+.tr-mem .named.changed>.cell,.tr-mem .named.changed .rec,.tr-mem .named.changed .arr{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.arr{display:flex;gap:4px;flex-wrap:wrap}.arr .ac{display:grid;justify-items:center;gap:2px}
+.arr .cell{min-width:48px;font-size:18px;padding:8px}
+.arr small{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.rec{border:3px solid var(--accent);border-radius:14px;background:var(--surface);padding:8px 14px;font-family:var(--font-mono);font-size:15px;display:grid;gap:2px}
+.empty{color:var(--muted);font-size:15px}
+.tr-out{font-family:var(--font-mono);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;min-height:64px;white-space:pre-wrap}
+.tr-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px;min-height:50px}
+.tr-ctrl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-ctrl .pos{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:14px;margin-bottom:16px}
+.lab-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab label{font-weight:700;font-size:14.5px;min-width:7em}
+.lab input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+.lab .val{font-family:var(--font-mono);font-weight:700;font-size:18px;min-width:2em}
+.lab pre.code{margin:0}
+.screen{font-family:var(--font-mono);font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.lab-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.q-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-head b{font-family:var(--font-head);font-weight:400;font-size:22px;color:var(--accent)}
+.q-type{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.q-type.hard{background:var(--tag-soft);color:var(--tag-fg)}
+.q p{margin-bottom:10px}.q ul{margin:0 0 10px;padding-left:22px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .ans{padding-top:8px}details .ans p{margin-bottom:6px}
+.trap{font-size:14.5px;background:var(--tag-soft);border-radius:10px;padding:8px 14px;margin-top:6px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.err-sym{padding:14px 20px;background:var(--bad-soft);display:grid;gap:4px}
+.err-sym .s1{font-weight:700;color:var(--bad);font-size:17.5px}
+.err-sym .msg{font-family:var(--font-mono);font-size:13px;color:var(--fg);opacity:.85;word-break:break-all}
+.err-body{padding:14px 20px;display:grid;gap:8px}
+.err-body .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.err-body .row b{color:var(--muted);font-size:14.5px;padding-top:2px}
+.err-body .row>span{min-width:0}
+.err-body pre.code{margin:6px 0 0;font-size:14px;padding:10px 14px}
+@media (max-width:480px){.err-body .row{grid-template-columns:1fr;gap:0}}
+.note-small{font-size:14px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.lk .when{font-size:13px;color:var(--accent);font-weight:700}
+.lk .what{font-family:var(--font-head);font-size:19px}
+.lk .why{font-size:14.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.tf3{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tf3>div{display:grid;justify-items:center;gap:6px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;min-width:120px}
+.tf3 .pic{height:70px;display:grid;place-items:center}
+.tf3 .sq{width:34px;height:34px;background:#e2574c;border-radius:6px}
+.tf3 b{font-family:var(--font-mono);font-size:15px}
+.tf3 small{color:var(--muted);font-size:13px}
+.world{position:relative;width:100%;aspect-ratio:12/7;border-radius:12px;overflow:hidden;border:1px solid var(--line);background-color:#eef6ff;background-image:linear-gradient(#cddff3 1px,transparent 1px),linear-gradient(90deg,#cddff3 1px,transparent 1px);background-size:calc(100%/12) calc(100%/7);background-position:center}
+.world .ax{position:absolute;background:#8aa6c8}
+.world .ax.x{left:0;right:0;top:50%;height:2px;margin-top:-1px}
+.world .ax.y{top:0;bottom:0;left:50%;width:2px;margin-left:-1px}
+.world .o{position:absolute;left:50%;top:50%;font:700 11px var(--font-mono);color:#4f6b8c;transform:translate(4px,2px)}
+.world .pl{position:absolute;width:calc(100%/12);aspect-ratio:1;margin:calc(-100%/24) 0 0 calc(-100%/24);transition:left .25s,top .25s,transform .25s}
+.world .pl .body{position:absolute;inset:0;background:#e2574c;border-radius:6px}
+.world .pl .nose{position:absolute;left:100%;top:50%;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:10px solid #e2574c;margin-top:-7px}
+.world .ghost{position:absolute;width:8px;height:8px;border-radius:50%;background:#f5c64a;margin:-4px 0 0 -4px;opacity:.9}
+.world .msg{position:absolute;left:8px;bottom:6px;font-size:12px;font-weight:700;color:#b23b3b}
+.tfl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:620px){.tfl{grid-template-columns:1fr}}
+.tfl .ctl{display:grid;gap:8px;align-content:start}
+.tfl .ctl .lab-row label{min-width:5.5em}
+.insp2{font-family:var(--font-mono);font-size:13.5px;background:var(--bg);border-radius:10px;padding:10px 12px;display:grid;gap:3px}
+.insp2 b{font-family:var(--font-body);font-size:14px}
+.insp2 span{white-space:pre}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="crumb">3개월차 · 1주차 · 유니티 기초</div>
+  <h1>Transform과 Vector3<span class="sub">어디에, 어느 방향으로, 얼마나 크게</span></h1>
+  <p class="lead">모든 오브젝트는 <b>Transform</b> 부품을 하나씩 갖고 있어요. 위치·회전·크기 세 가지를 담아요. 그리고 이 세 값은 숫자 3개짜리 묶음인 <b>Vector3</b>로 적어요.</p>
+</header>
+
+<div class="hero" aria-label="같은 빨간 상자를 위치, 회전, 크기만 바꿔 세 번 그린 그림">
+  <div class="tf3">
+    <div><div class="pic"><div class="sq" style="transform:translate(18px,-12px)"></div></div><b>Position</b><small>어디에 (위치)</small></div>
+    <div><div class="pic"><div class="sq" style="transform:rotate(45deg)"></div></div><b>Rotation</b><small>어느 방향으로 (회전)</small></div>
+    <div><div class="pic"><div class="sq" style="transform:scale(1.6)"></div></div><b>Scale</b><small>얼마나 크게 (크기)</small></div>
+  </div>
+</div>
+
+<nav class="steps" aria-label="학습 단계">
+  <a href="#s1"><b>1</b>Transform이란?</a><a href="#s2"><b>2</b>왜 Vector3?</a><a href="#s3"><b>3</b>코드로 움직이기</a><a href="#s4"><b>4</b>자주 쓰는 것들</a><a href="#s5"><b>5</b>직접 해 보기</a><a href="#s6"><b>6</b>문제 풀기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>다음에 배울 것</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>Transform이란?</h2>
+  <div class="key">오브젝트의 위치·회전·크기를 담은 부품이에요. 모든 오브젝트에 꼭 하나 있어요.<small>Inspector 맨 위 칸. 지울 수 없어요</small></div>
+  <p>Inspector에서 오브젝트를 누르면 맨 위에 Transform이 보여요. 칸이 <b>X, Y, Z</b> 세 개씩 있어요. 2D 게임에서는 주로 <b>X(오른쪽)</b>와 <b>Y(위쪽)</b>만 써요.</p>
+  <p>수학 시간의 좌표처럼 <b>오른쪽이 +X</b>, <b>위쪽이 +Y</b>예요. C 콘솔 화면은 아래로 갈수록 줄 번호가 커졌는데, 유니티는 <b>위로 갈수록 Y가 커져요</b>.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>왜 Vector3?</h2>
+  <div class="cards">
+    <div class="card"><span class="t">x, y, z</span><span class="w">숫자 3개를 한 번에</span><span class="e">C였다면 <code class="i">float x, y, z;</code> 변수 3개를 따로 만들었을 거예요. Vector3는 이걸 묶은 구조체예요.</span></div>
+    <div class="card"><span class="t">a + b</span><span class="w">한 번에 계산</span><span class="e">Vector3끼리 더하면 x는 x끼리, y는 y끼리 더해져요. 위치에 "움직일 양"을 더하면 이동이에요.</span></div>
+    <div class="card"><span class="t">2D도</span><span class="w">Z는 0으로</span><span class="e">2D 게임도 속은 3D예요. Z는 보통 0으로 두고 X, Y만 바꿔요.</span></div>
+  </div>
+<pre class="code">// C 구조체로 만들어 보면 이런 모양이에요
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};</pre>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>코드로 움직이기</h2>
+  <div class="way main">
+    <div class="way-head"><span class="badge">방법 1</span><h3>위치를 직접 정하기 (순간이동)</h3></div>
+<pre class="code cs">void Start()
+{
+    transform.position = new Vector3(2f, 1f, 0f);   // (2, 1)로 딱 옮기기
+}</pre>
+    <p><code class="i">transform</code>은 "내가 붙어 있는 오브젝트의 Transform"이에요. 소문자로 써요.</p>
+  </div>
+  <div class="way main">
+    <div class="way-head"><span class="badge">방법 2</span><h3>지금 위치에서 조금씩 (이동)</h3></div>
+<pre class="code cs">void Update()
+{
+    transform.Translate(0.1f, 0f, 0f);               // 매 프레임 오른쪽으로 0.1
+    // 같은 뜻: transform.position += new Vector3(0.1f, 0f, 0f);
+}</pre>
+    <p>Update는 매 프레임 불리니까, 조금씩 계속 움직여요. (컴퓨터마다 빠르기가 다른 문제는 다음 시간에 <b>Time.deltaTime</b>으로 해결해요)</p>
+  </div>
+  <div class="way">
+    <div class="way-head"><span class="badge">회전 · 크기</span><h3>돌리기와 키우기</h3></div>
+<pre class="code cs">transform.Rotate(0f, 0f, 90f);                      // Z축으로 90도 돌리기 (2D 회전)
+transform.localScale = new Vector3(2f, 2f, 1f);      // 가로 2배, 세로 2배</pre>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Inspector 칸</th><th>코드</th><th>자료형</th></tr></thead>
+    <tbody>
+      <tr><td>Position</td><td class="m">transform.position</td><td class="m">Vector3</td></tr>
+      <tr><td>Rotation</td><td class="m">transform.eulerAngles</td><td class="m">Vector3 (도 단위)</td></tr>
+      <tr><td>Scale</td><td class="m">transform.localScale</td><td class="m">Vector3 (1이 원래 크기)</td></tr>
+    </tbody></table></div>
+  <div class="secret">
+    <h3>숫자 뒤의 f</h3>
+    <p>C#에서 <code class="i">1.5</code>는 double이에요. Vector3는 float를 받아서 <code class="i">1.5f</code>처럼 <b>f</b>를 붙여요. 정수(<code class="i">2</code>)는 f를 안 붙여도 돼요.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>자주 쓰는 것들</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>코드</th><th>값</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td class="m">Vector3.zero</td><td class="m">(0, 0, 0)</td><td>원점</td></tr>
+      <tr><td class="m">Vector3.one</td><td class="m">(1, 1, 1)</td><td>원래 크기 (Scale)</td></tr>
+      <tr><td class="m">Vector3.right</td><td class="m">(1, 0, 0)</td><td>오른쪽 한 칸</td></tr>
+      <tr><td class="m">Vector3.left</td><td class="m">(-1, 0, 0)</td><td>왼쪽 한 칸</td></tr>
+      <tr><td class="m">Vector3.up</td><td class="m">(0, 1, 0)</td><td>위 한 칸</td></tr>
+      <tr><td class="m">Vector3.down</td><td class="m">(0, -1, 0)</td><td>아래 한 칸</td></tr>
+    </tbody></table></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>계산</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><td class="m">new Vector3(1, 2, 0) + new Vector3(3, 0, 0)</td><td class="m">(4, 2, 0)</td></tr>
+      <tr><td class="m">Vector3.right * 5</td><td class="m">(5, 0, 0)</td></tr>
+      <tr><td class="m">transform.position.x</td><td>지금 X 값 읽기 (읽기만 돼요)</td></tr>
+    </tbody></table></div>
+  <div class="secret">
+    <h3>Translate와 position +=는 조금 달라요</h3>
+    <p><code class="i">Translate</code>는 <b>오브젝트가 바라보는 방향</b> 기준이에요. 오브젝트를 90도 돌려 놓고 <code class="i">Translate(1, 0, 0)</code>을 하면 위로 가요. <code class="i">position +=</code>는 <b>세상 기준</b>이라 돌려 놓아도 오른쪽으로 가요. 아래 실험에서 직접 비교해 보세요.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>직접 해 보기</h2>
+  <p>슬라이더로 Inspector 값을 바꿔 보세요. 그다음 <b>Rotation Z를 90</b>으로 하고 아래 두 버튼을 눌러 비교해 보세요. 칸 하나가 1이에요.</p>
+  <div class="lab tfl" id="tf">
+    <div class="ctl">
+      <div class="lab-row"><label for="tf-x">Position X</label><input type="range" id="tf-x" min="-5" max="5" step="0.5" value="0"><span class="val" id="tf-xv">0</span></div>
+      <div class="lab-row"><label for="tf-y">Position Y</label><input type="range" id="tf-y" min="-3" max="3" step="0.5" value="0"><span class="val" id="tf-yv">0</span></div>
+      <div class="lab-row"><label for="tf-r">Rotation Z</label><input type="range" id="tf-r" min="0" max="360" step="15" value="0"><span class="val" id="tf-rv">0</span></div>
+      <div class="lab-row"><label for="tf-s">Scale</label><input type="range" id="tf-s" min="0.5" max="2" step="0.25" value="1"><span class="val" id="tf-sv">1</span></div>
+      <div class="lab-row"><button type="button" data-a="tr">Translate(1, 0, 0)</button><button type="button" data-a="pos">position += (1, 0, 0)</button><button type="button" data-a="reset">처음으로</button></div>
+    </div>
+    <div style="display:grid;gap:8px;align-content:start">
+      <div class="world" id="tf-w"><div class="ax x"></div><div class="ax y"></div><span class="o">(0,0)</span><div class="pl" id="tf-pl"><div class="body"></div><div class="nose"></div></div><span class="msg" id="tf-msg"></span></div>
+      <div class="insp2" id="tf-insp"></div>
+    </div>
+  </div>
+  <pre class="code cs" id="tf-code"></pre>
+  <p class="lab-note">세모(코)가 오브젝트가 바라보는 오른쪽(로컬 X)이에요. Rotation Z가 0이면 두 버튼은 똑같이 움직여요. 돌려 놓으면 Translate만 코 방향으로 가요.</p>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>문제 풀기</h2>
+  <div class="q"><div class="q-head"><b>1번</b><span class="q-type">결과 맞히기</span></div><pre class="code cs">transform.position = new Vector3(3, 2, 0);
+transform.position += new Vector3(-1, 4, 0);</pre><p>오브젝트의 위치는?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>(2, 6, 0)</b>이에요. x는 3 + (−1), y는 2 + 4예요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>2번</b><span class="q-type">방향 알기</span></div><p>2D 게임에서 오브젝트를 <b>아래로</b> 한 칸 옮기려면 position에 무엇을 더할까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><code class="i">Vector3.down</code>, 즉 <b>(0, -1, 0)</b>이에요. 유니티는 위가 +Y예요.</p><div class="trap">많이 틀리는 답: (0, 1, 0) (C 콘솔처럼 아래가 +라고 생각해서)</div></div></details></div>
+  <div class="q"><div class="q-head"><b>3번</b><span class="q-type">고쳐 보기</span></div><pre class="code cs">transform.position.x = 5;</pre><p>에러가 나요. X만 5로 바꾸려면 어떻게 할까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>position은 <b>통째로</b> 바꿔야 해요. 꺼내서 고친 뒤 다시 넣어요.</p><pre class="code cs">Vector3 p = transform.position;
+p.x = 5;
+transform.position = p;</pre></div></details></div>
+  <div class="q"><div class="q-head"><b>4번</b><span class="q-type">결과 맞히기</span></div><pre class="code cs">void Update()
+{
+    transform.Rotate(0, 0, 1);
+}</pre><p>이 오브젝트는 어떻게 될까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>매 프레임 1도씩 <b>계속 빙글빙글 돌아요</b>. Update는 매 프레임 불리고, Rotate는 "지금보다 더" 돌려요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><p>Rotation Z가 90인 오브젝트에 <code class="i">transform.Translate(1, 0, 0);</code>을 하면 어느 쪽으로 움직일까요? <code class="i">transform.position += Vector3.right;</code>는요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>Translate는 <b>위쪽</b>(바라보는 방향), position +=는 <b>오른쪽</b>(세상 기준)이에요. 5번 실험에서 확인해 보세요.</p></div></details></div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>이럴 땐?</h2>
+  <div class="err"><div class="err-sym"><span class="s1">position.x에 값을 넣으면 에러</span><span class="msg">error CS1612: Cannot modify the return value of 'Transform.position' because it is not a variable</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">transform.position</code>은 위치의 <b>복사본</b>을 돌려줘요. 복사본의 x를 바꿔 봐야 소용없어서 막아요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Vector3 변수로 꺼내서 고친 뒤 다시 넣어요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">소수를 넣으면 에러</span><span class="msg">error CS1503: Argument 1: cannot convert from 'double' to 'float'</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">1.5</code>는 double이라 float 칸에 못 들어가요.</span></div>
+      <div class="row"><b>어떻게?</b><span><code class="i">new Vector3(1.5f, 0, 0)</code>처럼 f를 붙여요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">Vector3 앞에 new를 안 썼어요</span><span class="msg">error CS1955: Non-invocable member 'Vector3' cannot be used like a method.</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>새 Vector3를 만들 땐 <code class="i">new</code>가 필요해요.</span></div>
+      <div class="row"><b>어떻게?</b><span><code class="i">Vector3(1, 0, 0)</code> → <code class="i">new Vector3(1, 0, 0)</code></span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">rotation에 Vector3를 넣으면 에러</span><span class="msg">error CS0029: Cannot implicitly convert type 'UnityEngine.Vector3' to 'UnityEngine.Quaternion'</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">transform.rotation</code>은 Vector3가 아니라 Quaternion이라는 다른 자료형이에요.</span></div>
+      <div class="row"><b>어떻게?</b><span>각도로 정하려면 <code class="i">transform.eulerAngles = new Vector3(0, 0, 90);</code> 또는 <code class="i">transform.rotation = Quaternion.Euler(0, 0, 90);</code></span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">오브젝트가 순식간에 화면 밖으로 사라져요</span><span class="msg">에러 없음, Play 하자마자 안 보임</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Update에서 움직이는 양이 너무 커요. 1초에 60번 불리니까 <code class="i">Translate(1, 0, 0)</code>이면 1초에 60칸이에요.</span></div>
+      <div class="row"><b>어떻게?</b><span>움직이는 양을 줄이거나, 다음 시간에 배울 <code class="i">Time.deltaTime</code>을 곱해요. Pause 후 Scene에서 F를 눌러 어디 갔는지 찾아봐요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">2D인데 오브젝트가 안 보여요</span><span class="msg">Position Z가 -20 (카메라 뒤)</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>2D 카메라는 Z = -10에 있어요. 오브젝트 Z가 카메라보다 뒤(더 작은 값)면 안 찍혀요.</span></div>
+      <div class="row"><b>어떻게?</b><span>2D 오브젝트는 Position Z를 0으로 둬요.</span></div></div></div>
+  <p class="note-small">메시지는 Unity 6 기준이에요. 버전에 따라 문구가 조금 다를 수 있어요.</p>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>다음에 배울 것</h2>
+  <div class="links">
+    <div class="lk"><span class="when">3개월차 1주차</span><span class="what">키보드 입력과 Time.deltaTime</span><span class="why">키를 누를 때만, 모든 컴퓨터에서 같은 빠르기로</span></div>
+    <div class="lk"><span class="when">3개월차 1주차</span><span class="what">프리팹과 Instantiate</span><span class="why">원하는 position에 오브젝트 만들기</span></div>
+    <div class="lk"><span class="when">4개월차</span><span class="what">Roll a Ball (3D)</span><span class="why">Z까지 쓰는 3D 이동</span></div>
+  </div>
+</section>
+<footer>유니티 기초 학습 자료 · Transform과 Vector3 · 이전: 유니티 화면 구성 · 다음: 키보드 입력과 Time.deltaTime</footer>
+</div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const X=$('tf-x'),Y=$('tf-y'),R=$('tf-r'),S=$('tf-s'),pl=$('tf-pl'),msg=$('tf-msg'),insp=$('tf-insp'),code=$('tf-code'),w=$('tf-w');
+  let x=0,y=0,r=0,s=1,last='';
+  const f=n=>{n=Math.round(n*100)/100;return (Object.is(n,-0)?0:n)+'';};
+  function draw(){
+    $('tf-xv').textContent=f(x);$('tf-yv').textContent=f(y);$('tf-rv').textContent=r;$('tf-sv').textContent=s;
+    pl.style.left=(50+x/12*100)+'%';pl.style.top=(50-y/7*100)+'%';
+    pl.style.transform='rotate('+(-r)+'deg) scale('+s+')';
+    msg.textContent=(Math.abs(x)>6||Math.abs(y)>3.5)?'화면 밖으로 나갔어요! (처음으로를 눌러요)':'';
+    insp.innerHTML='<b>Transform</b><span>Position  X '+f(x)+'  Y '+f(y)+'  Z 0</span><span>Rotation  X 0  Y 0  Z '+r+'</span><span>Scale     X '+s+'  Y '+s+'  Z 1</span>';
+    const src='// 지금 Inspector 값을 코드로 쓰면\ntransform.position = new Vector3('+fv(x)+', '+fv(y)+', 0);\ntransform.eulerAngles = new Vector3(0, 0, '+r+');\ntransform.localScale = new Vector3('+fv(s)+', '+fv(s)+', 1);'+(last?'\n\n'+last:'');
+    code.innerHTML=window.hlC?window.hlC(src,true):src;
+  }
+  const fv=n=>{const t=f(n);return t.indexOf('.')>=0?t+'f':t;};
+  function sync(){X.value=x;Y.value=y;}
+  X.addEventListener('input',()=>{x=+X.value;last='';draw();});
+  Y.addEventListener('input',()=>{y=+Y.value;last='';draw();});
+  R.addEventListener('input',()=>{r=+R.value;last='';draw();});
+  S.addEventListener('input',()=>{s=+S.value;last='';draw();});
+  document.getElementById('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='tr'){const rad=r*Math.PI/180;x+=Math.cos(rad);y+=Math.sin(rad);last='// 방금: transform.Translate(1, 0, 0);  → 코 방향으로 1칸';}
+    else if(a==='pos'){x+=1;last='// 방금: transform.position += new Vector3(1, 0, 0);  → 세상 오른쪽으로 1칸';}
+    else if(a==='reset'){x=0;y=0;r=0;s=1;R.value=0;S.value=1;last='';}
+    else return;
+    sync();draw();
+  });
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const RX=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|NULL|typedef|new|delete|nullptr)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  const CSK=/^(public|private|protected|class|using|static|string|bool|true|false|foreach|in|var|null|this|override|ref|out|base|namespace)$/;
+  const CK=/^(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|new|delete|typedef)$/;
+  const RXC=/(\/\/[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  function hlCs(src){let out='',last=0;src.replace(RXC,(m,c,s,p,w,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;const kw=w&&(CSK.test(w)||CK.test(w));out+=(w&&!kw)?esc(m):'<span class="'+(c?'c':s?'s':(p||kw)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  function hl(src,cs){if(cs)return hlCs(src);let out='',last=0;src.replace(RX,(m,c,s,p,k,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;out+='<span class="'+(c?'c':s?'s':(p||k)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  window.hlC=hl;
+  document.querySelectorAll('pre.code').forEach(p=>{p.innerHTML=hl(p.textContent,p.classList.contains('cs'))});
+  function build(root,T){
+  if(!T||!root) return;
+  root.className='tracer';
+  root.innerHTML='<div class="tr-body"><div class="tr-code"></div><div class="tr-state"><div><div class="lbl">'+(T.memLabel||'지금 있는 변수')+'</div><div class="tr-mem"></div></div><div><div class="lbl">'+(T.outLabel||'화면에 나온 글자')+'</div><div class="tr-out"></div></div><div class="tr-note" aria-live="polite"></div></div></div><div class="tr-ctrl"><button type="button" data-a="reset">처음으로</button><button type="button" data-a="prev">한 줄 뒤로</button><button type="button" data-a="next" class="primary">다음 줄 실행</button><span class="pos"></span></div>';
+  const q=s=>root.querySelector(s);
+  q('.tr-code').innerHTML=T.code.map((l,i)=>'<div class="tr-line"><span class="ln">'+(i+1)+'</span><span>'+(hl(l,T.cs)||' ')+'</span></div>').join('');
+  const lines=[...root.querySelectorAll('.tr-line')];
+  let step=0;
+  function stateAt(n){const mem={};let out='';for(let i=0;i<n;i++){const s=T.steps[i];if(s.mem)for(const k in s.mem){if(s.mem[k]===null)delete mem[k];else mem[k]=s.mem[k];}if(s.out)out+=s.out;}return{mem,out};}
+  function show(v){
+    if(Array.isArray(v))return '<div class="arr">'+v.map((x,i)=>'<div class="ac"><span class="cell">'+esc(x)+'</span><small>['+i+']</small></div>').join('')+'</div>';
+    if(v&&typeof v==='object'&&v.f)return '<div class="rec">'+Object.keys(v.f).map(k=>'<span>'+esc(k)+' : <b>'+esc(v.f[k])+'</b></span>').join('')+'</div>'+(v.a?'<small>'+esc(v.a)+'</small>':'');
+    if(v&&typeof v==='object')return '<span class="cell">'+esc(v.v)+'</span><small>'+esc(v.a)+'</small>';
+    return '<span class="cell">'+esc(v)+'</span>';
+  }
+  function render(){
+    const cur=stateAt(step),prev=stateAt(Math.max(0,step-1));
+    lines.forEach((el,i)=>el.classList.toggle('on',step>0&&T.steps[step-1].ln===i));
+    const keys=Object.keys(cur.mem);
+    q('.tr-mem').innerHTML=keys.length?keys.map(k=>'<div class="named'+(step>0&&JSON.stringify(cur.mem[k])!==JSON.stringify(prev.mem[k])?' changed':'')+'"><span class="nametag">'+esc(k)+'</span>'+show(cur.mem[k])+'</div>').join(''):'<span class="empty">아직 만든 변수가 없어요</span>';
+    q('.tr-out').textContent=cur.out;
+    q('.tr-note').textContent=step===0?'"다음 줄 실행"을 눌러 시작해요.':T.steps[step-1].note;
+    q('.pos').textContent=step+' / '+T.steps.length;
+    q('[data-a=prev]').disabled=q('[data-a=reset]').disabled=step===0;
+    q('[data-a=next]').disabled=step===T.steps.length;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='next'&&step<T.steps.length)step++;else if(a==='prev'&&step>0)step--;else if(a==='reset')step=0;else return;render();});
+  render();
+  }
+  build(document.getElementById('tracer'),window.TRACE);
+  document.querySelectorAll('[data-trace]').forEach(el=>build(el,(window.TRACES||{})[el.dataset.trace]));
+})();
+</script>
+
+</body>
+</html>
