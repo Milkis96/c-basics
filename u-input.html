@@ -191,7 +191,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   <h2><span class="n">2</span>왜 deltaTime?</h2>
   <div class="cards">
     <div class="card"><span class="w">컴퓨터마다 프레임 수가 달라요</span><span class="e">좋은 컴퓨터는 1초에 144번, 느린 컴퓨터는 30번 Update가 불려요.</span></div>
-    <div class="card"><span class="w">그대로 두면 빠르기가 달라져요</span><span class="e">매 프레임 0.1씩 움직이면 144FPS 컴퓨터는 1초에 14.4칸, 30FPS 컴퓨터는 3칸 가요. 친구 컴퓨터에서 캐릭터가 5배 빨라요!</span></div>
+    <div class="card"><span class="w">그대로 두면 빠르기가 달라져요</span><span class="e">매 프레임 0.1씩 움직이면 144FPS 컴퓨터는 1초에 14.4칸, 30FPS 컴퓨터는 3칸 가요. 친구 컴퓨터에서 캐릭터가 약 5배 빨라요!</span></div>
     <div class="card"><span class="t">Time.deltaTime</span><span class="w">지난 프레임부터 걸린 시간(초)</span><span class="e">60FPS면 약 0.016초. 이걸 곱하면 "1프레임에 얼마"가 아니라 <b>"1초에 얼마"</b>가 돼요.</span></div>
   </div>
 </section>
@@ -266,7 +266,7 @@ public class Player : MonoBehaviour
 <section id="s5">
   <h2><span class="n">5</span>직접 해 보기</h2>
   <h3>실험 1. GetKey · GetKeyDown · GetAxis 비교</h3>
-  <p>▶ Play를 누르면 아주 느린 화면(1초에 4프레임)으로 돌아가요. <b>→ 키</b> 버튼을 꾹 눌렀다 떼 보세요. 프레임마다 각 함수의 값이 표에 쌓여요.</p>
+  <p>▶ Play를 누르면 아주 느리게 보여 줘요(1프레임 = 0.1초라고 생각해요). <b>→ 키</b> 버튼을 꾹 눌렀다 떼 보세요. 프레임마다 각 함수의 값이 표에 쌓여요.</p>
   <div class="lab kl" id="kl">
     <div class="lab-row"><button type="button" class="primary" data-a="play">▶ Play</button><button type="button" class="hold" data-a="hold" aria-pressed="false">→ 키 (꾹 누르기)</button><span class="fr note-small" id="kl-fr" aria-live="polite">정지 상태</span></div>
     <div class="track1"><div class="dot" id="kl-dot"></div></div>
@@ -364,7 +364,7 @@ transform.position = p;</pre></div></details></div>
     dot.style.left=(50+x)+'%';
     list.unshift('<tr'+(kd||ku?' class="hit"':'')+'><td>'+frame+'</td>'+tf(k)+tf(kd)+tf(ku)+'<td>'+axis.toFixed(1)+'</td><td>'+(k?1:0)+'</td></tr>');
     list=list.slice(0,8);rows.innerHTML=list.join('');
-    fr.textContent='프레임 '+frame+' (deltaTime = 0.1초로 가정)';
+    fr.textContent='프레임 '+frame+' (1프레임 = 0.1초로 가정, 천천히 보여 주는 중)';
   }
   play.addEventListener('click',()=>{
     if(timer){clearInterval(timer);timer=null;play.textContent='▶ Play';fr.textContent='정지 상태';return;}

@@ -189,6 +189,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   <h2><span class="n">1</span>멀티플레이란?</h2>
   <div class="key">컴퓨터마다 따로 도는 게임이, 서버를 통해 서로의 상태를 맞추는 거예요.<small>방(Room)에 들어온 사람끼리만 맞춰요</small></div>
   <p>PC A 화면에도 빨강·파랑 캐릭터가 있고, PC B 화면에도 빨강·파랑이 있어요. 하지만 빨강을 <b>조종하는 주인</b>은 A뿐이에요. B 화면의 빨강은 A가 보내 준 위치를 받아서 따라 움직이는 <b>복사본</b>이에요.</p>
+  <p>Photon 코드에는 <b>콜백</b>이 자주 나와요. 접속처럼 시간이 걸리는 일이 끝나면 Photon이 대신 불러 주는 함수예요(OnConnectedToMaster, OnJoinedRoom).</p>
   <p>그래서 모든 스크립트는 "이 캐릭터가 <b>내 것</b>인가?"를 먼저 물어봐요. 그게 <code class="i">photonView.IsMine</code>이에요.</p>
 </section>
 
@@ -235,7 +236,10 @@ public class Launcher : MonoBehaviourPunCallbacks      // 콜백을 받으려면
   </div>
   <div class="way main">
     <div class="way-head"><span class="badge">Player</span><h3>내 캐릭터만 조종하기</h3></div>
-<pre class="code cs">public class NetPlayer : MonoBehaviourPun
+<pre class="code cs">using UnityEngine;
+using Photon.Pun;
+
+public class NetPlayer : MonoBehaviourPun
 {
     public float speed = 5f;
 
@@ -301,7 +305,7 @@ void ChangeColor(float r, float g, float b)
 <section id="s6">
   <h2><span class="n">6</span>문제 풀기</h2>
   <div class="q"><div class="q-head"><b>1번</b><span class="q-type">개수 맞히기</span></div><p>3명이 한 방에 들어와 각자 <code class="i">PhotonNetwork.Instantiate("Player", …)</code>를 한 번씩 했어요. 한 사람의 Hierarchy에 Player는 몇 개일까요? 그중 IsMine이 true인 건?</p>
-    <details><summary>정답 보기</summary><div class="ans"><p>Player는 <b>3개</b>, IsMine은 <b>1개</b>(내가 만든 것)예요.</p></div></details></div>
+    <details><summary>정답 보기</summary><div class="ans"><p>Player는 <b>3개</b>, IsMine은 <b>1개</b>(내가 만든 것)예요.</p><div class="trap">많이 틀리는 답: 1개 (내 화면엔 내 것만 생긴다고 생각해서)</div></div></details></div>
   <div class="q"><div class="q-head"><b>2번</b><span class="q-type">원인 찾기</span></div><p>내가 →를 누르면 친구 캐릭터도 같이 움직이고, 친구 캐릭터가 덜덜 떨어요. 무엇이 빠졌을까요?</p>
     <details><summary>정답 보기</summary><div class="ans"><p>이동 코드 앞에 <code class="i">if (!photonView.IsMine) return;</code>이 빠졌어요. 모든 복사본의 스크립트가 내 키보드를 읽고 있어요.</p></div></details></div>
   <div class="q"><div class="q-head"><b>3번</b><span class="q-type">함수 고르기</span></div><p>보물 상자를 연 사람이 있으면 <b>모두의 화면</b>에서 상자가 열려야 해요. 그냥 <code class="i">Open()</code>을 부를까요, RPC로 보낼까요?</p>
@@ -317,7 +321,7 @@ void ChangeColor(float r, float g, float b)
   <div class="err"><div class="err-sym"><span class="s1">방에 들어가려니 에러</span><span class="msg">JoinOrCreateRoom failed. Client is not on Master Server or not yet ready to call operations. Wait for callback: OnJoinedLobby or OnConnectedToMaster.</span></div>
     <div class="err-body"><div class="row"><b>왜?</b><span>서버 접속이 끝나기 전에 방에 들어가려고 했어요.</span></div>
       <div class="row"><b>어떻게?</b><span><code class="i">OnConnectedToMaster()</code> 안에서 JoinOrCreateRoom을 불러요. 클래스는 <code class="i">MonoBehaviourPunCallbacks</code>를 상속하고 <code class="i">public override</code>로 써요.</span></div></div></div>
-  <div class="err"><div class="err-sym"><span class="s1">캐릭터가 안 생겨요</span><span class="msg">Failed to Instantiate prefab: Player. Verify the Prefab is in a Resources folder (and not in a subfolder)</span></div>
+  <div class="err"><div class="err-sym"><span class="s1">캐릭터가 안 생겨요</span><span class="msg">DefaultPool failed to load "Player". Make sure it's in a "Resources" folder. Or use a custom IPunPrefabPool.</span></div>
     <div class="err-body"><div class="row"><b>왜?</b><span>PhotonNetwork.Instantiate는 <b>Resources</b> 폴더에서 이름으로 프리팹을 찾아요.</span></div>
       <div class="row"><b>어떻게?</b><span>Assets 안에 Resources 폴더를 만들고 프리팹을 넣어요. 이름 철자도 맞춰요.</span></div></div></div>
   <div class="err"><div class="err-sym"><span class="s1">RPC를 보냈는데 함수를 못 찾는대요</span><span class="msg">RPC method 'ChangeColor(Single, Single, Single)' not found on object with PhotonView 1001. Implement as non-static. Apply [PunRPC].</span></div>
@@ -350,7 +354,7 @@ void ChangeColor(float r, float g, float b)
   let S,logs=[];
   function init(){
     // S.view[pc][cube] = {x,y,c}  : pc 화면에 보이는 cube의 위치와 색
-    S={joined:{A:false,B:false},view:{A:{},B:{}},real:{A:{x:30,y:50},B:{x:70,y:50}},col:{A:COL.A,B:COL.B}};
+    S={joined:{A:false,B:false},view:{A:{},B:{}},real:{A:{x:30,y:50},B:{x:70,y:50}},col:{A:COL.A,B:COL.B},net:{A:COL.A,B:COL.B}};
     logs=[];con.innerHTML='<span class="dim">Console 창이 비어 있어요</span>';draw();
   }
   function log(t,c){logs.push('<span class="'+c+'">'+t+'</span>');logs=logs.slice(-7);con.innerHTML=logs.join('\n');con.scrollTop=con.scrollHeight;}
@@ -371,7 +375,7 @@ void ChangeColor(float r, float g, float b)
     // 내 화면에 내 큐브 + 이미 있던 남의 큐브, 남의 화면에 내 큐브
     S.view[p][p]={...S.real[p],c:S.col[p]};
     const o=p==='A'?'B':'A';
-    if(S.joined[o]){S.view[p][o]={...S.real[o],c:S.col[o]};S.view[o][p]={...S.real[p],c:S.col[p]};}
+    if(S.joined[o]){S.view[p][o]={...S.real[o],c:S.net[o]};S.view[o][p]={...S.real[p],c:S.net[p]};}
   }
   const D={L:[-8,0],R:[8,0],U:[0,-14],D:[0,14]};
   const clamp=v=>Math.max(8,Math.min(92,v));
@@ -395,7 +399,7 @@ void ChangeColor(float r, float g, float b)
     const o=p==='A'?'B':'A';
     S.col[p]=S.col[p]===COL[p]?ALT[p]:COL[p];
     S.view[p][p].c=S.col[p];
-    if(rpc.checked){log('PC '+p+': photonView.RPC("ChangeColor", RpcTarget.All, …) → 모두의 화면에서 실행','ok');if(S.joined[o]&&S.view[o][p])S.view[o][p].c=S.col[p];}
+    if(rpc.checked){S.net[p]=S.col[p];log('PC '+p+': photonView.RPC("ChangeColor", RpcTarget.All, …) → 모두의 화면에서 실행','ok');if(S.joined[o]&&S.view[o][p])S.view[o][p].c=S.col[p];}
     else log('PC '+p+': ChangeColor()를 그냥 불러서 내 화면에서만 바뀌었어요','w');
     draw();
   }

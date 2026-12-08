@@ -184,7 +184,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   <h2><span class="n">2</span>왜 물리 재질?</h2>
   <div class="cards">
     <div class="card"><span class="w">통통 튀기</span><span class="e">핀볼 범퍼, 고무공. <b>Bounciness</b>를 올리면 부딪힐 때 튕겨 나가요.</span></div>
-    <div class="card"><span class="w">미끄러지기</span><span class="e">얼음 바닥은 <b>Friction(마찰)</b>을 0에 가깝게. 공이 멈추지 않고 미끄러져요.</span></div>
+    <div class="card"><span class="w">미끄러지기</span><span class="e">얼음 바닥은 <b>Friction(마찰)</b>을 0에 가깝게. 상자가 멈추지 않고 미끄러지고, 공은 구르지 않고 스르륵 미끄러져요.</span></div>
     <div class="card"><span class="w">코드 없이</span><span class="e">Project에서 만든 재질 파일을 콜라이더의 Material 칸에 넣기만 하면 돼요.</span></div>
   </div>
 </section>
@@ -219,7 +219,9 @@ public class Ball : MonoBehaviour
   </div>
   <div class="way main">
     <div class="way-head"><span class="badge">점프대</span><h3>밟으면 위로 튕겨 올리기</h3></div>
-<pre class="code cs">public class JumpPad : MonoBehaviour
+<pre class="code cs">using UnityEngine;
+
+public class JumpPad : MonoBehaviour
 {
     public float jump = 8f;
 
@@ -273,13 +275,13 @@ public class Ball : MonoBehaviour
     </div>
     <div class="pbw" id="pb-w"><div class="gr"></div><div class="pad"></div><div class="ball" id="pb-ball"></div><span class="info" id="pb-info"></span></div>
   </div>
-  <p class="lab-note">Mass를 5로 올리면 같은 Impulse에도 조금만 움직여요(속도 = 힘 ÷ 무게). Friction을 0으로 하면 바닥에서 멈추지 않고 미끄러져요. 점프대 힘도 Impulse라 무거운 공은 낮게 떠요.</p>
+  <p class="lab-note">Mass를 5로 올리면 같은 Impulse에도 조금만 움직여요(속도 = 힘 ÷ 무게). Friction이 클수록 바닥에서 빨리 느려지게 단순하게 보여 줬어요(실제 유니티에서 공은 마찰이 있으면 굴러가고, 공을 멈추게 하는 건 Linear/Angular Damping이에요). 점프대 힘도 Impulse라 무거운 공은 낮게 떠요.</p>
 </section>
 
 <section id="s6">
   <h2><span class="n">6</span>문제 풀기</h2>
   <div class="q"><div class="q-head"><b>1번</b><span class="q-type">결과 맞히기</span></div><p>Mass 1인 공과 Mass 4인 공에 똑같이 <code class="i">AddForce(Vector3.up * 8, ForceMode.Impulse)</code>를 줬어요. 어느 공이 더 높이 뜰까요?</p>
-    <details><summary>정답 보기</summary><div class="ans"><p><b>Mass 1</b>인 공이에요. Impulse는 무게의 영향을 받아서, 4배 무거우면 처음 속도가 1/4이에요.</p></div></details></div>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>Mass 1</b>인 공이에요. Impulse는 무게의 영향을 받아서, 4배 무거우면 처음 속도가 1/4이에요.</p><div class="trap">많이 틀리는 답: 둘 다 같다 (힘이 같으니까)</div></div></details></div>
   <div class="q"><div class="q-head"><b>2번</b><span class="q-type">함수 고르기</span></div><p>방향키로 공을 굴리는 힘은 Update와 FixedUpdate 중 어디에서 줄까요? 입력 읽기는요?</p>
     <details><summary>정답 보기</summary><div class="ans"><p>힘은 <b>FixedUpdate</b>, 입력은 <b>Update</b>예요. FixedUpdate는 물리 계산 간격(0.02초)에 맞춰 불려서 컴퓨터마다 힘이 같아요.</p></div></details></div>
   <div class="q"><div class="q-head"><b>3번</b><span class="q-type">고쳐 보기</span></div><pre class="code cs">void OnCollisionEnter2D(Collision2D collision)

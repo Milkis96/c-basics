@@ -199,7 +199,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
       <tr><td>모양</td><td class="m">SpriteRenderer (그림)</td><td class="m">MeshFilter + MeshRenderer (입체)</td></tr>
       <tr><td>색</td><td>스프라이트 그림, Color</td><td>Material (재질)</td></tr>
       <tr><td>카메라</td><td>Orthographic (멀어도 크기 같음)</td><td>Perspective (멀면 작게)</td></tr>
-      <tr><td>빛</td><td>필요 없음</td><td>Directional Light가 있어야 보여요</td></tr>
+      <tr><td>빛</td><td>필요 없음</td><td>Directional Light가 있어야 밝게 보여요</td></tr>
       <tr><td>물리 부품</td><td class="m">Rigidbody2D, BoxCollider2D</td><td class="m">Rigidbody, BoxCollider</td></tr>
       <tr><td>충돌 함수</td><td class="m">OnCollisionEnter2D</td><td class="m">OnCollisionEnter</td></tr>
     </tbody></table></div>
@@ -216,7 +216,9 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   </ol>
   <div class="way main">
     <div class="way-head"><span class="badge">이동</span><h3>바닥 위를 앞뒤좌우로</h3></div>
-<pre class="code cs">public class Mover : MonoBehaviour
+<pre class="code cs">using UnityEngine;
+
+public class Mover : MonoBehaviour
 {
     public float speed = 5f;
 
@@ -271,7 +273,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
     <div class="stage3" id="v3-st"><div class="cam"><div class="world3" id="v3-w"><div class="floor"></div><div class="cube" id="v3-c"><div class="f1"></div><div class="f2"></div><div class="f3"></div><div class="f4"></div><div class="f5"></div><div class="f6"></div></div></div></div><span class="lbl" id="v3-lbl"></span></div>
     <div class="ins3" id="v3-ins"></div>
   </div>
-  <p class="lab-note">"앞"이라고 쓰인 면이 큐브의 forward(파란 화살표)예요. Rotation Y를 90으로 돌리고 Translate(Vector3.forward)를 누르면, 세상의 앞이 아니라 큐브가 바라보는 쪽으로 가요(Translate는 자기 기준).</p>
+  <p class="lab-note">"앞"이라고 쓰인 면이 큐브의 forward(파란 화살표)예요. 처음엔 카메라 반대쪽을 봐서 안 보여요. Rotation Y를 180으로 하면 "앞" 글자가 보여요. Rotation Y를 90으로 돌리고 Translate(Vector3.forward)를 누르면, 세상의 앞이 아니라 큐브가 바라보는 쪽으로 가요(Translate는 자기 기준).</p>
 </section>
 
 <section id="s6">
@@ -285,7 +287,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   <div class="q"><div class="q-head"><b>4번</b><span class="q-type">차이 알기</span></div><p>Perspective 카메라와 Orthographic 카메라에서 공이 Z = 10으로 멀어지면 화면 속 크기는 각각 어떻게 될까요?</p>
     <details><summary>정답 보기</summary><div class="ans"><p>Perspective는 <b>작아지고</b>, Orthographic은 <b>그대로</b>예요. 3D 게임은 보통 Perspective를 써요.</p></div></details></div>
   <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><p>Rotation Y가 180인 캐릭터에 <code class="i">transform.position += Vector3.forward;</code>와 <code class="i">transform.position += transform.forward;</code>를 하면 각각 어디로 갈까요?</p>
-    <details><summary>정답 보기</summary><div class="ans"><p>앞은 <b>세상의 앞(+Z)</b>, 뒤는 캐릭터가 바라보는 쪽이라 <b>세상의 뒤(-Z)</b>로 가요.</p></div></details></div>
+    <details><summary>정답 보기</summary><div class="ans"><p>첫 번째 줄은 <b>세상의 앞(+Z)</b>, 두 번째 줄은 캐릭터가 바라보는 쪽이라 <b>세상의 뒤(-Z)</b>로 가요.</p></div></details></div>
 </section>
 
 <section id="s7">
@@ -333,7 +335,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   }
   [[X,v=>x=v],[Y,v=>y=v],[Z,v=>z=v],[R,v=>r=v]].forEach(([el,fn])=>el.addEventListener('input',()=>{fn(+el.value);draw();}));
   $('v3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
-    if(a==='fw'){const rad=r*Math.PI/180;x+=Math.sin(rad);z+=Math.cos(rad);x=Math.max(-6,Math.min(6,x));z=Math.max(-4,Math.min(8,z));X.value=x;Z.value=z;}
+    if(a==='fw'){const rad=r*Math.PI/180;x+=Math.sin(rad);z+=Math.cos(rad);x=Math.max(-4,Math.min(4,x));z=Math.max(-3,Math.min(5,z));X.value=x;Z.value=z;}
     else if(a==='cam'){ortho=!ortho;st.classList.toggle('ortho',ortho);b.setAttribute('aria-pressed',ortho);b.textContent='카메라: '+(ortho?'Orthographic':'Perspective');}
     else if(a==='reset'){x=0;y=.5;z=0;r=0;X.value=0;Y.value=.5;Z.value=0;R.value=0;}
     else return;

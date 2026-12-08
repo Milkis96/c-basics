@@ -191,7 +191,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   <h2><span class="n">1</span>프리팹이란?</h2>
   <div class="key">다 만든 오브젝트를 파일로 저장해 둔 설계도(도장)예요.<small>prefab = pre-fabricated, 미리 만들어 둔 것</small></div>
   <p>그림, Rigidbody2D, 콜라이더, 스크립트까지 다 붙인 돌을 <b>Project 창으로 끌어다 놓으면</b> 파란 아이콘의 프리팹 파일이 생겨요. 이제 이 파일 하나로 똑같은 돌을 몇 개든 만들 수 있어요.</p>
-  <p>C로 치면 <code class="i">new</code>로 구조체를 하나 새로 만드는 것과 비슷해요. <b>Instantiate</b>는 프리팹을 복사해 씬에 새 오브젝트를 만들고, <b>Destroy</b>는 그 오브젝트를 없애요. delete와 비슷하지요.</p>
+  <p>동적 할당 시간에 배운 <code class="i">new</code>(C++)로 구조체를 하나 새로 만드는 것과 비슷해요. <b>Instantiate</b>는 프리팹을 복사해 씬에 새 오브젝트를 만들고, <b>Destroy</b>는 그 오브젝트를 없애요. <code class="i">delete</code>와 비슷하지요.</p>
 </section>
 
 <section id="s2">
@@ -206,7 +206,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <section id="s3">
   <h2><span class="n">3</span>만들고 찍어 내기</h2>
   <ol class="howto" style="padding-left:1.3em;display:grid;gap:8px;margin:0 0 16px">
-    <li><b>씬에 돌 오브젝트를 만들고 부품을 다 붙여요</b> (SpriteRenderer, CircleCollider2D, Rigidbody2D, Rock 스크립트)</li>
+    <li><b>씬에 돌 오브젝트를 만들고 부품을 다 붙여요</b> (SpriteRenderer, CircleCollider2D, Rock 스크립트. 떨어지는 건 스크립트가 해요)</li>
     <li><b>Hierarchy의 돌을 Project 창으로 끌어다 놓아요</b> → 파란 아이콘 프리팹 완성. Hierarchy의 이름도 파랗게 바뀌어요.</li>
     <li><b>씬에 남은 돌은 지워요</b> (프리팹 파일은 Project에 그대로 있어요)</li>
     <li><b>빈 오브젝트(Spawner)에 아래 스크립트를 붙이고</b>, Inspector의 Rock Prefab 칸에 Project의 프리팹을 끌어다 놓아요.</li>
@@ -238,6 +238,8 @@ public class Spawner : MonoBehaviour
 {
     void Update()
     {
+        transform.Translate(0, -5f * Time.deltaTime, 0);   // 아래로 떨어지기
+
         if (transform.position.y < -6f)    // 화면 아래로 나가면
         {
             Destroy(gameObject);            // 나(오브젝트 통째로)를 없애요
@@ -277,7 +279,7 @@ public class Spawner : MonoBehaviour
   <h2><span class="n">5</span>직접 해 보기</h2>
   <p>Instantiate로 돌을 찍어 내고, Rock 스크립트의 정리 코드를 바꿔 보세요. Hierarchy의 개수가 어떻게 변하는지 보세요.</p>
   <div class="lab pf-ctl" id="pf">
-    <div class="lab-row"><button type="button" class="primary" data-a="one">Instantiate(rockPrefab)</button><button type="button" data-a="auto" aria-pressed="false">1초마다 자동 생성</button><button type="button" data-a="clear">처음으로</button></div>
+    <div class="lab-row"><button type="button" class="primary" data-a="one">Instantiate(rockPrefab, 랜덤 위치, …)</button><button type="button" data-a="auto" aria-pressed="false">1초마다 자동 생성</button><button type="button" data-a="clear">처음으로</button></div>
     <div class="lab-row"><label for="pf-mode" style="min-width:auto">Rock 스크립트 (y &lt; -6일 때)</label>
       <select id="pf-mode">
         <option value="none">아무것도 안 함</option>
@@ -345,7 +347,7 @@ public class Spawner : MonoBehaviour
     <div class="lk"><span class="when">3개월차 3주차</span><span class="what">UI (Canvas)</span><span class="why">맞은 횟수와 점수를 화면에 표시</span></div>
   </div>
 </section>
-<footer>유니티 기초 학습 자료 · 프리팹과 Instantiate · Destroy · 이전: 충돌과 트리거 · 다음: 유니티의 Random</footer>
+<footer>유니티 기초 학습 자료 · 프리팹과 Instantiate · Destroy · 이전: 충돌과 트리거 · 다음: UI (Canvas)</footer>
 </div>
 <script>
 (function(){

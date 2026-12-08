@@ -212,6 +212,7 @@ void Update()
     <div class="way-head"><span class="badge">방법 2</span><h3>Invoke / InvokeRepeating</h3></div>
 <pre class="code cs">void Start()
 {
+    // 둘 중 하나만 골라 써요
     Invoke("Spawn", 2f);                  // 2초 뒤에 한 번
     InvokeRepeating("Spawn", 1f, 0.5f);   // 1초 뒤부터 0.5초마다 계속
 }
@@ -297,8 +298,8 @@ public class Enemy : MonoBehaviour
 
 <section id="s6">
   <h2><span class="n">6</span>문제 풀기</h2>
-  <div class="q"><div class="q-head"><b>1번</b><span class="q-type">개수 맞히기</span></div><p><code class="i">InvokeRepeating("Spawn", 1f, 0.5f);</code>를 Start에서 불렀어요. 게임 시작 후 3초 동안(3초 포함) Spawn은 몇 번 불릴까요?</p>
-    <details><summary>정답 보기</summary><div class="ans"><p><b>5번</b>이에요. 1.0, 1.5, 2.0, 2.5, 3.0초.</p><div class="trap">많이 틀리는 답: 6번 (0초부터 센 경우)</div></div></details></div>
+  <div class="q"><div class="q-head"><b>1번</b><span class="q-type">개수 맞히기</span></div><p><code class="i">InvokeRepeating("Spawn", 1f, 0.5f);</code>를 Start에서 불렀어요. 게임 시작 후 3초 동안 Spawn은 몇 번 불릴까요? (딱 3.0초에 불리는 것도 세요)</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>5번</b>이에요. 1.0, 1.5, 2.0, 2.5, 3.0초.</p><div class="trap">많이 틀리는 답: 6번 (3 ÷ 0.5로 나눠서 센 경우), 7번 (0초부터 센 경우)</div></div></details></div>
   <div class="q"><div class="q-head"><b>2번</b><span class="q-type">원인 찾기</span></div><pre class="code cs">void Start()
 {
     Pattern();

@@ -286,7 +286,7 @@ Instantiate(effectPrefab, p, Quaternion.identity);</pre><p>Hierarchy에는 이�
     <details><summary>정답 보기</summary><div class="ans"><p>코인 스크립트에 <b>OnMouseDown()</b>을 쓰고, 코인에 <b>Collider2D</b>를 붙여요.</p></div></details></div>
   <div class="q"><div class="q-head"><b>4번</b><span class="q-type">결과 맞히기</span></div><p>Destroy 없이 이펙트를 Instantiate만 해요. 1초에 5번씩 10분 동안 클릭하면 Hierarchy에 이펙트는 몇 개일까요?</p>
     <details><summary>정답 보기</summary><div class="ans"><p><b>3000개</b>예요(5 × 600초). 파티클이 끝나도 오브젝트는 남아요. <code class="i">Destroy(fx, 1f)</code>로 치우거나, Particle System의 <b>Stop Action을 Destroy</b>로 해요.</p></div></details></div>
-  <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><p>클릭할 때마다 코인이 살짝 커졌다가 0.1초 뒤에 돌아오게 하고 싶어요. 지난 시간에 배운 것 중 무엇을 쓸 수 있을까요?</p>
+  <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><p>클릭할 때마다 코인이 살짝 커졌다가 0.1초 뒤에 돌아오게 하고 싶어요. '시간 다루기'에서 배운 것 중 무엇을 쓸 수 있을까요?</p>
     <details><summary>정답 보기</summary><div class="ans"><p><b>Invoke</b>나 <b>코루틴</b>이에요.</p><pre class="code cs">void OnMouseDown()
 {
     transform.localScale = new Vector3(1.2f, 1.2f, 1f);
@@ -306,7 +306,7 @@ void Back()
       <div class="row"><b>어떻게?</b><span>카메라를 고르고 Inspector 맨 위 Tag를 MainCamera로 바꿔요.</span></div></div></div>
   <div class="err"><div class="err-sym"><span class="s1">OnMouseDown이 안 불려요</span><span class="msg">에러 없음. 코인을 눌러도 반응 없음</span></div>
     <div class="err-body"><div class="row"><b>왜?</b><span>① 코인에 콜라이더가 없거나 ② UI(Panel, Image)가 위를 덮고 있거나 ③ Active Input Handling이 새 Input System만 켜져 있어요.</span></div>
-      <div class="row"><b>어떻게?</b><span>Collider2D를 붙이고, 덮는 UI의 Raycast Target을 꺼요. ③이면 <b>Edit → Project Settings → Player → Active Input Handling</b>을 Both로 해요.</span></div></div></div>
+      <div class="row"><b>어떻게?</b><span>Collider2D를 붙이고, 덮는 UI의 Raycast Target을 꺼요. ③이면 <b>Edit → Project Settings → Player → Other Settings → Active Input Handling</b>을 Both로 해요(유니티가 다시 시작돼요).</span></div></div></div>
   <div class="err"><div class="err-sym"><span class="s1">이펙트가 엉뚱한 곳에 생겨요</span><span class="msg">에러 없음. Scene 창에서 보면 아주 먼 곳 (960, 540)에 있음</span></div>
     <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">Input.mousePosition</code>을 그대로 위치로 썼어요. 픽셀 숫자예요.</span></div>
       <div class="row"><b>어떻게?</b><span><code class="i">Camera.main.ScreenToWorldPoint(…)</code>로 바꾼 뒤 z를 0으로 해요.</span></div></div></div>
@@ -351,7 +351,7 @@ void Back()
     if(visible){const e=document.createElement('div');e.className='fx';e.style.left=(fx*100)+'%';e.style.top=((1-fy)*100)+'%';f.appendChild(e);
       setTimeout(()=>{if(des.checked){e.remove();}else{e.className='fx stay';}},600);}
     else away++;
-    if(des.checked)setTimeout(()=>{objs--;hud();},1000);
+    if(des.checked)setTimeout(()=>{objs--;if(!visible)away--;hud();},1000);
     info.textContent='Input.mousePosition = ('+px+', '+py+', 0)\n이펙트 위치          = '+pos+(why?'\n→ '+why:'');
     hud();
   }

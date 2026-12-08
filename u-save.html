@@ -272,6 +272,7 @@ public class CoinManager : MonoBehaviour
     <div class="lab-row"><button type="button" data-a="power" id="sv-power" class="primary">■ 게임 끄기</button><button type="button" data-a="del">PlayerPrefs.DeleteAll()</button></div>
     <div class="ucon7" id="sv-con" role="log" aria-label="Console 창"><span class="dim">Console 창이 비어 있어요</span></div>
   </div>
+  <p class="lab-note">SetInt를 끄면 서랍이 안 바뀌어서 다시 켜면 0이에요. 이름표를 "Coins"로 바꾸면 다른 칸을 찾아서 기본값 0이 나와요. DeleteAll은 서랍만 비우고 지금 변수 coins는 그대로예요.</p>
 </section>
 
 <section id="s6">
@@ -296,7 +297,7 @@ if (score > best)
 <section id="s7">
   <h2><span class="n">7</span>이럴 땐?</h2>
   <div class="err"><div class="err-sym"><span class="s1">저장했는데 다시 켜면 0이에요</span><span class="msg">에러 없음. Console: 불러온 코인: 0</span></div>
-    <div class="err-body"><div class="row"><b>왜?</b><span>① 이름표 철자가 달라요 ② SetInt를 부르는 줄이 실행되지 않았어요 ③ Start에서 불러오는 코드가 없어요 ④ SetFloat로 저장하고 GetInt로 꺼냈어요(종류가 다르면 기본값).</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>① 이름표 철자가 달라요 ② SetInt를 부르는 줄이 실행되지 않았어요 ③ Start에서 불러오는 코드가 없어요 ④ SetFloat로 저장하고 GetInt로 꺼냈어요(종류가 다르면 엉뚱한 값이나 기본값이 나와요).</span></div>
       <div class="row"><b>어떻게?</b><span>Set과 Get의 이름표와 종류(Int/Float/String)를 똑같이 맞춰요. 이름표는 상수로 한 번만 써요.</span></div></div></div>
   <div class="err"><div class="err-sym"><span class="s1">float를 SetInt에 넣으면 에러</span><span class="msg">error CS1503: Argument 2: cannot convert from 'float' to 'int'</span></div>
     <div class="err-body"><div class="row"><b>왜?</b><span>SetInt는 정수만 받아요.</span></div>

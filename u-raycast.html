@@ -274,7 +274,7 @@ public class Sniper : MonoBehaviour
   <div class="q"><div class="q-head"><b>1번</b><span class="q-type">결과 맞히기</span></div><p>레이 방향에 상자(거리 3), 적(거리 7)이 나란히 있어요. 둘 다 콜라이더가 있어요. hit.collider는 무엇일까요?</p>
     <details><summary>정답 보기</summary><div class="ans"><p><b>상자</b>예요. 레이캐스트는 처음 닿은 것 하나만 알려 줘요.</p></div></details></div>
   <div class="q"><div class="q-head"><b>2번</b><span class="q-type">고쳐 보기</span></div><pre class="code cs">Physics.Raycast(ray, hit, 100f);</pre><p>빨간 줄이 생겨요. 고쳐 보세요.</p>
-    <details><summary>정답 보기</summary><div class="ans"><p><code class="i">Physics.Raycast(ray, out hit, 100f);</code> — hit 앞에 <b>out</b>을 써요.</p></div></details></div>
+    <details><summary>정답 보기</summary><div class="ans"><p><code class="i">Physics.Raycast(ray, out hit, 100f);</code> — hit 앞에 <b>out</b>을 써요.</p><div class="trap">많이 틀리는 답: RaycastHit hit = Physics.Raycast(…); (Raycast가 돌려주는 건 true/false예요)</div></div></details></div>
   <div class="q"><div class="q-head"><b>3번</b><span class="q-type">원인 찾기</span></div><pre class="code cs">Physics.Raycast(ray, out hit, 100f);
 Debug.Log(hit.collider.name);</pre><p>허공을 쏘면 에러가 나요. 왜일까요?</p>
     <details><summary>정답 보기</summary><div class="ans"><p>아무것도 안 맞으면 hit.collider가 <b>null</b>이에요. Raycast의 결과(true/false)를 <code class="i">if</code>로 먼저 확인해요.</p></div></details></div>
@@ -300,7 +300,7 @@ Debug.Log(hit.collider.name);</pre><p>허공을 쏘면 에러가 나요. 왜일�
     <div class="err-body"><div class="row"><b>왜?</b><span>DrawRay는 <b>Scene 창</b>에만 그려지는 개발용 선이에요.</span></div>
       <div class="row"><b>어떻게?</b><span>Scene 창을 보거나, Game 창 위 <b>Gizmos</b> 버튼을 켜요. 지속 시간(마지막 값)을 1f처럼 넣어야 잠깐이라도 남아요.</span></div></div></div>
   <div class="err"><div class="err-sym"><span class="s1">LayerMask를 넣었더니 아무것도 안 맞아요</span><span class="msg">Physics.Raycast(ray, out hit, 100f, 8) → 늘 false</span></div>
-    <div class="err-body"><div class="row"><b>왜?</b><span>숫자 8은 "8번 레이어"가 아니라 비트 묶음이라 3번 레이어를 뜻해요.</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>숫자 8은 "8번 레이어"가 아니에요. 레이어 번호를 칸으로 켜고 끄는 방식이라, 8은 3번 칸만 켜진 거예요(1 &lt;&lt; 3).</span></div>
       <div class="row"><b>어떻게?</b><span><code class="i">public LayerMask hitMask;</code>로 Inspector에서 고르거나, <code class="i">LayerMask.GetMask("Enemy")</code>를 써요.</span></div></div></div>
   <p class="note-small">메시지는 Unity 6 기준이에요. 버전에 따라 문구가 조금 다를 수 있어요.</p>
 </section>
@@ -364,7 +364,7 @@ Debug.Log(hit.collider.name);</pre><p>허공을 쏘면 에러가 나요. 왜일�
   [mask,col].forEach(el=>el.addEventListener('change',()=>{shot=null;draw();}));
   $('rc-fire').addEventListener('click',fire);
   map.addEventListener('pointerdown',e=>{const r=map.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*16,y=(e.clientY-r.top)/r.height*9;
-    const a=Math.round(Math.atan2(y-O.y,x-O.x)*180/Math.PI);A.value=Math.max(-60,Math.min(60,a));fire();});
+    const a=Math.round(Math.atan2(y-O.y,x-O.x)*180/Math.PI);if(a<-60||a>60){info.textContent='앞쪽(오른쪽)만 조준할 수 있어요.';return;}A.value=a;fire();});
   draw();
 })();
 </script>

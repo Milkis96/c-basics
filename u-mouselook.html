@@ -302,7 +302,7 @@ public class MouseLook : MonoBehaviour
       <div class="row"><b>어떻게?</b><span>Player의 자식인 Main Camera를 Cam 칸으로 끌어다 놓아요.</span></div></div></div>
   <div class="err"><div class="err-sym"><span class="s1">마우스를 움직이면 에러 (Unity 6)</span><span class="msg">InvalidOperationException: You are trying to read Input using the UnityEngine.Input class, but you have switched active Input handling to Input System package in Player Settings.</span></div>
     <div class="err-body"><div class="row"><b>왜?</b><span>새 입력 시스템만 켜진 프로젝트예요.</span></div>
-      <div class="row"><b>어떻게?</b><span><b>Edit → Project Settings → Player → Active Input Handling</b>을 Both로 바꿔요.</span></div></div></div>
+      <div class="row"><b>어떻게?</b><span><b>Edit → Project Settings → Player → Other Settings → Active Input Handling</b>을 Both로 바꿔요(유니티가 다시 시작돼요).</span></div></div></div>
   <div class="err"><div class="err-sym"><span class="s1">Play 중에 마우스를 못 꺼내요</span><span class="msg">커서가 사라져서 Play 버튼을 못 누름</span></div>
     <div class="err-body"><div class="row"><b>왜?</b><span>CursorLockMode.Locked가 걸렸어요.</span></div>
       <div class="row"><b>어떻게?</b><span>에디터에서는 <b>Esc</b>를 누르면 풀려요. 게임용으로는 5번 문제처럼 Esc 처리를 넣어요.</span></div></div></div>

@@ -290,7 +290,7 @@ public class GameManager : MonoBehaviour
     <details><summary>정답 보기</summary><div class="ans"><p>맨 위에 <code class="i">using UnityEngine.SceneManagement;</code>가 빠졌어요.</p></div></details></div>
   <div class="q"><div class="q-head"><b>4번</b><span class="q-type">차이 알기</span></div><p>최고 점수 <code class="i">best</code>를 재시작해도 남기고 싶어요. <code class="i">int best;</code>와 <code class="i">static int best;</code> 중 무엇을 쓸까요?</p>
     <details><summary>정답 보기</summary><div class="ans"><p><b>static int best;</b>예요. static 변수는 오브젝트가 아니라 클래스에 하나만 있어서, 씬이 바뀌어도 남아요. (게임을 끄면 사라져요. 끄고도 남기려면 나중에 PlayerPrefs를 배워요.)</p></div></details></div>
-  <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><p>게임 오버 패널은 처음에 안 보여야 해요. Hierarchy에서 어떻게 해 두고, 코드로 어떻게 보이게 할까요?</p>
+  <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><p>게임 오버 패널은 처음에 안 보여야 해요. Inspector에서 어떻게 해 두고, 코드로 어떻게 보이게 할까요?</p>
     <details><summary>정답 보기</summary><div class="ans"><p>Inspector 맨 위 이름 옆 <b>체크를 꺼 두고</b>(비활성), 게임 오버 때 <code class="i">gameOverPanel.SetActive(true);</code>로 켜요.</p></div></details></div>
 </section>
 
@@ -306,7 +306,7 @@ public class GameManager : MonoBehaviour
     <div class="err-body"><div class="row"><b>왜?</b><span>Time.timeScale이 0인 채로 씬을 불렀어요.</span></div>
       <div class="row"><b>어떻게?</b><span>LoadScene 바로 앞에 <code class="i">Time.timeScale = 1f;</code>. 타이틀 씬에 Start에서 1로 되돌리는 코드를 두면 더 안전해요.</span></div></div></div>
   <div class="err"><div class="err-sym"><span class="s1">게임 오버 패널 버튼이 안 눌려요</span><span class="msg">에러 없음. 패널은 보이는데 클릭 반응 없음</span></div>
-    <div class="err-body"><div class="row"><b>왜?</b><span>새 씬에 <b>EventSystem</b>이 없어요. UI를 처음 만든 씬에만 자동으로 생겨요.</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>씬에 <b>EventSystem</b>이 없어요. 메뉴로 UI를 만들 때만 자동으로 생겨서, Canvas를 다른 씬에서 복사해 오거나 프리팹으로 넣으면 따라오지 않아요.</span></div>
       <div class="row"><b>어떻게?</b><span>Hierarchy 우클릭 → UI → Event System을 추가해요.</span></div></div></div>
   <div class="err"><div class="err-sym"><span class="s1">게임 오버 패널을 켜려니 칸이 비었대요</span><span class="msg">UnassignedReferenceException: The variable gameOverPanel of GameManager has not been assigned.</span></div>
     <div class="err-body"><div class="row"><b>왜?</b><span>Inspector의 Game Over Panel 칸에 패널을 안 넣었어요.</span></div>
@@ -322,7 +322,7 @@ public class GameManager : MonoBehaviour
     <div class="lk"><span class="when">6개월차</span><span class="what">멀티 (Photon)</span><span class="why">포톤 씬 전환</span></div>
   </div>
 </section>
-<footer>유니티 기초 학습 자료 · 씬 전환과 게임 오버 · 이전: 시간 다루기 · 다음: 마우스 클릭과 이펙트</footer>
+<footer>유니티 기초 학습 자료 · 씬 전환과 게임 오버 · 이전: 시간 다루기</footer>
 </div>
 <script>
 (function(){
@@ -346,7 +346,7 @@ public class GameManager : MonoBehaviour
     rocks.forEach(r=>{r.y+=40*dt;if(r.y>90)r.y=-5;});place();
     raf=scene==='Game'?requestAnimationFrame(loop):null;}
   function load(name){
-    if(name==='Game'&&!build.checked){log("Scene 'Game' couldn't be loaded because it has not been added to the active build profile or the AssetBundle has not been loaded.",'e');return;}
+    if(name==='Game'&&!build.checked){render();log("Scene 'Game' couldn't be loaded because it has not been added to the active build profile or the AssetBundle has not been loaded.",'e');return;}
     scene=name;over=false;score=0;newRocks();
     log('LoadScene("'+name+'")  → 씬을 처음 상태로 새로 열었어요'+(ts===0?'  (timeScale은 아직 0!)':''),'ok');
     render();if(!raf&&name==='Game'){last=performance.now();raf=requestAnimationFrame(loop);}

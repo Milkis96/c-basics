@@ -245,7 +245,7 @@ public class Player : MonoBehaviour
     <thead><tr><th>Rigidbody2D</th><th>Is Trigger</th><th>결과</th></tr></thead>
     <tbody>
       <tr><td>둘 다 없음</td><td>상관없음</td><td>아무 일도 없음 (겹쳐도 몰라요)</td></tr>
-      <tr><td>한쪽 이상 있음</td><td>둘 다 끔</td><td>충돌 → OnCollisionEnter2D</td></tr>
+      <tr><td>한쪽 이상 있음 (Dynamic)</td><td>둘 다 끔</td><td>충돌 → OnCollisionEnter2D</td></tr>
       <tr><td>한쪽 이상 있음</td><td>한쪽이라도 켬</td><td>트리거 → OnTriggerEnter2D</td></tr>
     </tbody></table></div>
   <h3>함수 이름 표</h3>
@@ -296,7 +296,7 @@ public class Player : MonoBehaviour
   <h2><span class="n">6</span>문제 풀기</h2>
   <div class="q"><div class="q-head"><b>1번</b><span class="q-type">함수 고르기</span></div><p>플레이어가 코인을 <b>지나가면서</b> 먹어야 해요. 코인의 Is Trigger는 켜져 있어요. 어떤 함수를 쓸까요?</p>
     <details><summary>정답 보기</summary><div class="ans"><p><b>OnTriggerEnter2D</b>예요. Is Trigger가 켜져 있으면 충돌 함수는 안 불리고 트리거 함수가 불려요.</p></div></details></div>
-  <div class="q"><div class="q-head"><b>2번</b><span class="q-type">결과 맞히기</span></div><p>Player와 Rock 모두 BoxCollider2D만 있고 Rigidbody2D는 <b>둘 다 없어요</b>. Rock을 transform으로 떨어뜨려 Player와 겹쳤어요. OnTriggerEnter2D는 불릴까요?</p>
+  <div class="q"><div class="q-head"><b>2번</b><span class="q-type">결과 맞히기</span></div><p>Player와 Rock 모두 BoxCollider2D만 있고 Rigidbody2D는 <b>둘 다 없어요</b>. Rock의 Is Trigger는 켜져 있어요. Rock을 transform으로 떨어뜨려 Player와 겹쳤어요. OnTriggerEnter2D는 불릴까요?</p>
     <details><summary>정답 보기</summary><div class="ans"><p><b>안 불려요.</b> 적어도 한쪽에 Rigidbody2D가 있어야 해요. 보통 움직이는 쪽(Player나 Rock)에 붙여요.</p><div class="trap">많이 틀리는 답: "콜라이더가 둘 다 있으니 불린다"</div></div></details></div>
   <div class="q"><div class="q-head"><b>3번</b><span class="q-type">원인 찾기</span></div><pre class="code cs">void OnCollisionEnter(Collision collision)
 {

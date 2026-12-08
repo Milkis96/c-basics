@@ -264,7 +264,7 @@ void Start()
   <p>Item 스크립트의 코드를 고르고 ▶ Play를 눌러 보세요. 플레이어가 아이템을 먹고 빨라지는지 보세요.</p>
   <div class="lab it-lab" id="it">
     <div class="lab-row"><select id="it-code" aria-label="Item 스크립트 코드">
-      <option value="ok">other.GetComponent&lt;Player&gt;().speed += 3f;</option>
+      <option value="ok">other.GetComponent&lt;Player&gt;().speed += 3f; + Destroy</option>
       <option value="self">GetComponent&lt;Player&gt;().speed += 3f;  (other 빠짐)</option>
       <option value="priv">Player의 speed가 public 아님 (float speed)</option>
       <option value="plain">speed += 3f;  (Item 스크립트에서 그냥)</option>
