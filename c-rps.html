@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}code,pre,kbd,.tr-code,.screen{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<title>C 기초 · 가위바위보 게임</title>
+
+</head>
+<body>
+<a href="./" style="display:inline-block;margin:14px 16px 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft,#e3edf9);color:var(--accent,#2d63a6);font:600 14px/1.4 'IBM Plex Sans KR','Malgun Gothic',sans-serif;text-decoration:none">← 전체 목차</a>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: C 기초 학습 자료 공통 틀. 한 칼럼, 강의 8단계 섹션, 이름표 상자 그림 */
+:root{--bg:#f3f6fa;--surface:#ffffff;--fg:#1d2533;--muted:#5c6779;--line:#dde3ec;--accent:#2d63a6;--accent-soft:#e3edf9;--tag:#f5c64a;--tag-fg:#3a2c00;--tag-soft:#fdf4d9;--code-bg:#1d2430;--code-fg:#e3e8ef;--code-dim:#8793a3;--code-kw:#8cc2f0;--code-num:#f2b77a;--code-str:#9fd6a8;--ok:#1d7357;--ok-soft:#e1f3ea;--bad:#b23b3b;--bad-soft:#fae5e5;--font-head:"Jua","IBM Plex Sans KR","Malgun Gothic",sans-serif;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:14px;margin-bottom:24px}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.2;text-wrap:balance}
+h1 .sub{display:block;font-size:.5em;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:60ch;font-size:17.5px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:6px 0 30px}
+.hero .eq{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:26px;font-weight:700;padding:8px 18px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.chip.y{background:var(--tag);color:var(--tag-fg)}
+.named{display:grid;justify-items:center;gap:6px}
+.nametag{font-family:var(--font-head);font-size:19px;background:var(--tag);color:var(--tag-fg);padding:2px 16px;border-radius:8px;transform:rotate(-3deg)}
+.cell{font-family:var(--font-mono);font-size:24px;font-weight:700;min-width:80px;text-align:center;padding:10px 14px;border:3px solid var(--accent);border-radius:14px;background:var(--surface)}
+.named small{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
+nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+nav.steps a{font-size:14.5px;text-decoration:none;color:var(--fg);padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.steps a b{color:var(--accent);margin-right:5px}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--accent);outline:none}
+section{margin-bottom:52px;scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:400;font-size:28px;margin:0 0 16px;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:20px;flex-shrink:0}
+h3{font-family:var(--font-head);font-weight:400;font-size:21px;margin:26px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.key{background:var(--tag-soft);border-radius:14px;padding:16px 20px;margin:0 0 18px;font-size:20px;font-weight:700;line-height:1.5}
+.key small{display:block;font-weight:400;font-size:15.5px;color:var(--muted);margin-top:6px}
+code.i{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.story>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.story .who{font-weight:700;margin-bottom:4px}.story .bad{color:var(--bad)}.story .good{color:var(--ok)}
+.story .res{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.story{grid-template-columns:1fr}}
+pre.code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:15px;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:0 0 16px}
+.c{color:var(--code-dim)}.k{color:var(--code-kw)}.nm{color:var(--code-num)}.s{color:var(--code-str)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0 18px}
+.part{display:grid;justify-items:center;gap:6px}
+.part code{font-family:var(--font-mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--surface);border:2px solid var(--line)}
+.part span{font-size:13.5px;color:var(--muted);font-weight:600}
+.part.p-a code{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.part.p-b code{background:var(--tag);border-color:var(--tag);color:var(--tag-fg)}
+.part.p-c code{color:var(--code-num);border-color:var(--code-num)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;display:grid;gap:12px}
+.way.main{border:2px solid var(--accent)}
+.way-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.way-head h3{margin:0}
+.badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--surface)}
+.way pre.code,.way p,.way .tablewrap{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .t{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent)}
+.card .w{font-weight:700}.card .e{font-size:15px;color:var(--muted)}
+.card pre{margin:4px 0 0;font-family:var(--font-mono);font-size:14px;background:var(--bg);padding:7px 11px;border-radius:8px;overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+td.m{font-family:var(--font-mono)}
+.secret{background:var(--surface);border:2px dashed var(--tag);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.secret h3{margin:0 0 8px}.secret pre.code{margin:8px 0}
+.tracer{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:620px){.tr-body{grid-template-columns:1fr}}
+.tr-code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:14.5px;padding:14px 0;overflow-x:auto;min-width:0}
+.tr-line{padding:3px 16px;white-space:pre;display:flex;gap:12px;border-left:4px solid transparent}
+.tr-line .ln{color:var(--code-dim);width:1.4em;text-align:right;flex-shrink:0}
+.tr-line.on{background:rgba(140,194,240,.18);border-left-color:var(--tag)}
+.tr-state{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.tr-mem{display:flex;gap:16px;flex-wrap:wrap;min-height:100px;align-items:flex-end}
+.tr-mem .cell{font-size:20px;min-width:64px}
+.tr-mem .named.changed>.cell,.tr-mem .named.changed .rec,.tr-mem .named.changed .arr{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.arr{display:flex;gap:4px;flex-wrap:wrap}.arr .ac{display:grid;justify-items:center;gap:2px}
+.arr .cell{min-width:48px;font-size:18px;padding:8px}
+.arr small{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.rec{border:3px solid var(--accent);border-radius:14px;background:var(--surface);padding:8px 14px;font-family:var(--font-mono);font-size:15px;display:grid;gap:2px}
+.empty{color:var(--muted);font-size:15px}
+.tr-out{font-family:var(--font-mono);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;min-height:64px;white-space:pre-wrap}
+.tr-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px;min-height:50px}
+.tr-ctrl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-ctrl .pos{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:14px;margin-bottom:16px}
+.lab-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab label{font-weight:700;font-size:14.5px;min-width:7em}
+.lab input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+.lab .val{font-family:var(--font-mono);font-weight:700;font-size:18px;min-width:2em}
+.lab pre.code{margin:0}
+.screen{font-family:var(--font-mono);font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.lab-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.q-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-head b{font-family:var(--font-head);font-weight:400;font-size:22px;color:var(--accent)}
+.q-type{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.q-type.hard{background:var(--tag-soft);color:var(--tag-fg)}
+.q p{margin-bottom:10px}.q ul{margin:0 0 10px;padding-left:22px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .ans{padding-top:8px}details .ans p{margin-bottom:6px}
+.trap{font-size:14.5px;background:var(--tag-soft);border-radius:10px;padding:8px 14px;margin-top:6px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.err-sym{padding:14px 20px;background:var(--bad-soft);display:grid;gap:4px}
+.err-sym .s1{font-weight:700;color:var(--bad);font-size:17.5px}
+.err-sym .msg{font-family:var(--font-mono);font-size:13px;color:var(--fg);opacity:.85;word-break:break-all}
+.err-body{padding:14px 20px;display:grid;gap:8px}
+.err-body .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.err-body .row b{color:var(--muted);font-size:14.5px;padding-top:2px}
+.err-body .row>span{min-width:0}
+.err-body pre.code{margin:6px 0 0;font-size:14px;padding:10px 14px}
+@media (max-width:480px){.err-body .row{grid-template-columns:1fr;gap:0}}
+.note-small{font-size:14px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.lk .when{font-size:13px;color:var(--accent);font-weight:700}
+.lk .what{font-family:var(--font-head);font-size:19px}
+.lk .why{font-size:14.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.hands{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hand{width:72px;height:72px;border-radius:14px;background:var(--surface);border:3px solid var(--accent);display:grid;place-items:center;font-size:34px;line-height:1}
+.hand small{display:block;font-size:12px;font-family:var(--font-mono);color:var(--muted)}
+.vs{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick button{font-size:16px}
+.out{white-space:pre-wrap;word-break:break-all;min-height:9.5em;font-size:15px;line-height:1.6}
+.board{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.board .ac small{font-size:12.5px;color:var(--muted)}
+.lab select{max-width:100%;font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.lab .chk{display:flex;gap:6px;align-items:center;font-weight:600;font-size:15px;min-width:0}
+.lab-note.warn{color:var(--bad);font-weight:600}
+.judge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:420px;font-size:14px;text-align:center}
+.judge div{padding:6px 2px;border-radius:8px;background:var(--bg)}
+.judge .h{font-weight:700;background:var(--accent-soft)}
+.judge .w{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.judge .l{background:var(--bad-soft);color:var(--bad);font-weight:700}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="crumb">1개월차 · 4주차 · C언어 실습</div>
+  <h1>가위바위보 게임<span class="sub">배운 걸 모아 컴퓨터와 대결</span></h1>
+  <p class="lead">입력, 랜덤, 조건문, 반복문, 배열, 함수. 지금까지 배운 걸 모두 써서 진짜로 돌아가는 게임을 만들어요. 게임 1에서 한 판을 만들고, 게임 2에서 여러 판과 점수까지 다듬어요.</p>
+</header>
+
+<div class="hero" aria-label="가위, 바위, 보"><div class="hands"><span class="hand">✌️<small>0</small></span><span class="hand">✊<small>1</small></span><span class="hand">✋<small>2</small></span></div></div>
+
+<nav class="steps" aria-label="학습 단계">
+  <a href="#s1"><b>1</b>어떤 게임?</a><a href="#s2"><b>2</b>필요한 재료</a><a href="#s3"><b>3</b>게임 1: 한 판</a><a href="#s4"><b>4</b>게임 2: 다듬기</a><a href="#s5"><b>5</b>직접 해 보기</a><a href="#s6"><b>6</b>문제 풀기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>다음에 배울 것</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>어떤 게임?</h2>
+  <div class="key">가위·바위·보를 숫자 0, 1, 2로 바꿔서 비교해요.<small>컴퓨터는 글자보다 숫자를 비교하기 쉬워요. 가위 = 0, 바위 = 1, 보 = 2로 정해요.</small></div>
+  <p>내가 숫자를 입력하고, 컴퓨터는 랜덤으로 0~2 중 하나를 골라요. 둘을 비교해서 이김, 짐, 비김을 알려 주면 끝이에요. 아래 표에서 가로줄이 나, 세로줄이 컴퓨터예요.</p>
+  <div class="judge" aria-label="승부 표">
+    <div class="h">나 \ 컴</div><div class="h">가위 0</div><div class="h">바위 1</div><div class="h">보 2</div>
+    <div class="h">가위 0</div><div>비김</div><div class="l">짐</div><div class="w">이김</div>
+    <div class="h">바위 1</div><div class="w">이김</div><div>비김</div><div class="l">짐</div>
+    <div class="h">보 2</div><div class="l">짐</div><div class="w">이김</div><div>비김</div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>필요한 재료</h2>
+  <div class="cards">
+    <div class="card"><span class="t">scanf_s</span><span class="w">입력</span><span class="e">내가 낸 것(0, 1, 2)을 받아요</span></div>
+    <div class="card"><span class="t">rand() % 3</span><span class="w">랜덤</span><span class="e">컴퓨터가 낼 것을 골라요</span></div>
+    <div class="card"><span class="t">if / else if</span><span class="w">조건문</span><span class="e">이김·짐·비김을 갈라요</span></div>
+    <div class="card"><span class="t">while</span><span class="w">반복문</span><span class="e">그만할 때까지 계속 해요 (게임 2)</span></div>
+    <div class="card"><span class="t">int score[3]</span><span class="w">배열</span><span class="e">비김·이김·짐 횟수를 한 번에 세요 (게임 2)</span></div>
+    <div class="card"><span class="t">judge()</span><span class="w">함수</span><span class="e">승부 판정을 한곳에 모아요 (게임 2)</span></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>게임 1: 한 판 하기</h2>
+  <p>먼저 딱 한 판만 하는 프로그램이에요. 맨 위에는 랜덤 시간에 배운 <code class="i">#include &lt;stdio.h&gt;</code>, <code class="i">&lt;stdlib.h&gt;</code>, <code class="i">&lt;time.h&gt;</code>를 넣어요. 내가 <b>바위(1)</b>를 내고 컴퓨터가 <b>가위(0)</b>를 냈다고 해 볼게요. "다음 줄 실행"을 눌러 한 줄씩 따라가 보세요.</p>
+  <div id="tracer"></div>
+  <p>비김은 <code class="i">me == com</code> 하나로 끝나요. 이기는 경우 3가지를 <code class="i">||</code>(또는)로 묶고, 나머지는 전부 짐이에요.</p>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>게임 2: 배열과 함수로 다듬기</h2>
+  <p>게임 1은 한 판 하고 끝나요. 이번에는 <b>그만(-1)을 입력할 때까지</b> 계속하고, 마지막에 몇 승 몇 패인지 보여 줘요.</p>
+  <h3>승부 판정을 한 줄로</h3>
+  <p><code class="i">(me - com + 3) % 3</code>을 계산하면 결과가 딱 세 가지로 나와요. 1번 표와 맞춰 보세요.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>(me - com + 3) % 3</th><th>뜻</th><th>예</th></tr></thead>
+    <tbody>
+      <tr><td class="m">0</td><td>비김</td><td class="m">바위 vs 바위: (1 - 1 + 3) % 3 = 0</td></tr>
+      <tr><td class="m">1</td><td>이김</td><td class="m">가위 vs 보: (0 - 2 + 3) % 3 = 1</td></tr>
+      <tr><td class="m">2</td><td>짐</td><td class="m">가위 vs 바위: (0 - 1 + 3) % 3 = 2</td></tr>
+    </tbody></table></div>
+  <p><b>+3</b>은 빼기 결과가 음수가 되는 걸 막아요. C에서 <code class="i">-2 % 3</code>은 1이 아니라 <b>-2</b>예요.</p>
+  <h3>전체 코드</h3>
+<pre class="code">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+// 0, 1, 2를 글자로 보여 주는 함수
+void printHand(int h) {
+    if (h == 0) printf("가위");
+    else if (h == 1) printf("바위");
+    else printf("보");
+}
+
+// 0: 비김, 1: 이김, 2: 짐
+int judge(int me, int com) {
+    return (me - com + 3) % 3;
+}
+
+int main(void) {
+    srand((unsigned)time(NULL));   // 씨앗은 딱 한 번
+    int score[3] = { 0 };          // [0] 비김, [1] 이김, [2] 짐
+
+    while (1) {
+        int me;
+        printf("가위(0) 바위(1) 보(2), 그만(-1): ");
+        scanf_s("%d", &amp;me);
+        if (me == -1) break;               // 반복문 빠져나가기
+        if (me &lt; 0 || me &gt; 2) {
+            printf("0, 1, 2 중에서 골라요\n");
+            continue;                      // 이번 판은 건너뛰기
+        }
+
+        int com = rand() % 3;
+        printf("나: ");
+        printHand(me);
+        printf("  컴퓨터: ");
+        printHand(com);
+        printf("\n");
+
+        int r = judge(me, com);
+        if (r == 0) printf("비겼어요\n");
+        else if (r == 1) printf("이겼어요!\n");
+        else printf("졌어요\n");
+        score[r]++;                        // 결과 번호 칸을 1 올리기
+    }
+    printf("%d승 %d패 %d무\n", score[1], score[2], score[0]);
+    return 0;
+}</pre>
+  <div class="cards">
+    <div class="card"><span class="t">printHand(h)</span><span class="w">글자로 보여 주기</span><span class="e">나와 컴퓨터 두 번 쓰니까 함수로 묶었어요</span></div>
+    <div class="card"><span class="t">judge(me, com)</span><span class="w">판정 함수</span><span class="e">0, 1, 2 중 하나를 돌려줘요</span></div>
+    <div class="card"><span class="t">score[r]++</span><span class="w">배열로 세기</span><span class="e">판정 결과가 곧 배열 칸 번호라 if 없이 세요</span></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>직접 해 보기</h2>
+  <p>게임 2 프로그램을 화면에서 돌려 봐요. 컴퓨터의 선택은 Visual Studio의 rand()와 같은 계산으로 뽑아요.</p>
+  <div class="lab">
+    <div class="lab-row pick"><button type="button" class="primary" data-me="0">✌️ 가위 (0)</button><button type="button" class="primary" data-me="1">✊ 바위 (1)</button><button type="button" class="primary" data-me="2">✋ 보 (2)</button><button type="button" data-me="3">3 입력</button><button type="button" data-me="-1">그만 (-1)</button></div>
+    <div class="lab-row"><label class="chk"><input type="checkbox" id="g-seed" checked> srand(time(NULL)) 쓰기</label><button type="button" id="g-restart">프로그램 다시 실행</button></div>
+    <div class="lab-row"><label for="g-judge">판정 코드</label><select id="g-judge"><option value="f">(me - com + 3) % 3</option><option value="if">if로 9가지 비교 (게임 1)</option><option value="bug">(me - com) % 3 ← +3 빼먹음</option></select></div>
+    <pre class="code" id="g-code"></pre>
+    <div class="screen out" id="g-out" aria-live="polite"></div>
+    <div class="board"><span class="note-small">int score[3]</span><div class="arr" id="g-score"></div></div>
+    <div class="lab-note" id="g-note"></div>
+  </div>
+  <p class="note-small">srand를 끄고 "프로그램 다시 실행"을 여러 번 눌러 보세요. 컴퓨터가 늘 같은 순서로 내서, 순서를 외우면 계속 이길 수 있어요. 판정 코드를 "+3 빼먹음"으로 바꾸고 가위를 여러 번 내 보세요.</p>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>문제 풀기</h2>
+  <div class="q"><div class="q-head"><b>1번</b><span class="q-type">계산하기</span></div><p>내가 보(2), 컴퓨터가 바위(1)를 냈어요. <code class="i">(me - com + 3) % 3</code>은 얼마이고, 무슨 뜻일까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>(2 - 1 + 3) % 3 = 4 % 3 = <b>1</b>, 이김이에요. 보는 바위를 이겨요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>2번</b><span class="q-type">생각하기</span></div><p>판정 식에서 +3을 빼고 <code class="i">(me - com) % 3</code>으로 쓰면, 어떤 판에서 틀릴까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>나 가위(0), 컴퓨터 보(2)일 때예요. (0 - 2) % 3은 C에서 <b>-2</b>라서 0도 1도 아니고, else로 가서 "졌어요"가 나와요. 원래는 이긴 판이에요.</p><div class="trap">많이 틀리는 답: "-2 % 3은 1이라 괜찮아요" (수학 시간 계산이고, C는 앞의 수 부호를 따라가요)</div></div></details></div>
+  <div class="q"><div class="q-head"><b>3번</b><span class="q-type">써 보기</span></div><p>게임 1 코드에서 컴퓨터가 낸 것을 숫자 대신 "가위", "바위", "보" 글자로 출력해 보세요.</p>
+    <details><summary>정답 보기</summary><div class="ans"><pre class="code">printf("컴퓨터: ");
+if (com == 0) printf("가위\n");
+else if (com == 1) printf("바위\n");
+else printf("보\n");</pre><p>나와 컴퓨터 둘 다 하려면 같은 코드를 두 번 써야 해요. 그래서 게임 2에서 printHand 함수로 묶었어요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>4번</b><span class="q-type">생각하기</span></div><p>게임 2에서 <code class="i">score[r]++;</code> 한 줄로 이김·짐·비김을 모두 셀 수 있는 이유는 뭘까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>judge가 돌려주는 값 r이 0, 1, 2 중 하나라서, 배열 칸 번호로 그대로 쓸 수 있어요. 이기면 score[1], 지면 score[2], 비기면 score[0]이 1 올라가요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><p>게임 2를 바꿔서, 내가 <b>3번 먼저 이기거나</b> 컴퓨터가 3번 먼저 이기면 끝나게 해 보세요.</p>
+    <details><summary>정답 보기</summary><div class="ans"><pre class="code">while (score[1] &lt; 3 &amp;&amp; score[2] &lt; 3) {
+    // 안쪽은 게임 2와 같아요
+}
+if (score[1] == 3) printf("최종 승리!\n");
+else printf("최종 패배...\n");</pre><p>while (1) 대신 "둘 다 아직 3승이 아니면 계속"이라는 조건을 써요.</p></div></details></div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>이럴 땐?</h2>
+  <div class="err"><div class="err-sym"><span class="s1">가위로 보를 이겼는데 "졌어요"가 나와요</span><span class="msg">int r = (me - com) % 3;   // r = -2</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>빼기 결과가 음수면 나머지도 음수가 돼요.</span></div>
+      <div class="row"><b>어떻게?</b><span><code class="i">(me - com + 3) % 3</code>처럼 3을 더해서 음수가 안 되게 해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">컴퓨터가 실행할 때마다 같은 순서로 내요</span><span class="msg">보, 보, 바위, 바위, 보 ... (매번 똑같음)</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>srand를 안 썼거나, 반복문 안에 넣었어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>main 맨 앞, while 밖에서 <code class="i">srand((unsigned)time(NULL));</code>을 딱 한 번 써요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">글자(a)를 넣었더니 같은 문장이 끝없이 나와요</span><span class="msg">가위(0) 바위(1) 보(2), 그만(-1): 가위(0) 바위(1) 보(2), 그만(-1): ...</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>scanf_s가 숫자를 못 읽으면 글자가 입력 칸에 그대로 남아요. 다음 판에서 또 못 읽고, 또 남아요.</span></div>
+      <div class="row"><b>어떻게?</b><span>scanf_s가 1을 돌려주는지(숫자 1개를 읽었는지) 확인하고, 아니면 남은 글자를 줄바꿈까지 버려요.</span></div>
+<pre class="code">if (scanf_s("%d", &amp;me) != 1) {
+    while (getchar() != '\n');   // 남은 글자 버리기
+    printf("숫자로 입력해요\n");
+    continue;
+}</pre></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">3이나 5를 넣었는데 게임이 그냥 진행돼요</span><span class="msg">나: 보  컴퓨터: 가위 (3을 넣었는데?)</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>입력 범위를 확인하지 않았어요. printHand는 0, 1이 아니면 전부 "보"로 보여 줘요.</span></div>
+      <div class="row"><b>어떻게?</b><span><code class="i">if (me &lt; 0 || me &gt; 2)</code>로 걸러 내고 <code class="i">continue</code>로 다시 입력받아요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">늘 "비겼어요"만 나와요</span><span class="msg">if (me = com)</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">=</code>는 넣기, <code class="i">==</code>는 비교예요. me에 com을 넣어 버려서, 컴퓨터가 0(가위)이 아니면 늘 참이 돼요.</span></div>
+      <div class="row"><b>어떻게?</b><span>비교할 때는 <code class="i">==</code>를 써요.</span></div></div></div>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>다음에 배울 것</h2>
+  <div class="links">
+    <div class="lk"><span class="when">2개월차 1주차</span><span class="what">포인터</span><span class="why">"가위", "바위", "보" 글자 자체를 배열에 담는 방법(const char*)을 알게 돼요</span></div>
+    <div class="lk"><span class="when">2개월차 1주차</span><span class="what">구조체</span><span class="why">이름, 승, 패를 묶어 플레이어 하나로 다뤄요</span></div>
+    <div class="lk"><span class="when">3개월차</span><span class="what">유니티의 Random</span><span class="why">rand() % 3 대신 Random.Range(0, 3)을 써요</span></div>
+  </div>
+</section>
+<footer>C 기초 학습 자료 · 가위바위보 게임 · 이전: 랜덤 · 다음: 포인터</footer>
+</div>
+<script>
+window.TRACE={code:[
+'int main(void) {',
+'    srand((unsigned)time(NULL));',
+'    int me, com;',
+'    printf("가위(0) 바위(1) 보(2): ");',
+'    scanf_s("%d", &me);',
+'    com = rand() % 3;',
+'    printf("나 %d, 컴퓨터 %d\\n", me, com);',
+'    if (me == com) {',
+'        printf("비겼어요\\n");',
+'    } else if ((me == 0 && com == 2) ||  // 가위 > 보',
+'               (me == 1 && com == 0) ||  // 바위 > 가위',
+'               (me == 2 && com == 1)) {  // 보 > 바위',
+'        printf("이겼어요!\\n");',
+'    } else {',
+'        printf("졌어요\\n");',
+'    }',
+'    return 0;',
+'}'],
+steps:[
+{ln:1,note:'씨앗을 뿌려요. 실행할 때마다 컴퓨터가 다른 걸 내게 돼요.'},
+{ln:2,mem:{me:'?',com:'?'},note:'내 것과 컴퓨터 것을 담을 변수 두 개를 만들어요. 아직 값은 몰라요.'},
+{ln:3,out:'가위(0) 바위(1) 보(2): ',note:'무엇을 낼지 물어봐요.'},
+{ln:4,mem:{me:1},out:'1\n',note:'키보드로 1(바위)을 입력했어요. me에 1이 들어가요.'},
+{ln:5,mem:{com:0},note:'rand() % 3은 0, 1, 2 중 하나예요. 이번엔 0(가위)이 나왔다고 해 볼게요.'},
+{ln:6,out:'나 1, 컴퓨터 0\n',note:'둘이 낸 걸 숫자로 보여 줘요.'},
+{ln:7,note:'me == com? 1 == 0은 거짓이라 비김이 아니에요. else if로 넘어가요.'},
+{ln:9,note:'me == 0 && com == 2? me가 0이 아니라 거짓이에요. || 뒤를 봐요.'},
+{ln:10,note:'me == 1 && com == 0? 둘 다 맞아서 참이에요. 셋 중 하나만 참이어도 전체가 참이에요.'},
+{ln:12,out:'이겼어요!\n',note:'바위가 가위를 이겼어요. else 부분은 건너뛰어요.'},
+{ln:16,note:'게임 1은 여기서 끝나요. 한 판 더 하려면 다시 실행해야 해요. 그래서 게임 2에서 while을 써요.'}
+]};
+window.addEventListener('DOMContentLoaded',function(){
+  const $=id=>document.getElementById(id);
+  const NM=['가위','바위','보'];
+  const PROMPT='가위(0) 바위(1) 보(2), 그만(-1): ';
+  let next=1,score=[0,0,0],lines=[],ended=false;
+  function rnd(){next=(next*214013+2531011)>>>0;return (next>>>16)&0x7FFF;}
+  function hand(h){return h===0?'가위':h===1?'바위':'보';}
+  const CODE={
+    f:'int judge(int me, int com) {\n    return (me - com + 3) % 3;\n}',
+    if:'if (me == com) r = 0;              // 비김\nelse if ((me == 0 && com == 2) ||\n         (me == 1 && com == 0) ||\n         (me == 2 && com == 1)) r = 1;   // 이김\nelse r = 2;                        // 짐',
+    bug:'int judge(int me, int com) {\n    return (me - com) % 3;   // +3 빼먹음\n}'
+  };
+  function judge(me,com,mode){
+    if(mode==='bug')return (me-com)%3;
+    return (me-com+3)%3;
+  }
+  function seedNow(){next=$('g-seed').checked?(Math.floor(Date.now()/1000)>>>0):1;}
+  function code(){const m=$('g-judge').value,c=($('g-seed').checked?'srand((unsigned)time(NULL));\n':'// srand 없음 → 씨앗은 늘 1\n')+CODE[m];$('g-code').innerHTML=window.hlC?window.hlC(c):c;}
+  function draw(msg,warn){
+    $('g-out').textContent=lines.slice(-9).join('\n')+(ended?'':(lines.length?'\n':'')+PROMPT);
+    const lab=['비김','이김','짐'];
+    $('g-score').innerHTML=score.map((v,i)=>'<div class="ac"><span class="cell">'+v+'</span><small>['+i+'] '+lab[i]+'</small></div>').join('');
+    const n=$('g-note');n.textContent=msg;n.classList.toggle('warn',!!warn);
+  }
+  function restart(){seedNow();score=[0,0,0];lines=[];ended=false;code();
+    draw($('g-seed').checked?'프로그램을 새로 실행했어요. 버튼을 눌러 내 손을 입력해요.':'srand가 없어서 씨앗이 늘 1이에요. 컴퓨터는 보, 보, 바위, 바위, 보… 순서로 내요.');}
+  function play(me){
+    if(ended){draw('프로그램이 끝났어요. "프로그램 다시 실행"을 눌러요.');return;}
+    if(me===-1){lines.push(PROMPT+'-1');lines.push(score[1]+'승 '+score[2]+'패 '+score[0]+'무');ended=true;draw('break로 while을 빠져나와서 결과를 보여 주고 끝났어요.');return;}
+    if(me<0||me>2){lines.push(PROMPT+me);lines.push('0, 1, 2 중에서 골라요');draw('범위 밖이라 continue로 이번 판을 건너뛰었어요. 컴퓨터는 아직 안 냈어요.');return;}
+    const com=rnd()%3,mode=$('g-judge').value,r=judge(me,com,mode),right=(me-com+3)%3;
+    lines.push(PROMPT+me);lines.push('나: '+hand(me)+'  컴퓨터: '+hand(com));
+    const k=r===0?0:r===1?1:2;
+    lines.push(k===0?'비겼어요':k===1?'이겼어요!':'졌어요');
+    score[k]++;
+    if(k!==right)draw('잘못된 판정! '+NM[me]+'는 '+NM[com]+'를 이기는데 "졌어요"가 나왔어요. ('+me+' - '+com+') % 3 = '+r+', 0도 1도 아니라서 else로 갔어요.',true);
+    else draw(mode==='if'?'if로 비교해도 결과는 같아요. 다만 코드가 길어요.':'('+me+' - '+com+' + 3) % 3 = '+r+' → score['+r+']++');
+  }
+  document.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>play(+b.dataset.me));
+  $('g-restart').onclick=restart;
+  $('g-seed').onchange=restart;
+  $('g-judge').onchange=()=>{code();draw('판정 코드를 바꿨어요. 이어서 해 보세요.');};
+  restart();
+});
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const RX=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|NULL|typedef|new|delete|nullptr)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  const CSK=/^(public|private|protected|class|using|static|string|bool|true|false|foreach|in|var|null|this|override|ref|out|base|namespace)$/;
+  const CK=/^(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|new|delete|typedef)$/;
+  const RXC=/(\/\/[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  function hlCs(src){let out='',last=0;src.replace(RXC,(m,c,s,p,w,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;const kw=w&&(CSK.test(w)||CK.test(w));out+=(w&&!kw)?esc(m):'<span class="'+(c?'c':s?'s':(p||kw)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  function hl(src,cs){if(cs)return hlCs(src);let out='',last=0;src.replace(RX,(m,c,s,p,k,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;out+='<span class="'+(c?'c':s?'s':(p||k)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  window.hlC=hl;
+  document.querySelectorAll('pre.code').forEach(p=>{p.innerHTML=hl(p.textContent,p.classList.contains('cs'))});
+  function build(root,T){
+  if(!T||!root) return;
+  root.className='tracer';
+  root.innerHTML='<div class="tr-body"><div class="tr-code"></div><div class="tr-state"><div><div class="lbl">'+(T.memLabel||'지금 있는 변수')+'</div><div class="tr-mem"></div></div><div><div class="lbl">'+(T.outLabel||'화면에 나온 글자')+'</div><div class="tr-out"></div></div><div class="tr-note" aria-live="polite"></div></div></div><div class="tr-ctrl"><button type="button" data-a="reset">처음으로</button><button type="button" data-a="prev">한 줄 뒤로</button><button type="button" data-a="next" class="primary">다음 줄 실행</button><span class="pos"></span></div>';
+  const q=s=>root.querySelector(s);
+  q('.tr-code').innerHTML=T.code.map((l,i)=>'<div class="tr-line"><span class="ln">'+(i+1)+'</span><span>'+(hl(l,T.cs)||' ')+'</span></div>').join('');
+  const lines=[...root.querySelectorAll('.tr-line')];
+  let step=0;
+  function stateAt(n){const mem={};let out='';for(let i=0;i<n;i++){const s=T.steps[i];if(s.mem)for(const k in s.mem){if(s.mem[k]===null)delete mem[k];else mem[k]=s.mem[k];}if(s.out)out+=s.out;}return{mem,out};}
+  function show(v){
+    if(Array.isArray(v))return '<div class="arr">'+v.map((x,i)=>'<div class="ac"><span class="cell">'+esc(x)+'</span><small>['+i+']</small></div>').join('')+'</div>';
+    if(v&&typeof v==='object'&&v.f)return '<div class="rec">'+Object.keys(v.f).map(k=>'<span>'+esc(k)+' : <b>'+esc(v.f[k])+'</b></span>').join('')+'</div>'+(v.a?'<small>'+esc(v.a)+'</small>':'');
+    if(v&&typeof v==='object')return '<span class="cell">'+esc(v.v)+'</span><small>'+esc(v.a)+'</small>';
+    return '<span class="cell">'+esc(v)+'</span>';
+  }
+  function render(){
+    const cur=stateAt(step),prev=stateAt(Math.max(0,step-1));
+    lines.forEach((el,i)=>el.classList.toggle('on',step>0&&T.steps[step-1].ln===i));
+    const keys=Object.keys(cur.mem);
+    q('.tr-mem').innerHTML=keys.length?keys.map(k=>'<div class="named'+(step>0&&JSON.stringify(cur.mem[k])!==JSON.stringify(prev.mem[k])?' changed':'')+'"><span class="nametag">'+esc(k)+'</span>'+show(cur.mem[k])+'</div>').join(''):'<span class="empty">아직 만든 변수가 없어요</span>';
+    q('.tr-out').textContent=cur.out;
+    q('.tr-note').textContent=step===0?'"다음 줄 실행"을 눌러 시작해요.':T.steps[step-1].note;
+    q('.pos').textContent=step+' / '+T.steps.length;
+    q('[data-a=prev]').disabled=q('[data-a=reset]').disabled=step===0;
+    q('[data-a=next]').disabled=step===T.steps.length;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='next'&&step<T.steps.length)step++;else if(a==='prev'&&step>0)step--;else if(a==='reset')step=0;else return;render();});
+  render();
+  }
+  build(document.getElementById('tracer'),window.TRACE);
+  document.querySelectorAll('[data-trace]').forEach(el=>build(el,(window.TRACES||{})[el.dataset.trace]));
+})();
+</script>
+
+</body>
+</html>
