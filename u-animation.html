@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}code,pre,kbd,.tr-code,.screen{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<title>유니티 기초 · 애니메이션</title>
+
+</head>
+<body>
+<a href="./" style="display:inline-block;margin:14px 16px 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft,#e3edf9);color:var(--accent,#2d63a6);font:600 14px/1.4 'IBM Plex Sans KR','Malgun Gothic',sans-serif;text-decoration:none">← 전체 목차</a>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: C 기초 학습 자료 공통 틀. 한 칼럼, 강의 8단계 섹션, 이름표 상자 그림 */
+:root{--bg:#f3f6fa;--surface:#ffffff;--fg:#1d2533;--muted:#5c6779;--line:#dde3ec;--accent:#2d63a6;--accent-soft:#e3edf9;--tag:#f5c64a;--tag-fg:#3a2c00;--tag-soft:#fdf4d9;--code-bg:#1d2430;--code-fg:#e3e8ef;--code-dim:#8793a3;--code-kw:#8cc2f0;--code-num:#f2b77a;--code-str:#9fd6a8;--ok:#1d7357;--ok-soft:#e1f3ea;--bad:#b23b3b;--bad-soft:#fae5e5;--font-head:"Jua","IBM Plex Sans KR","Malgun Gothic",sans-serif;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:14px;margin-bottom:24px}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.2;text-wrap:balance}
+h1 .sub{display:block;font-size:.5em;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:60ch;font-size:17.5px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:6px 0 30px}
+.hero .eq{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:26px;font-weight:700;padding:8px 18px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.chip.y{background:var(--tag);color:var(--tag-fg)}
+.named{display:grid;justify-items:center;gap:6px}
+.nametag{font-family:var(--font-head);font-size:19px;background:var(--tag);color:var(--tag-fg);padding:2px 16px;border-radius:8px;transform:rotate(-3deg)}
+.cell{font-family:var(--font-mono);font-size:24px;font-weight:700;min-width:80px;text-align:center;padding:10px 14px;border:3px solid var(--accent);border-radius:14px;background:var(--surface)}
+.named small{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
+nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+nav.steps a{font-size:14.5px;text-decoration:none;color:var(--fg);padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.steps a b{color:var(--accent);margin-right:5px}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--accent);outline:none}
+section{margin-bottom:52px;scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:400;font-size:28px;margin:0 0 16px;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:20px;flex-shrink:0}
+h3{font-family:var(--font-head);font-weight:400;font-size:21px;margin:26px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.key{background:var(--tag-soft);border-radius:14px;padding:16px 20px;margin:0 0 18px;font-size:20px;font-weight:700;line-height:1.5}
+.key small{display:block;font-weight:400;font-size:15.5px;color:var(--muted);margin-top:6px}
+code.i{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.story>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.story .who{font-weight:700;margin-bottom:4px}.story .bad{color:var(--bad)}.story .good{color:var(--ok)}
+.story .res{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.story{grid-template-columns:1fr}}
+pre.code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:15px;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:0 0 16px}
+.c{color:var(--code-dim)}.k{color:var(--code-kw)}.nm{color:var(--code-num)}.s{color:var(--code-str)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0 18px}
+.part{display:grid;justify-items:center;gap:6px}
+.part code{font-family:var(--font-mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--surface);border:2px solid var(--line)}
+.part span{font-size:13.5px;color:var(--muted);font-weight:600}
+.part.p-a code{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.part.p-b code{background:var(--tag);border-color:var(--tag);color:var(--tag-fg)}
+.part.p-c code{color:var(--code-num);border-color:var(--code-num)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;display:grid;gap:12px}
+.way.main{border:2px solid var(--accent)}
+.way-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.way-head h3{margin:0}
+.badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--surface)}
+.way pre.code,.way p,.way .tablewrap{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .t{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent)}
+.card .w{font-weight:700}.card .e{font-size:15px;color:var(--muted)}
+.card pre{margin:4px 0 0;font-family:var(--font-mono);font-size:14px;background:var(--bg);padding:7px 11px;border-radius:8px;overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+td.m{font-family:var(--font-mono)}
+.secret{background:var(--surface);border:2px dashed var(--tag);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.secret h3{margin:0 0 8px}.secret pre.code{margin:8px 0}
+.tracer{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:620px){.tr-body{grid-template-columns:1fr}}
+.tr-code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:14.5px;padding:14px 0;overflow-x:auto;min-width:0}
+.tr-line{padding:3px 16px;white-space:pre;display:flex;gap:12px;border-left:4px solid transparent}
+.tr-line .ln{color:var(--code-dim);width:1.4em;text-align:right;flex-shrink:0}
+.tr-line.on{background:rgba(140,194,240,.18);border-left-color:var(--tag)}
+.tr-state{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.tr-mem{display:flex;gap:16px;flex-wrap:wrap;min-height:100px;align-items:flex-end}
+.tr-mem .cell{font-size:20px;min-width:64px}
+.tr-mem .named.changed>.cell,.tr-mem .named.changed .rec,.tr-mem .named.changed .arr{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.arr{display:flex;gap:4px;flex-wrap:wrap}.arr .ac{display:grid;justify-items:center;gap:2px}
+.arr .cell{min-width:48px;font-size:18px;padding:8px}
+.arr small{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.rec{border:3px solid var(--accent);border-radius:14px;background:var(--surface);padding:8px 14px;font-family:var(--font-mono);font-size:15px;display:grid;gap:2px}
+.empty{color:var(--muted);font-size:15px}
+.tr-out{font-family:var(--font-mono);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;min-height:64px;white-space:pre-wrap}
+.tr-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px;min-height:50px}
+.tr-ctrl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-ctrl .pos{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:14px;margin-bottom:16px}
+.lab-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab label{font-weight:700;font-size:14.5px;min-width:7em}
+.lab input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+.lab .val{font-family:var(--font-mono);font-weight:700;font-size:18px;min-width:2em}
+.lab pre.code{margin:0}
+.screen{font-family:var(--font-mono);font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.lab-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.q-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-head b{font-family:var(--font-head);font-weight:400;font-size:22px;color:var(--accent)}
+.q-type{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.q-type.hard{background:var(--tag-soft);color:var(--tag-fg)}
+.q p{margin-bottom:10px}.q ul{margin:0 0 10px;padding-left:22px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .ans{padding-top:8px}details .ans p{margin-bottom:6px}
+.trap{font-size:14.5px;background:var(--tag-soft);border-radius:10px;padding:8px 14px;margin-top:6px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.err-sym{padding:14px 20px;background:var(--bad-soft);display:grid;gap:4px}
+.err-sym .s1{font-weight:700;color:var(--bad);font-size:17.5px}
+.err-sym .msg{font-family:var(--font-mono);font-size:13px;color:var(--fg);opacity:.85;word-break:break-all}
+.err-body{padding:14px 20px;display:grid;gap:8px}
+.err-body .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.err-body .row b{color:var(--muted);font-size:14.5px;padding-top:2px}
+.err-body .row>span{min-width:0}
+.err-body pre.code{margin:6px 0 0;font-size:14px;padding:10px 14px}
+@media (max-width:480px){.err-body .row{grid-template-columns:1fr;gap:0}}
+.note-small{font-size:14px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.lk .when{font-size:13px;color:var(--accent);font-weight:700}
+.lk .what{font-family:var(--font-head);font-size:19px}
+.lk .why{font-size:14.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.frames{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+.frames figure{margin:0;display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--muted)}
+.frames svg{width:54px;height:72px;background:var(--surface);border:2px solid var(--line);border-radius:8px}
+.frames .arrow{font-size:20px;color:var(--muted);align-self:center}
+.anwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:560px){.anwrap{grid-template-columns:minmax(0,1fr)}}
+.ancv{width:100%;height:auto;display:block;border-radius:12px;background:#dfeaf6}
+.sm{position:relative;border-radius:12px;background:#2b2f36;color:#e7ebf1;padding:10px;font-size:13px;min-height:190px}
+.sm .st{position:absolute;padding:6px 10px;border-radius:6px;background:#5c6470;font-weight:700;font-size:13px;white-space:nowrap}
+.sm .st.on{background:#e98a2c;color:#1d2533}
+.sm .st.entry{background:#2f7a4a}
+.sm .st.any{background:#4a8fc9}
+.sm svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sm .lbl{position:absolute;font-size:11px;color:#b9c2cf;white-space:nowrap}
+.prm{display:grid;gap:8px}
+.prm .lab-row label{min-width:0}
+.cons{font-family:var(--font-mono);font-size:13px;background:var(--bg);border-radius:8px;padding:6px 10px;min-height:2.2em;white-space:pre-wrap;word-break:break-all}
+.cons .w{color:#b8860b;font-weight:700}
+.lab .chk{display:flex;gap:6px;align-items:center;font-weight:700;font-size:15px;min-width:0}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="crumb">3개월차 · 4주차 · 유니티 기초</div>
+  <h1>애니메이션<span class="sub">Animator로 서기 · 달리기 · 점프 바꾸기</span></h1>
+  <p class="lead">그림 여러 장을 빠르게 넘기면 움직이는 것처럼 보여요. 유니티에서는 이 동작 하나를 <b>Animation Clip</b>으로 만들고, 언제 어떤 동작을 할지는 <b>Animator</b>가 정해요. 코드는 "지금 달리는 중이야" 같은 신호만 보내면 돼요.</p>
+</header>
+
+<div class="hero" aria-label="달리기 그림 4장을 차례로 넘기는 모습"><div class="frames">
+  <figure><svg viewBox="0 0 54 72" aria-hidden="true"><circle cx="27" cy="14" r="8" fill="#e2574c"/><line x1="27" y1="22" x2="27" y2="44" stroke="#1d2533" stroke-width="4"/><line x1="27" y1="44" x2="17" y2="64" stroke="#1d2533" stroke-width="4"/><line x1="27" y1="44" x2="37" y2="64" stroke="#1d2533" stroke-width="4"/><line x1="27" y1="28" x2="38" y2="38" stroke="#1d2533" stroke-width="4"/><line x1="27" y1="28" x2="16" y2="38" stroke="#1d2533" stroke-width="4"/></svg>0</figure>
+  <figure><svg viewBox="0 0 54 72" aria-hidden="true"><circle cx="27" cy="14" r="8" fill="#e2574c"/><line x1="27" y1="22" x2="27" y2="44" stroke="#1d2533" stroke-width="4"/><line x1="27" y1="44" x2="22" y2="64" stroke="#1d2533" stroke-width="4"/><line x1="27" y1="44" x2="32" y2="64" stroke="#1d2533" stroke-width="4"/><line x1="27" y1="28" x2="33" y2="40" stroke="#1d2533" stroke-width="4"/><line x1="27" y1="28" x2="21" y2="40" stroke="#1d2533" stroke-width="4"/></svg>1</figure>
+  <figure><svg viewBox="0 0 54 72" aria-hidden="true"><circle cx="27" cy="14" r="8" fill="#e2574c"/><line x1="27" y1="22" x2="27" y2="44" stroke="#1d2533" stroke-width="4"/><line x1="27" y1="44" x2="37" y2="64" stroke="#1d2533" stroke-width="4"/><line x1="27" y1="44" x2="17" y2="64" stroke="#1d2533" stroke-width="4"/><line x1="27" y1="28" x2="16" y2="38" stroke="#1d2533" stroke-width="4"/><line x1="27" y1="28" x2="38" y2="38" stroke="#1d2533" stroke-width="4"/></svg>2</figure>
+  <span class="arrow">→</span><figure><b style="font-size:13px;color:var(--fg)">Run 클립</b>4장을 1초에 8장씩</figure>
+</div></div>
+
+<nav class="steps" aria-label="학습 단계">
+  <a href="#s1"><b>1</b>애니메이션이란?</a><a href="#s2"><b>2</b>왜 Animator?</a><a href="#s3"><b>3</b>만드는 순서</a><a href="#s4"><b>4</b>코드로 바꾸기</a><a href="#s5"><b>5</b>직접 해 보기</a><a href="#s6"><b>6</b>문제 풀기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>다음에 배울 것</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>애니메이션이란?</h2>
+  <div class="key">그림이나 값을 시간에 따라 바꾸는 거예요.<small>2D는 스프라이트 그림을 차례로 바꾸고, 3D는 뼈대(팔다리)의 각도를 바꿔요.</small></div>
+  <div class="cards">
+    <div class="card"><span class="t">Animation Clip</span><span class="w">동작 하나</span><span class="e">Idle(서 있기), Run(달리기), Jump(점프)처럼 하나씩 만들어요</span></div>
+    <div class="card"><span class="t">Animator Controller</span><span class="w">동작 지도</span><span class="e">어떤 동작에서 어떤 동작으로, 언제 넘어갈지 화살표로 그린 파일</span></div>
+    <div class="card"><span class="t">Animator</span><span class="w">컴포넌트</span><span class="e">오브젝트에 붙어서 Controller대로 클립을 틀어 줘요</span></div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>왜 Animator를 써요?</h2>
+  <p>코드로 "달리면 1번 그림, 0.1초 뒤 2번 그림…"을 직접 바꾸면 코드가 금방 엉켜요. Animator를 쓰면 <b>그림 넘기기는 Animator가</b>, <b>상황 판단은 코드가</b> 나눠 맡아요.</p>
+  <div class="cards">
+    <div class="card"><span class="w">상태 (State)</span><span class="e">지금 틀고 있는 동작. 네모 칸 하나</span></div>
+    <div class="card"><span class="w">전이 (Transition)</span><span class="e">다른 동작으로 넘어가는 화살표</span></div>
+    <div class="card"><span class="w">파라미터 (Parameter)</span><span class="e">화살표를 탈지 정하는 신호. 코드에서 바꿔요</span></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>만드는 순서 (2D 캐릭터)</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>순서</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><td class="m">1</td><td>그림 여러 장이 붙은 스프라이트 시트를 Project 창에 넣고, Inspector에서 Sprite Mode를 <b>Multiple</b>로 바꿔요. <b>Sprite Editor → Slice</b>로 한 장씩 잘라요.</td></tr>
+      <tr><td class="m">2</td><td>달리기 그림 여러 장을 한꺼번에 골라 Scene이나 Hierarchy의 캐릭터에 끌어다 놓아요. 저장할 이름을 Run으로 정하면 <b>클립과 Animator Controller, Animator 컴포넌트</b>가 한 번에 생겨요.</td></tr>
+      <tr><td class="m">3</td><td>Idle, Jump 클립도 만들어요. 캐릭터를 고른 채 <b>Animation 창(Ctrl+6)</b> 왼쪽 위 클립 이름 → Create New Clip으로 만들고 그림을 끌어다 넣어요.</td></tr>
+      <tr><td class="m">4</td><td><b>Window → Animation → Animator</b>를 열어요. Idle을 우클릭 → <b>Set as Layer Default State</b>로 처음 동작을 정해요.</td></tr>
+      <tr><td class="m">5</td><td>Parameters 탭에서 <b>+ → Bool</b>로 isRunning, <b>+ → Trigger</b>로 Jump를 만들어요.</td></tr>
+      <tr><td class="m">6</td><td>Idle 우클릭 → <b>Make Transition</b> → Run을 눌러 화살표를 만들어요. 화살표를 누르고 Conditions에 <b>isRunning = true</b>, 돌아오는 화살표에는 <b>false</b>를 넣어요. 바로 바뀌게 하려면 <b>Has Exit Time을 꺼요</b>.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>코드로 바꾸기</h2>
+<pre class="code cs">using UnityEngine;
+
+public class PlayerAnim : MonoBehaviour
+{
+    Animator anim;
+
+    void Start()
+    {
+        anim = GetComponent&lt;Animator&gt;();
+    }
+
+    void Update()
+    {
+        float h = Input.GetAxisRaw("Horizontal");   // -1, 0, 1
+        anim.SetBool("isRunning", h != 0);          // 움직이면 true
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            anim.SetTrigger("Jump");                // 한 번 쏘는 신호
+        }
+    }
+}</pre>
+  <div class="tablewrap"><table>
+    <thead><tr><th>코드</th><th>파라미터 종류</th><th>언제?</th></tr></thead>
+    <tbody>
+      <tr><td class="m">SetBool("isRunning", true)</td><td>Bool (켜기/끄기)</td><td>달리는 중, 땅에 닿아 있음처럼 계속 유지되는 상태</td></tr>
+      <tr><td class="m">SetTrigger("Jump")</td><td>Trigger (한 번)</td><td>점프, 공격, 맞기처럼 한 번 일어나는 일. 화살표를 타면 저절로 꺼져요</td></tr>
+      <tr><td class="m">SetFloat("Speed", 3.5f)</td><td>Float (숫자)</td><td>"Speed &gt; 0.1이면 Run"처럼 숫자로 정할 때</td></tr>
+    </tbody></table></div>
+  <p><code class="i">GetAxisRaw</code>는 <a href="u-input.html">GetAxis</a>와 같지만 서서히 바뀌지 않고 -1, 0, 1로 딱 떨어져요. 그래서 손을 떼자마자 0이 돼요.</p>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>직접 해 보기</h2>
+  <p>왼쪽은 Game 창, 오른쪽은 Animator 창이에요. 주황색이 지금 틀고 있는 상태예요. 파라미터를 바꿔 가며 화살표를 따라가 보세요.</p>
+  <div class="lab">
+    <div class="anwrap">
+      <canvas class="ancv" id="an-cv" width="320" height="200" aria-label="Game 창: 캐릭터"></canvas>
+      <div class="sm" id="an-sm" aria-label="Animator 창"></div>
+    </div>
+    <div class="prm">
+      <div class="lab-row"><label class="chk"><input type="checkbox" id="an-run"> → 키 누르는 중 (SetBool("isRunning", h != 0))</label></div>
+      <div class="lab-row"><button type="button" class="primary" id="an-jump">Space: SetTrigger("Jump")</button></div>
+      <div class="lab-row"><label class="chk"><input type="checkbox" id="an-exit"> Run → Idle 화살표에 Has Exit Time 켜기</label></div>
+      <div class="lab-row"><label class="chk"><input type="checkbox" id="an-typo"> 코드에 오타: "isRuning"</label></div>
+    </div>
+    <div class="cons" id="an-cons" aria-live="polite"></div>
+    <div class="lab-note" id="an-note" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>문제 풀기</h2>
+  <div class="q"><div class="q-head"><b>1번</b><span class="q-type">골라 보기</span></div><p>공격 버튼을 누를 때 한 번 휘두르는 동작에는 Bool과 Trigger 중 무엇이 맞을까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>Trigger</b>예요. 한 번 일어나는 일이고, 화살표를 타면 저절로 꺼져요. Bool로 하면 다시 false로 끄는 코드를 따로 써야 해요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>2번</b><span class="q-type">생각하기</span></div><p>키를 뗐는데 달리기 동작이 한 바퀴 다 돈 뒤에야 서요. 무엇을 바꿔야 할까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>Run → Idle 화살표의 <b>Has Exit Time을 꺼요</b>. 켜져 있으면 클립이 끝날 때까지 기다렸다가 넘어가요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>3번</b><span class="q-type">써 보기</span></div><p>땅에 닿아 있는지 알려 주는 Bool 파라미터 isGrounded를 변수 grounded 값으로 바꾸는 한 줄을 써 보세요.</p>
+    <details><summary>정답 보기</summary><div class="ans"><pre class="code cs">anim.SetBool("isGrounded", grounded);</pre></div></details></div>
+  <div class="q"><div class="q-head"><b>4번</b><span class="q-type">생각하기</span></div><p>Animation Clip, Animator Controller, Animator 중 오브젝트에 <b>컴포넌트로 붙는</b> 것은요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>Animator</b>예요. 클립과 Controller는 Project 창에 있는 파일이고, Animator의 Controller 칸에 Controller 파일을 넣어요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><p>왼쪽으로 달릴 때 캐릭터가 왼쪽을 보게 하려면 어떻게 할까요? (그림은 오른쪽을 보고 있어요)</p>
+    <details><summary>정답 보기</summary><div class="ans"><pre class="code cs">SpriteRenderer sr = GetComponent&lt;SpriteRenderer&gt;();   // Start에서 한 번
+if (h &lt; 0) sr.flipX = true;    // 왼쪽 보기
+if (h &gt; 0) sr.flipX = false;   // 오른쪽 보기</pre><p>Left 클립을 따로 만들 필요 없이 그림을 좌우로 뒤집어요.</p></div></details></div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>이럴 땐?</h2>
+  <div class="err"><div class="err-sym"><span class="s1">코드를 불렀는데 동작이 안 바뀌고 노란 경고가 나요</span><span class="msg">Parameter 'isRuning' does not exist.</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>코드의 파라미터 이름이 Animator 창의 이름과 달라요. 대소문자도 똑같아야 해요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Animator 창 Parameters 탭의 이름을 그대로 복사해서 써요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">Play하자마자 빨간 에러가 나요</span><span class="msg">MissingComponentException: There is no 'Animator' attached to the "Player" game object, but a script is trying to access it.</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>스크립트는 Player에 붙였는데 Animator는 다른 오브젝트(자식 그림 등)에 있어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Animator가 있는 오브젝트에 스크립트를 붙이거나, 자식이면 <code class="i">GetComponentInChildren&lt;Animator&gt;()</code>를 써요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">캐릭터가 아예 안 움직이고 경고가 나요</span><span class="msg">Animator is not playing an AnimatorController</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Animator 컴포넌트의 Controller 칸이 비어 있어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Project 창의 Animator Controller 파일을 Controller 칸에 끌어다 넣어요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">달리기가 한 번만 하고 멈춰요</span><span class="msg">Run 클립이 한 바퀴 돌고 마지막 그림에 멈춤</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>클립의 Loop Time이 꺼져 있어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Project 창에서 Run 클립을 고르고 Inspector의 <b>Loop Time</b>을 켜요. 점프처럼 한 번만 할 동작은 꺼 둬요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">점프를 한 번 눌렀는데 계속 처음부터 다시 점프해요</span><span class="msg">Any State → Jump 화살표</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Any State에서 오는 화살표는 Jump 상태에서도 또 탈 수 있어요(Can Transition To Self).</span></div>
+      <div class="row"><b>어떻게?</b><span>그 화살표를 눌러 <b>Can Transition To Self</b>를 꺼요.</span></div></div></div>
+  <p class="note-small">메뉴 이름과 메시지는 Unity 6 기준이에요. 버전에 따라 조금 다를 수 있어요.</p>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>다음에 배울 것</h2>
+  <div class="links">
+    <div class="lk"><span class="when">3개월차 4주차</span><span class="what">종스크롤 슈팅 게임 2/2</span><span class="why">플레이어블 캐릭터마다 다른 애니메이션 넣기</span></div>
+    <div class="lk"><span class="when">4개월차</span><span class="what">마우스 클릭과 이펙트</span><span class="why">클릭한 자리에 터지는 이펙트도 짧은 애니메이션이에요</span></div>
+    <div class="lk"><span class="when">5개월차</span><span class="what">NavMesh로 추적</span><span class="why">적이 쫓아올 때 SetFloat("Speed", agent.velocity.magnitude)로 걷기·뛰기 바꾸기</span></div>
+  </div>
+</section>
+<footer>유니티 기초 학습 자료 · 애니메이션 · 이전: 사운드 · 다음: 마우스 클릭과 이펙트</footer>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded',function(){
+  const $=id=>document.getElementById(id);
+  const cv=$('an-cv'),g=cv.getContext('2d');
+  const LEN={Idle:1.0,Run:0.5,Jump:0.7};
+  let S={st:'Idle',t:0,trig:false,frame:0,x:160,prevSt:''},logs=[];
+  // Animator 창 그리기 (위치는 % 단위)
+  const POS={Entry:[6,12],Any:[6,72],Idle:[38,42],Run:[72,14],Jump:[72,72]};
+  function sm(){
+    const box=$('an-sm');
+    const node=(k,cls,txt)=>'<span class="st '+cls+(S.st===k?' on':'')+'" style="left:'+POS[k][0]+'%;top:'+POS[k][1]+'%">'+txt+'</span>';
+    box.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+
+      '<defs><marker id="ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#c9d2de"/></marker></defs>'+
+      '<g stroke="#c9d2de" stroke-width="0.8" fill="none" marker-end="url(#ah)" vector-effect="non-scaling-stroke">'+
+      '<line x1="20" y1="17" x2="38" y2="44"/><line x1="52" y1="44" x2="72" y2="22"/><line x1="76" y1="25" x2="56" y2="48"/><line x1="22" y1="76" x2="70" y2="77"/><line x1="72" y1="72" x2="56" y2="52"/></g></svg>'+
+      node('Entry','entry','Entry')+node('Any','any','Any State')+node('Idle','','Idle')+node('Run','','Run')+node('Jump','','Jump')+
+      '<span class="lbl" style="left:50%;top:22%">true</span><span class="lbl" style="left:68%;top:38%">false</span><span class="lbl" style="left:24%;top:64%">Jump (Trigger)</span><span class="lbl" style="left:56%;top:60%">끝나면</span>'+
+      '<span class="lbl" style="left:4%;bottom:4px">Parameters · isRunning(Bool) = '+isRunning()+(S.trig?' · Jump ●':' · Jump ○')+'</span>';
+  }
+  function log(m,warn){logs.push(warn?'<span class="w">⚠ '+m+'</span>':m);if(logs.length>3)logs.shift();$('an-cons').innerHTML=logs.join('\n');}
+  function setState(n,why){S.prevSt=S.st;S.st=n;S.t=0;S.frame=0;$('an-note').textContent=why;sm();}
+  function isRunning(){return $('an-run').checked&&!$('an-typo').checked;}
+  function step(dt){
+    S.t+=dt;
+    if(S.st==='Idle'){ if(S.trig){S.trig=false;setState('Jump','Jump 트리거를 받아 Any State → Jump로 넘어갔어요. 트리거는 쓰고 나면 저절로 꺼져요.');}
+      else if(isRunning())setState('Run','isRunning이 true라 Idle → Run 화살표를 탔어요.');}
+    else if(S.st==='Run'){
+      if(S.trig){S.trig=false;setState('Jump','달리다가도 Any State → Jump로 바로 점프해요.');}
+      else if(!isRunning()){
+        if(!$('an-exit').checked)setState('Idle','isRunning이 false라 바로 Idle로 돌아왔어요 (Has Exit Time 꺼짐).');
+        else{
+          if(S.wait==null){S.wait=S.t+(LEN.Run-(S.t%LEN.Run));$('an-note').textContent='키를 뗐는데도 Run 클립이 끝날 때까지 달려요 (Has Exit Time 켜짐).';}
+          if(S.t>=S.wait){S.wait=null;setState('Idle','Has Exit Time이 켜져 있어서 Run 클립이 한 바퀴 끝날 때까지 기다렸다가 Idle로 갔어요.');}
+        }
+      } else S.wait=null;
+      if(S.st!=='Run')S.wait=null;
+      S.x+=70*dt;if(S.x>340)S.x=-20;
+    }
+    else if(S.st==='Jump'){ if(S.t>=LEN.Jump)setState('Idle','Jump 클립이 끝나서(Has Exit Time) Idle로 돌아왔어요. isRunning이 true면 곧바로 Run으로 가요.'); if(isRunning()){S.x+=70*dt;if(S.x>340)S.x=-20;} }
+  }
+  function fig(x,y,legA,armA,col){
+    g.save();g.translate(x,y);g.strokeStyle='#1d2533';g.lineWidth=5;g.lineCap='round';
+    g.fillStyle=col;g.beginPath();g.arc(0,-62,12,0,Math.PI*2);g.fill();
+    g.beginPath();g.moveTo(0,-50);g.lineTo(0,-20);g.stroke();
+    const L=(a)=>{g.beginPath();g.moveTo(0,-20);g.lineTo(Math.sin(a)*24,-20+Math.cos(a)*24);g.stroke();};
+    L(legA);L(-legA);
+    const A=(a)=>{g.beginPath();g.moveTo(0,-44);g.lineTo(Math.sin(a)*20,-44+Math.cos(a)*20);g.stroke();};
+    A(armA);A(-armA);g.restore();
+  }
+  function draw(){
+    g.clearRect(0,0,320,200);g.fillStyle='#7c9a5b';g.fillRect(0,176,320,24);
+    let y=176,leg=0.25,arm=0.5;const st=S.st;
+    if(st==='Idle'){y+=Math.round(Math.sin(S.t*Math.PI*2/LEN.Idle))*2;}
+    if(st==='Run'){const f=Math.floor(S.t/(LEN.Run/4))%4;leg=[0.6,0.15,-0.6,-0.15][f];arm=-leg*1.2+0.2;}
+    if(st==='Jump'){const p=Math.min(1,S.t/LEN.Jump);y-=Math.sin(p*Math.PI)*70;leg=0.5;arm=2.4;}
+    fig(S.x,y,leg,arm,'#e2574c');
+    g.fillStyle='#1d2533';g.font='bold 14px sans-serif';g.fillText('상태: '+st,10,22);
+  }
+  let last=performance.now();
+  function loop(n){const dt=Math.min(0.05,(n-last)/1000);last=n;step(dt);draw();requestAnimationFrame(loop);}
+  $('an-run').onchange=()=>{const v=$('an-run').checked;
+    if($('an-typo').checked)log('Parameter \'isRuning\' does not exist.',true);else log('anim.SetBool("isRunning", '+v+');');
+    sm();};
+  $('an-typo').onchange=()=>{if($('an-typo').checked&&$('an-run').checked)log('Parameter \'isRuning\' does not exist.',true);};
+  $('an-jump').onclick=()=>{S.trig=true;log('anim.SetTrigger("Jump");');sm();};
+  sm();$('an-note').textContent='"→ 키 누르는 중"을 켜 보세요. Idle → Run 화살표를 타요.';
+  requestAnimationFrame(loop);
+});
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const RX=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|NULL|typedef|new|delete|nullptr)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  const CSK=/^(public|private|protected|class|using|static|string|bool|true|false|foreach|in|var|null|this|override|ref|out|base|namespace)$/;
+  const CK=/^(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|new|delete|typedef)$/;
+  const RXC=/(\/\/[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  function hlCs(src){let out='',last=0;src.replace(RXC,(m,c,s,p,w,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;const kw=w&&(CSK.test(w)||CK.test(w));out+=(w&&!kw)?esc(m):'<span class="'+(c?'c':s?'s':(p||kw)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  function hl(src,cs){if(cs)return hlCs(src);let out='',last=0;src.replace(RX,(m,c,s,p,k,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;out+='<span class="'+(c?'c':s?'s':(p||k)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  window.hlC=hl;
+  document.querySelectorAll('pre.code').forEach(p=>{p.innerHTML=hl(p.textContent,p.classList.contains('cs'))});
+  function build(root,T){
+  if(!T||!root) return;
+  root.className='tracer';
+  root.innerHTML='<div class="tr-body"><div class="tr-code"></div><div class="tr-state"><div><div class="lbl">'+(T.memLabel||'지금 있는 변수')+'</div><div class="tr-mem"></div></div><div><div class="lbl">'+(T.outLabel||'화면에 나온 글자')+'</div><div class="tr-out"></div></div><div class="tr-note" aria-live="polite"></div></div></div><div class="tr-ctrl"><button type="button" data-a="reset">처음으로</button><button type="button" data-a="prev">한 줄 뒤로</button><button type="button" data-a="next" class="primary">다음 줄 실행</button><span class="pos"></span></div>';
+  const q=s=>root.querySelector(s);
+  q('.tr-code').innerHTML=T.code.map((l,i)=>'<div class="tr-line"><span class="ln">'+(i+1)+'</span><span>'+(hl(l,T.cs)||' ')+'</span></div>').join('');
+  const lines=[...root.querySelectorAll('.tr-line')];
+  let step=0;
+  function stateAt(n){const mem={};let out='';for(let i=0;i<n;i++){const s=T.steps[i];if(s.mem)for(const k in s.mem){if(s.mem[k]===null)delete mem[k];else mem[k]=s.mem[k];}if(s.out)out+=s.out;}return{mem,out};}
+  function show(v){
+    if(Array.isArray(v))return '<div class="arr">'+v.map((x,i)=>'<div class="ac"><span class="cell">'+esc(x)+'</span><small>['+i+']</small></div>').join('')+'</div>';
+    if(v&&typeof v==='object'&&v.f)return '<div class="rec">'+Object.keys(v.f).map(k=>'<span>'+esc(k)+' : <b>'+esc(v.f[k])+'</b></span>').join('')+'</div>'+(v.a?'<small>'+esc(v.a)+'</small>':'');
+    if(v&&typeof v==='object')return '<span class="cell">'+esc(v.v)+'</span><small>'+esc(v.a)+'</small>';
+    return '<span class="cell">'+esc(v)+'</span>';
+  }
+  function render(){
+    const cur=stateAt(step),prev=stateAt(Math.max(0,step-1));
+    lines.forEach((el,i)=>el.classList.toggle('on',step>0&&T.steps[step-1].ln===i));
+    const keys=Object.keys(cur.mem);
+    q('.tr-mem').innerHTML=keys.length?keys.map(k=>'<div class="named'+(step>0&&JSON.stringify(cur.mem[k])!==JSON.stringify(prev.mem[k])?' changed':'')+'"><span class="nametag">'+esc(k)+'</span>'+show(cur.mem[k])+'</div>').join(''):'<span class="empty">아직 만든 변수가 없어요</span>';
+    q('.tr-out').textContent=cur.out;
+    q('.tr-note').textContent=step===0?'"다음 줄 실행"을 눌러 시작해요.':T.steps[step-1].note;
+    q('.pos').textContent=step+' / '+T.steps.length;
+    q('[data-a=prev]').disabled=q('[data-a=reset]').disabled=step===0;
+    q('[data-a=next]').disabled=step===T.steps.length;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='next'&&step<T.steps.length)step++;else if(a==='prev'&&step>0)step--;else if(a==='reset')step=0;else return;render();});
+  render();
+  }
+  build(document.getElementById('tracer'),window.TRACE);
+  document.querySelectorAll('[data-trace]').forEach(el=>build(el,(window.TRACES||{})[el.dataset.trace]));
+})();
+</script>
+
+</body>
+</html>
