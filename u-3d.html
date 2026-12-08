@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}code,pre,kbd,.tr-code,.screen{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<title>유니티 기초 · 3D 기초</title>
+
+</head>
+<body>
+<a href="./" style="display:inline-block;margin:14px 16px 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft,#e3edf9);color:var(--accent,#2d63a6);font:600 14px/1.4 'IBM Plex Sans KR','Malgun Gothic',sans-serif;text-decoration:none">← 전체 목차</a>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: C 기초 학습 자료 공통 틀. 한 칼럼, 강의 8단계 섹션, 이름표 상자 그림 */
+:root{--bg:#f3f6fa;--surface:#ffffff;--fg:#1d2533;--muted:#5c6779;--line:#dde3ec;--accent:#2d63a6;--accent-soft:#e3edf9;--tag:#f5c64a;--tag-fg:#3a2c00;--tag-soft:#fdf4d9;--code-bg:#1d2430;--code-fg:#e3e8ef;--code-dim:#8793a3;--code-kw:#8cc2f0;--code-num:#f2b77a;--code-str:#9fd6a8;--ok:#1d7357;--ok-soft:#e1f3ea;--bad:#b23b3b;--bad-soft:#fae5e5;--font-head:"Jua","IBM Plex Sans KR","Malgun Gothic",sans-serif;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:14px;margin-bottom:24px}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.2;text-wrap:balance}
+h1 .sub{display:block;font-size:.5em;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:60ch;font-size:17.5px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:6px 0 30px}
+.hero .eq{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:26px;font-weight:700;padding:8px 18px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.chip.y{background:var(--tag);color:var(--tag-fg)}
+.named{display:grid;justify-items:center;gap:6px}
+.nametag{font-family:var(--font-head);font-size:19px;background:var(--tag);color:var(--tag-fg);padding:2px 16px;border-radius:8px;transform:rotate(-3deg)}
+.cell{font-family:var(--font-mono);font-size:24px;font-weight:700;min-width:80px;text-align:center;padding:10px 14px;border:3px solid var(--accent);border-radius:14px;background:var(--surface)}
+.named small{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
+nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+nav.steps a{font-size:14.5px;text-decoration:none;color:var(--fg);padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.steps a b{color:var(--accent);margin-right:5px}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--accent);outline:none}
+section{margin-bottom:52px;scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:400;font-size:28px;margin:0 0 16px;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:20px;flex-shrink:0}
+h3{font-family:var(--font-head);font-weight:400;font-size:21px;margin:26px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.key{background:var(--tag-soft);border-radius:14px;padding:16px 20px;margin:0 0 18px;font-size:20px;font-weight:700;line-height:1.5}
+.key small{display:block;font-weight:400;font-size:15.5px;color:var(--muted);margin-top:6px}
+code.i{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.story>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.story .who{font-weight:700;margin-bottom:4px}.story .bad{color:var(--bad)}.story .good{color:var(--ok)}
+.story .res{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.story{grid-template-columns:1fr}}
+pre.code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:15px;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:0 0 16px}
+.c{color:var(--code-dim)}.k{color:var(--code-kw)}.nm{color:var(--code-num)}.s{color:var(--code-str)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0 18px}
+.part{display:grid;justify-items:center;gap:6px}
+.part code{font-family:var(--font-mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--surface);border:2px solid var(--line)}
+.part span{font-size:13.5px;color:var(--muted);font-weight:600}
+.part.p-a code{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.part.p-b code{background:var(--tag);border-color:var(--tag);color:var(--tag-fg)}
+.part.p-c code{color:var(--code-num);border-color:var(--code-num)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;display:grid;gap:12px}
+.way.main{border:2px solid var(--accent)}
+.way-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.way-head h3{margin:0}
+.badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--surface)}
+.way pre.code,.way p,.way .tablewrap{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .t{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent)}
+.card .w{font-weight:700}.card .e{font-size:15px;color:var(--muted)}
+.card pre{margin:4px 0 0;font-family:var(--font-mono);font-size:14px;background:var(--bg);padding:7px 11px;border-radius:8px;overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+td.m{font-family:var(--font-mono)}
+.secret{background:var(--surface);border:2px dashed var(--tag);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.secret h3{margin:0 0 8px}.secret pre.code{margin:8px 0}
+.tracer{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:620px){.tr-body{grid-template-columns:1fr}}
+.tr-code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:14.5px;padding:14px 0;overflow-x:auto;min-width:0}
+.tr-line{padding:3px 16px;white-space:pre;display:flex;gap:12px;border-left:4px solid transparent}
+.tr-line .ln{color:var(--code-dim);width:1.4em;text-align:right;flex-shrink:0}
+.tr-line.on{background:rgba(140,194,240,.18);border-left-color:var(--tag)}
+.tr-state{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.tr-mem{display:flex;gap:16px;flex-wrap:wrap;min-height:100px;align-items:flex-end}
+.tr-mem .cell{font-size:20px;min-width:64px}
+.tr-mem .named.changed>.cell,.tr-mem .named.changed .rec,.tr-mem .named.changed .arr{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.arr{display:flex;gap:4px;flex-wrap:wrap}.arr .ac{display:grid;justify-items:center;gap:2px}
+.arr .cell{min-width:48px;font-size:18px;padding:8px}
+.arr small{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.rec{border:3px solid var(--accent);border-radius:14px;background:var(--surface);padding:8px 14px;font-family:var(--font-mono);font-size:15px;display:grid;gap:2px}
+.empty{color:var(--muted);font-size:15px}
+.tr-out{font-family:var(--font-mono);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;min-height:64px;white-space:pre-wrap}
+.tr-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px;min-height:50px}
+.tr-ctrl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-ctrl .pos{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:14px;margin-bottom:16px}
+.lab-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab label{font-weight:700;font-size:14.5px;min-width:7em}
+.lab input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+.lab .val{font-family:var(--font-mono);font-weight:700;font-size:18px;min-width:2em}
+.lab pre.code{margin:0}
+.screen{font-family:var(--font-mono);font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.lab-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.q-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-head b{font-family:var(--font-head);font-weight:400;font-size:22px;color:var(--accent)}
+.q-type{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.q-type.hard{background:var(--tag-soft);color:var(--tag-fg)}
+.q p{margin-bottom:10px}.q ul{margin:0 0 10px;padding-left:22px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .ans{padding-top:8px}details .ans p{margin-bottom:6px}
+.trap{font-size:14.5px;background:var(--tag-soft);border-radius:10px;padding:8px 14px;margin-top:6px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.err-sym{padding:14px 20px;background:var(--bad-soft);display:grid;gap:4px}
+.err-sym .s1{font-weight:700;color:var(--bad);font-size:17.5px}
+.err-sym .msg{font-family:var(--font-mono);font-size:13px;color:var(--fg);opacity:.85;word-break:break-all}
+.err-body{padding:14px 20px;display:grid;gap:8px}
+.err-body .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.err-body .row b{color:var(--muted);font-size:14.5px;padding-top:2px}
+.err-body .row>span{min-width:0}
+.err-body pre.code{margin:6px 0 0;font-size:14px;padding:10px 14px}
+@media (max-width:480px){.err-body .row{grid-template-columns:1fr;gap:0}}
+.note-small{font-size:14px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.lk .when{font-size:13px;color:var(--accent);font-weight:700}
+.lk .what{font-family:var(--font-head);font-size:19px}
+.lk .why{font-size:14.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.axes{position:relative;width:200px;height:150px}
+.axes .ax3{position:absolute;left:70px;top:95px;height:4px;transform-origin:0 50%;border-radius:2px}
+.axes .ax3 b{position:absolute;right:-26px;top:-11px;font:700 14px var(--font-mono)}
+.axes .xa{width:110px;background:#e2574c;color:#e2574c}
+.axes .ya{width:90px;background:#1d7357;color:#1d7357;transform:rotate(-90deg)}
+.axes .ya b{transform:rotate(90deg)}
+.axes .za{width:70px;background:#2d63a6;color:#2d63a6;transform:rotate(-35deg)}
+.axes .za b{transform:rotate(35deg)}
+.axes small{position:absolute;left:0;bottom:0;font-size:12.5px;color:var(--muted)}
+.v3{display:grid;gap:10px}
+.v3 .ctl{display:grid;gap:6px}
+.v3 .ctl .lab-row label{min-width:5.5em}
+.stage3{position:relative;height:240px;border-radius:12px;overflow:hidden;background:linear-gradient(#bcd9f5,#e9f3fc 60%,#cfe0c4 60%);border:1px solid var(--line)}
+.stage3 .cam{position:absolute;inset:0;perspective:520px;perspective-origin:50% 35%}
+.stage3.ortho .cam{perspective:none}
+.stage3 .world3{position:absolute;left:50%;top:60%;width:0;height:0;transform-style:preserve-3d}
+.stage3 .floor{position:absolute;width:480px;height:480px;left:-240px;top:-240px;transform:rotateX(90deg);background-image:linear-gradient(#9fb59088 1px,transparent 1px),linear-gradient(90deg,#9fb59088 1px,transparent 1px);background-size:40px 40px}
+.stage3 .cube{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transition:transform .3s}
+.stage3 .cube div{position:absolute;width:40px;height:40px;left:-20px;top:-20px;box-sizing:border-box;border:1px solid #00000033}
+.stage3 .f1{background:#e2574c;transform:translateZ(20px)}
+.stage3 .f2{background:#c94a40;transform:rotateY(180deg) translateZ(20px)}
+.stage3 .f3{background:#d65046;transform:rotateY(90deg) translateZ(20px)}
+.stage3 .f4{background:#b9433a;transform:rotateY(-90deg) translateZ(20px)}
+.stage3 .f5{background:#f07a70;transform:rotateX(90deg) translateZ(20px)}
+.stage3 .f6{background:#8f342d;transform:rotateX(-90deg) translateZ(20px)}
+.stage3 .f1::after{content:"앞";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 12px var(--font-body)}
+.stage3 .lbl{position:absolute;left:8px;top:6px;font:700 12px var(--font-mono);color:#2f4a69;white-space:pre}
+.ins3{font-family:var(--font-mono);font-size:13.5px;background:var(--bg);border-radius:10px;padding:8px 12px;white-space:pre-wrap}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="crumb">4개월차 · 3주차 · 유니티 기초</div>
+  <h1>3D 기초<span class="sub">Z축이 깊이가 돼요</span></h1>
+  <p class="lead">2D에서는 X(오른쪽)와 Y(위)만 썼어요. 3D에서는 <b>Z(앞쪽, 화면 안쪽)</b>가 진짜로 쓰여요. 바닥 위를 굴러다니는 Roll a Ball은 주로 <b>X와 Z</b>로 움직이고, Y는 점프나 높이예요.</p>
+</header>
+
+<div class="hero" aria-label="빨간 X축은 오른쪽, 초록 Y축은 위, 파란 Z축은 화면 안쪽 앞을 가리키는 그림">
+  <div class="axes"><div class="ax3 xa"><b>X</b></div><div class="ax3 ya"><b>Y</b></div><div class="ax3 za"><b>Z</b></div><small>Scene 창 오른쪽 위 기즈모와 같은 색</small></div>
+</div>
+
+<nav class="steps" aria-label="학습 단계">
+  <a href="#s1"><b>1</b>3D 좌표란?</a><a href="#s2"><b>2</b>2D와 뭐가 달라?</a><a href="#s3"><b>3</b>3D 씬 만들기</a><a href="#s4"><b>4</b>부품과 방향 이름</a><a href="#s5"><b>5</b>직접 해 보기</a><a href="#s6"><b>6</b>문제 풀기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>다음에 배울 것</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D 좌표란?</h2>
+  <div class="key">X는 오른쪽, Y는 위, Z는 앞(화면 안쪽)이에요. 세 숫자로 공간의 한 점을 나타내요.<small>Scene 창 기즈모 색: X 빨강, Y 초록, Z 파랑</small></div>
+  <p>바닥(Plane)은 X와 Z로 펼쳐진 넓은 판이에요. 그래서 바닥 위를 걸어 다닐 때는 <b>X(좌우)와 Z(앞뒤)</b>가 바뀌고, Y는 그대로예요. 하늘로 뛰면 Y가 커져요.</p>
+  <p>Vector3는 2D 때도 썼던 그대로예요. 이제 z도 0이 아닌 값을 넣는다는 것만 달라요.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>2D와 뭐가 달라?</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>2D</th><th>3D</th></tr></thead>
+    <tbody>
+      <tr><td>움직이는 축</td><td>X, Y</td><td>X, Z (바닥) + Y (높이)</td></tr>
+      <tr><td>모양</td><td class="m">SpriteRenderer (그림)</td><td class="m">MeshFilter + MeshRenderer (입체)</td></tr>
+      <tr><td>색</td><td>스프라이트 그림, Color</td><td>Material (재질)</td></tr>
+      <tr><td>카메라</td><td>Orthographic (멀어도 크기 같음)</td><td>Perspective (멀면 작게)</td></tr>
+      <tr><td>빛</td><td>필요 없음</td><td>Directional Light가 있어야 보여요</td></tr>
+      <tr><td>물리 부품</td><td class="m">Rigidbody2D, BoxCollider2D</td><td class="m">Rigidbody, BoxCollider</td></tr>
+      <tr><td>충돌 함수</td><td class="m">OnCollisionEnter2D</td><td class="m">OnCollisionEnter</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>3D 씬 만들기</h2>
+  <ol style="padding-left:1.3em;display:grid;gap:8px;margin:0 0 16px">
+    <li><b>Unity Hub에서 Universal 3D(URP) 템플릿으로 새 프로젝트</b>를 만들어요.</li>
+    <li><b>Hierarchy 우클릭 → 3D Object → Plane</b>: 바닥. Position (0, 0, 0).</li>
+    <li><b>3D Object → Sphere</b>: 공. Position (0, 0.5, 0) — 지름이 1이라 0.5 올려야 바닥 위에 딱 놓여요.</li>
+    <li><b>Project 우클릭 → Create → Material</b>: Base Map 색을 고르고 공에 끌어다 놓아요.</li>
+    <li>Scene 창 둘러보기: <b>마우스 오른쪽 누른 채 W A S D</b>로 날아다니기, <b>Alt + 왼쪽 드래그</b>로 돌려 보기, 오브젝트 고르고 <b>F</b>.</li>
+  </ol>
+  <div class="way main">
+    <div class="way-head"><span class="badge">이동</span><h3>바닥 위를 앞뒤좌우로</h3></div>
+<pre class="code cs">public class Mover : MonoBehaviour
+{
+    public float speed = 5f;
+
+    void Update()
+    {
+        float h = Input.GetAxis("Horizontal");   // ← → : X
+        float v = Input.GetAxis("Vertical");     // ↑ ↓ : Z
+        Vector3 dir = new Vector3(h, 0f, v);     // Y는 0 (바닥 위)
+        transform.Translate(dir * speed * Time.deltaTime);
+    }
+}</pre>
+    <p>2D 때는 ↑↓가 Y였는데, 3D 바닥 위에서는 <b>Z</b>예요.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>부품과 방향 이름</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>코드</th><th>값</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td class="m">Vector3.forward</td><td class="m">(0, 0, 1)</td><td>세상의 앞</td></tr>
+      <tr><td class="m">Vector3.back</td><td class="m">(0, 0, -1)</td><td>세상의 뒤</td></tr>
+      <tr><td class="m">Vector3.up</td><td class="m">(0, 1, 0)</td><td>위</td></tr>
+      <tr><td class="m">transform.forward</td><td>오브젝트가 바라보는 앞</td><td>돌면 같이 돌아요 (파란 화살표)</td></tr>
+      <tr><td class="m">transform.right</td><td>오브젝트의 오른쪽</td><td>빨간 화살표</td></tr>
+    </tbody></table></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>3D Object</th><th>기본 크기</th><th>쓰임</th></tr></thead>
+    <tbody>
+      <tr><td class="m">Cube</td><td>1 × 1 × 1</td><td>벽, 상자, 점프대</td></tr>
+      <tr><td class="m">Sphere</td><td>지름 1</td><td>공 (Roll a Ball)</td></tr>
+      <tr><td class="m">Capsule</td><td>지름 1, 높이 2</td><td>임시 플레이어 몸</td></tr>
+      <tr><td class="m">Plane</td><td>10 × 10 (한쪽 면만 보임)</td><td>바닥</td></tr>
+    </tbody></table></div>
+  <div class="secret">
+    <h3>3D에서 회전은 Y축이 주인공</h3>
+    <p>2D에서는 Z축으로 돌렸지만, 3D 캐릭터가 왼쪽·오른쪽을 바라보는 건 <b>Y축 회전</b>이에요. <code class="i">transform.Rotate(0, 90, 0)</code>이면 오른쪽으로 90도 돌아서요.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>직접 해 보기</h2>
+  <p>슬라이더로 큐브의 Position과 Rotation Y를 바꿔 보세요. Z를 키우면 멀어져서 작아져요. 카메라를 Orthographic으로 바꾸면 어떻게 될까요?</p>
+  <div class="lab v3" id="v3">
+    <div class="ctl">
+      <div class="lab-row"><label for="v3-x">Position X</label><input type="range" id="v3-x" min="-4" max="4" step="0.5" value="0"><span class="val" id="v3-xv">0</span></div>
+      <div class="lab-row"><label for="v3-y">Position Y</label><input type="range" id="v3-y" min="0" max="3" step="0.5" value="0.5"><span class="val" id="v3-yv">0.5</span></div>
+      <div class="lab-row"><label for="v3-z">Position Z</label><input type="range" id="v3-z" min="-3" max="5" step="0.5" value="0"><span class="val" id="v3-zv">0</span></div>
+      <div class="lab-row"><label for="v3-r">Rotation Y</label><input type="range" id="v3-r" min="0" max="360" step="15" value="0"><span class="val" id="v3-rv">0</span></div>
+      <div class="lab-row"><button type="button" data-a="fw">Translate(Vector3.forward)</button><button type="button" data-a="cam" aria-pressed="false">카메라: Perspective</button><button type="button" data-a="reset">처음으로</button></div>
+    </div>
+    <div class="stage3" id="v3-st"><div class="cam"><div class="world3" id="v3-w"><div class="floor"></div><div class="cube" id="v3-c"><div class="f1"></div><div class="f2"></div><div class="f3"></div><div class="f4"></div><div class="f5"></div><div class="f6"></div></div></div></div><span class="lbl" id="v3-lbl"></span></div>
+    <div class="ins3" id="v3-ins"></div>
+  </div>
+  <p class="lab-note">"앞"이라고 쓰인 면이 큐브의 forward(파란 화살표)예요. Rotation Y를 90으로 돌리고 Translate(Vector3.forward)를 누르면, 세상의 앞이 아니라 큐브가 바라보는 쪽으로 가요(Translate는 자기 기준).</p>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>문제 풀기</h2>
+  <div class="q"><div class="q-head"><b>1번</b><span class="q-type">축 고르기</span></div><p>Roll a Ball에서 ↑ 키를 누르면 공이 화면 안쪽(앞)으로 가야 해요. 어떤 축이 커질까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>Z</b>예요. 3D 바닥 위의 앞뒤는 Z, 좌우는 X, 높이는 Y예요.</p><div class="trap">많이 틀리는 답: Y (2D 습관)</div></div></details></div>
+  <div class="q"><div class="q-head"><b>2번</b><span class="q-type">값 맞히기</span></div><p>지름 1인 Sphere를 Plane(높이 0) 위에 딱 올려놓으려면 Position Y는?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>0.5</b>예요. 위치는 공의 가운데라서, 반지름만큼 올려야 해요. 0이면 반쯤 바닥에 묻혀요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>3번</b><span class="q-type">원인 찾기</span></div><p>Plane을 만들었는데 카메라를 바닥 아래로 내리니 바닥이 안 보여요. 왜일까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>Plane은 <b>윗면만</b> 그려져요. 아래에서 보면 투명해요. 양쪽이 필요하면 납작한 Cube를 써요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>4번</b><span class="q-type">차이 알기</span></div><p>Perspective 카메라와 Orthographic 카메라에서 공이 Z = 10으로 멀어지면 화면 속 크기는 각각 어떻게 될까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>Perspective는 <b>작아지고</b>, Orthographic은 <b>그대로</b>예요. 3D 게임은 보통 Perspective를 써요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><p>Rotation Y가 180인 캐릭터에 <code class="i">transform.position += Vector3.forward;</code>와 <code class="i">transform.position += transform.forward;</code>를 하면 각각 어디로 갈까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>앞은 <b>세상의 앞(+Z)</b>, 뒤는 캐릭터가 바라보는 쪽이라 <b>세상의 뒤(-Z)</b>로 가요.</p></div></details></div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>이럴 땐?</h2>
+  <div class="err"><div class="err-sym"><span class="s1">오브젝트가 분홍색이에요</span><span class="msg">Material이 마젠타(분홍)로 보임</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>머티리얼의 셰이더가 프로젝트의 렌더 파이프라인(URP)과 맞지 않아요. 옛날 에셋을 가져오면 자주 생겨요.</span></div>
+      <div class="row"><b>어떻게?</b><span>머티리얼 Shader를 <b>Universal Render Pipeline/Lit</b>으로 바꾸거나, <b>Window → Rendering → Render Pipeline Converter</b>로 한 번에 바꿔요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">화면이 너무 어둡거나 새까매요</span><span class="msg">에러 없음. 물체가 검게 보임</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span><b>Directional Light</b>를 지웠거나 꺼졌어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Hierarchy 우클릭 → Light → Directional Light. Rotation X를 50 정도로 해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">3D인데 납작하게 보여요</span><span class="msg">멀리 있어도 크기가 같고 하늘이 없음</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>2D 템플릿으로 만들어서 카메라가 Orthographic이에요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Main Camera의 <b>Projection을 Perspective</b>로 바꿔요. 처음부터 3D 템플릿으로 만드는 게 편해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">Rigidbody를 붙일 수 없대요</span><span class="msg">Can't add component 'Rigidbody' to Ball because it conflicts with the existing 'Rigidbody2D' derived component!</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>2D 부품이 이미 붙어 있어요. 2D와 3D 부품은 섞을 수 없어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>2D 부품을 지우고 3D 부품(Rigidbody, SphereCollider)을 붙여요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">↑ 키를 누르면 공이 하늘로 가요</span><span class="msg">에러 없음</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>2D 코드 그대로 <code class="i">new Vector3(h, v, 0)</code>을 썼어요. v가 Y로 들어갔어요.</span></div>
+      <div class="row"><b>어떻게?</b><span><code class="i">new Vector3(h, 0, v)</code>로 v를 Z 자리에 넣어요.</span></div></div></div>
+  <p class="note-small">메뉴 이름과 메시지는 Unity 6 기준이에요. 버전에 따라 조금 다를 수 있어요.</p>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>다음에 배울 것</h2>
+  <div class="links">
+    <div class="lk"><span class="when">4개월차 3주차</span><span class="what">Rigidbody와 물리 재질</span><span class="why">공을 힘으로 굴리기</span></div>
+    <div class="lk"><span class="when">4개월차 3주차</span><span class="what">Roll a Ball (3D)</span><span class="why">바닥 위에서 공 굴리기</span></div>
+    <div class="lk"><span class="when">5개월차</span><span class="what">마우스로 화면 돌리기</span><span class="why">1인칭 카메라</span></div>
+  </div>
+</section>
+<footer>유니티 기초 학습 자료 · 3D 기초 · 이전: 저장하기 (PlayerPrefs) · 다음: Rigidbody와 물리 재질</footer>
+</div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const X=$('v3-x'),Y=$('v3-y'),Z=$('v3-z'),R=$('v3-r'),cube=$('v3-c'),st=$('v3-st'),lbl=$('v3-lbl'),ins=$('v3-ins');
+  const K=40;let x=0,y=.5,z=0,r=0,ortho=false;
+  const f=n=>{n=Math.round(n*100)/100;return (Object.is(n,-0)?0:n)+'';};
+  function draw(){
+    $('v3-xv').textContent=f(x);$('v3-yv').textContent=f(y);$('v3-zv').textContent=f(z);$('v3-rv').textContent=r;
+    // 유니티 +Z(앞, 화면 안쪽) = CSS -Z, 유니티 +Y(위) = CSS -Y, Y축 회전은 위에서 볼 때 시계 방향
+    cube.style.transform='translate3d('+(x*K)+'px,'+(-y*K)+'px,'+(-z*K)+'px) rotateY('+(-r)+'deg) rotateY(180deg)';
+    lbl.textContent='Main Camera: '+(ortho?'Orthographic':'Perspective');
+    ins.textContent='Position  X '+f(x)+'  Y '+f(y)+'  Z '+f(z)+'\nRotation  X 0  Y '+r+'  Z 0';
+  }
+  [[X,v=>x=v],[Y,v=>y=v],[Z,v=>z=v],[R,v=>r=v]].forEach(([el,fn])=>el.addEventListener('input',()=>{fn(+el.value);draw();}));
+  $('v3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='fw'){const rad=r*Math.PI/180;x+=Math.sin(rad);z+=Math.cos(rad);x=Math.max(-6,Math.min(6,x));z=Math.max(-4,Math.min(8,z));X.value=x;Z.value=z;}
+    else if(a==='cam'){ortho=!ortho;st.classList.toggle('ortho',ortho);b.setAttribute('aria-pressed',ortho);b.textContent='카메라: '+(ortho?'Orthographic':'Perspective');}
+    else if(a==='reset'){x=0;y=.5;z=0;r=0;X.value=0;Y.value=.5;Z.value=0;R.value=0;}
+    else return;
+    draw();});
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const RX=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|NULL|typedef|new|delete|nullptr)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  const CSK=/^(public|private|protected|class|using|static|string|bool|true|false|foreach|in|var|null|this|override|ref|out|base|namespace)$/;
+  const CK=/^(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|new|delete|typedef)$/;
+  const RXC=/(\/\/[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  function hlCs(src){let out='',last=0;src.replace(RXC,(m,c,s,p,w,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;const kw=w&&(CSK.test(w)||CK.test(w));out+=(w&&!kw)?esc(m):'<span class="'+(c?'c':s?'s':(p||kw)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  function hl(src,cs){if(cs)return hlCs(src);let out='',last=0;src.replace(RX,(m,c,s,p,k,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;out+='<span class="'+(c?'c':s?'s':(p||k)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  window.hlC=hl;
+  document.querySelectorAll('pre.code').forEach(p=>{p.innerHTML=hl(p.textContent,p.classList.contains('cs'))});
+  function build(root,T){
+  if(!T||!root) return;
+  root.className='tracer';
+  root.innerHTML='<div class="tr-body"><div class="tr-code"></div><div class="tr-state"><div><div class="lbl">'+(T.memLabel||'지금 있는 변수')+'</div><div class="tr-mem"></div></div><div><div class="lbl">'+(T.outLabel||'화면에 나온 글자')+'</div><div class="tr-out"></div></div><div class="tr-note" aria-live="polite"></div></div></div><div class="tr-ctrl"><button type="button" data-a="reset">처음으로</button><button type="button" data-a="prev">한 줄 뒤로</button><button type="button" data-a="next" class="primary">다음 줄 실행</button><span class="pos"></span></div>';
+  const q=s=>root.querySelector(s);
+  q('.tr-code').innerHTML=T.code.map((l,i)=>'<div class="tr-line"><span class="ln">'+(i+1)+'</span><span>'+(hl(l,T.cs)||' ')+'</span></div>').join('');
+  const lines=[...root.querySelectorAll('.tr-line')];
+  let step=0;
+  function stateAt(n){const mem={};let out='';for(let i=0;i<n;i++){const s=T.steps[i];if(s.mem)for(const k in s.mem){if(s.mem[k]===null)delete mem[k];else mem[k]=s.mem[k];}if(s.out)out+=s.out;}return{mem,out};}
+  function show(v){
+    if(Array.isArray(v))return '<div class="arr">'+v.map((x,i)=>'<div class="ac"><span class="cell">'+esc(x)+'</span><small>['+i+']</small></div>').join('')+'</div>';
+    if(v&&typeof v==='object'&&v.f)return '<div class="rec">'+Object.keys(v.f).map(k=>'<span>'+esc(k)+' : <b>'+esc(v.f[k])+'</b></span>').join('')+'</div>'+(v.a?'<small>'+esc(v.a)+'</small>':'');
+    if(v&&typeof v==='object')return '<span class="cell">'+esc(v.v)+'</span><small>'+esc(v.a)+'</small>';
+    return '<span class="cell">'+esc(v)+'</span>';
+  }
+  function render(){
+    const cur=stateAt(step),prev=stateAt(Math.max(0,step-1));
+    lines.forEach((el,i)=>el.classList.toggle('on',step>0&&T.steps[step-1].ln===i));
+    const keys=Object.keys(cur.mem);
+    q('.tr-mem').innerHTML=keys.length?keys.map(k=>'<div class="named'+(step>0&&JSON.stringify(cur.mem[k])!==JSON.stringify(prev.mem[k])?' changed':'')+'"><span class="nametag">'+esc(k)+'</span>'+show(cur.mem[k])+'</div>').join(''):'<span class="empty">아직 만든 변수가 없어요</span>';
+    q('.tr-out').textContent=cur.out;
+    q('.tr-note').textContent=step===0?'"다음 줄 실행"을 눌러 시작해요.':T.steps[step-1].note;
+    q('.pos').textContent=step+' / '+T.steps.length;
+    q('[data-a=prev]').disabled=q('[data-a=reset]').disabled=step===0;
+    q('[data-a=next]').disabled=step===T.steps.length;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='next'&&step<T.steps.length)step++;else if(a==='prev'&&step>0)step--;else if(a==='reset')step=0;else return;render();});
+  render();
+  }
+  build(document.getElementById('tracer'),window.TRACE);
+  document.querySelectorAll('[data-trace]').forEach(el=>build(el,(window.TRACES||{})[el.dataset.trace]));
+})();
+</script>
+
+</body>
+</html>
