@@ -113,7 +113,9 @@ const LINKS = { "변수, 상수":"c-variable.html", "자료형":"c-datatype.html
   "코딩 문제 풀이":"c-practice.html", "Start와 main":"u-start.html", "printf와 Debug.Log":"u-debuglog.html",
   "컴포넌트":"u-component.html", "C와 C#의 배열 · 함수":"u-csharp.html", "UI (Canvas)":"u-canvas.html",
   "유니티 화면 구성":"u-editor.html", "Transform과 Vector3":"u-transform.html", "키보드 입력과 Time.deltaTime":"u-input.html",
-  "충돌과 트리거":"u-collision.html", "프리팹과 Instantiate · Destroy":"u-prefab.html", "엔진 구조":"u-editor.html" };
+  "충돌과 트리거":"u-collision.html", "프리팹과 Instantiate · Destroy":"u-prefab.html", "엔진 구조":"u-editor.html",
+  "유니티의 Random":"u-random.html", "다른 오브젝트 값 바꾸기":"u-getcomponent.html", "Rigidbody2D로 움직이기":"u-rigidbody2d.html",
+  "시간 다루기":"u-timer.html", "씬 전환과 게임 오버":"u-scene.html" };
 const DATA = [
   { m:1, track:"c", title:"C언어", sub:"프로그래밍 기초 문법", weeks:[
     { items:[["변수, 상수","데이터를 저장하는 변수와 변하지 않는 값인 상수"],["자료형","자료형의 종류"],["연산자","기본 연산 (+, -, /, %)"],["입/출력","입력 및 출력"],["조건문","if, switch 조건문"]] },
@@ -129,9 +131,9 @@ const DATA = [
   ]},
   { m:3, track:"u", title:"유니티 1", sub:"2D 게임 제작", weeks:[
     { project:true, items:[["Start와 main","유니티에는 main이 없고 Start · Update가 있어요"],["printf와 Debug.Log","Console 창에 값 찍어 보기"],["컴포넌트","오브젝트에 기능 부품 붙이기"],["C와 C#의 배열 · 함수","C 문법이 C#에서 달라지는 곳"],["유니티 화면 구성","Hierarchy · Scene · Game · Inspector · Project · Console 창과 Play 버튼"],["Transform과 Vector3","위치 · 회전 · 크기, position과 Translate로 움직이기"],["키보드 입력과 Time.deltaTime","GetKey · GetKeyDown · GetAxis, 어느 컴퓨터에서나 같은 빠르기"],["충돌과 트리거","OnCollisionEnter2D · OnTriggerEnter2D, Is Trigger와 Rigidbody2D"],["프리팹과 Instantiate · Destroy","프리팹으로 오브젝트 찍어 내고 없애기"],["엔진 구조","유니티 엔진 구조"],["피하기 게임 (2D) 1/2",["박스, 구체 생성 및 제어","키보드 입력과 제어 방법","콜라이더 및 트리거","프리팹 개념","소스코드로 오브젝트 제어"]]] },
-    { project:true, items:[["피하기 게임 (2D) 2/2",["떨어지는 오브젝트의 속도·크기 다양화","이동속도 업 아이템 구현"]]] },
-    { project:true, items:[["UI (Canvas)","Canvas로 글자 · 버튼 UI 만들기"],["종스크롤 슈팅 게임 (2D) 1/2",["플레이어와 적의 체력 설정","현재 체력, 점수 UI 표시"]]] },
-    { project:true, items:[["종스크롤 슈팅 게임 (2D) 2/2",["등장하는 적의 패턴 추가","플레이어블 캐릭터 추가"]]] },
+    { project:true, items:[["유니티의 Random","Random.Range로 위치 · 속도 · 크기 다양하게 (정수는 최대값 제외)"],["다른 오브젝트 값 바꾸기","GetComponent와 public 변수로 다른 스크립트 값 바꾸기"],["피하기 게임 (2D) 2/2",["떨어지는 오브젝트의 속도·크기 다양화","이동속도 업 아이템 구현"]]] },
+    { project:true, items:[["UI (Canvas)","Canvas로 글자 · 버튼 UI 만들기"],["Rigidbody2D로 움직이기","linearVelocity · AddForce · Gravity Scale로 물리 이동"],["종스크롤 슈팅 게임 (2D) 1/2",["플레이어와 적의 체력 설정","현재 체력, 점수 UI 표시"]]] },
+    { project:true, items:[["시간 다루기","deltaTime 타이머, Invoke, 코루틴으로 시간 맞춰 하기"],["씬 전환과 게임 오버","SceneManager.LoadScene, Time.timeScale로 멈추고 다시 하기"],["종스크롤 슈팅 게임 (2D) 2/2",["등장하는 적의 패턴 추가","플레이어블 캐릭터 추가"]]] },
   ]},
   { m:4, track:"u", title:"유니티 2", sub:"UI 게임과 3D 물리 기초", weeks:[
     { project:true, items:[["클리커 게임 (UI) 1/2",["각종 UI 제어 방법","클릭 및 제어 방법","클릭 시 효과 이펙트"]]] },

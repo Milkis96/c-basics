@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}code,pre,kbd,.tr-code,.screen{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<title>유니티 기초 · 시간 다루기</title>
+
+</head>
+<body>
+<a href="./" style="display:inline-block;margin:14px 16px 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft,#e3edf9);color:var(--accent,#2d63a6);font:600 14px/1.4 'IBM Plex Sans KR','Malgun Gothic',sans-serif;text-decoration:none">← 전체 목차</a>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: C 기초 학습 자료 공통 틀. 한 칼럼, 강의 8단계 섹션, 이름표 상자 그림 */
+:root{--bg:#f3f6fa;--surface:#ffffff;--fg:#1d2533;--muted:#5c6779;--line:#dde3ec;--accent:#2d63a6;--accent-soft:#e3edf9;--tag:#f5c64a;--tag-fg:#3a2c00;--tag-soft:#fdf4d9;--code-bg:#1d2430;--code-fg:#e3e8ef;--code-dim:#8793a3;--code-kw:#8cc2f0;--code-num:#f2b77a;--code-str:#9fd6a8;--ok:#1d7357;--ok-soft:#e1f3ea;--bad:#b23b3b;--bad-soft:#fae5e5;--font-head:"Jua","IBM Plex Sans KR","Malgun Gothic",sans-serif;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:14px;margin-bottom:24px}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.2;text-wrap:balance}
+h1 .sub{display:block;font-size:.5em;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:60ch;font-size:17.5px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:6px 0 30px}
+.hero .eq{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:26px;font-weight:700;padding:8px 18px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.chip.y{background:var(--tag);color:var(--tag-fg)}
+.named{display:grid;justify-items:center;gap:6px}
+.nametag{font-family:var(--font-head);font-size:19px;background:var(--tag);color:var(--tag-fg);padding:2px 16px;border-radius:8px;transform:rotate(-3deg)}
+.cell{font-family:var(--font-mono);font-size:24px;font-weight:700;min-width:80px;text-align:center;padding:10px 14px;border:3px solid var(--accent);border-radius:14px;background:var(--surface)}
+.named small{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
+nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+nav.steps a{font-size:14.5px;text-decoration:none;color:var(--fg);padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.steps a b{color:var(--accent);margin-right:5px}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--accent);outline:none}
+section{margin-bottom:52px;scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:400;font-size:28px;margin:0 0 16px;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:20px;flex-shrink:0}
+h3{font-family:var(--font-head);font-weight:400;font-size:21px;margin:26px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.key{background:var(--tag-soft);border-radius:14px;padding:16px 20px;margin:0 0 18px;font-size:20px;font-weight:700;line-height:1.5}
+.key small{display:block;font-weight:400;font-size:15.5px;color:var(--muted);margin-top:6px}
+code.i{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.story>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.story .who{font-weight:700;margin-bottom:4px}.story .bad{color:var(--bad)}.story .good{color:var(--ok)}
+.story .res{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.story{grid-template-columns:1fr}}
+pre.code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:15px;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:0 0 16px}
+.c{color:var(--code-dim)}.k{color:var(--code-kw)}.nm{color:var(--code-num)}.s{color:var(--code-str)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0 18px}
+.part{display:grid;justify-items:center;gap:6px}
+.part code{font-family:var(--font-mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--surface);border:2px solid var(--line)}
+.part span{font-size:13.5px;color:var(--muted);font-weight:600}
+.part.p-a code{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.part.p-b code{background:var(--tag);border-color:var(--tag);color:var(--tag-fg)}
+.part.p-c code{color:var(--code-num);border-color:var(--code-num)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;display:grid;gap:12px}
+.way.main{border:2px solid var(--accent)}
+.way-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.way-head h3{margin:0}
+.badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--surface)}
+.way pre.code,.way p,.way .tablewrap{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .t{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent)}
+.card .w{font-weight:700}.card .e{font-size:15px;color:var(--muted)}
+.card pre{margin:4px 0 0;font-family:var(--font-mono);font-size:14px;background:var(--bg);padding:7px 11px;border-radius:8px;overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+td.m{font-family:var(--font-mono)}
+.secret{background:var(--surface);border:2px dashed var(--tag);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.secret h3{margin:0 0 8px}.secret pre.code{margin:8px 0}
+.tracer{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:620px){.tr-body{grid-template-columns:1fr}}
+.tr-code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:14.5px;padding:14px 0;overflow-x:auto;min-width:0}
+.tr-line{padding:3px 16px;white-space:pre;display:flex;gap:12px;border-left:4px solid transparent}
+.tr-line .ln{color:var(--code-dim);width:1.4em;text-align:right;flex-shrink:0}
+.tr-line.on{background:rgba(140,194,240,.18);border-left-color:var(--tag)}
+.tr-state{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.tr-mem{display:flex;gap:16px;flex-wrap:wrap;min-height:100px;align-items:flex-end}
+.tr-mem .cell{font-size:20px;min-width:64px}
+.tr-mem .named.changed>.cell,.tr-mem .named.changed .rec,.tr-mem .named.changed .arr{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.arr{display:flex;gap:4px;flex-wrap:wrap}.arr .ac{display:grid;justify-items:center;gap:2px}
+.arr .cell{min-width:48px;font-size:18px;padding:8px}
+.arr small{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.rec{border:3px solid var(--accent);border-radius:14px;background:var(--surface);padding:8px 14px;font-family:var(--font-mono);font-size:15px;display:grid;gap:2px}
+.empty{color:var(--muted);font-size:15px}
+.tr-out{font-family:var(--font-mono);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;min-height:64px;white-space:pre-wrap}
+.tr-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px;min-height:50px}
+.tr-ctrl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-ctrl .pos{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:14px;margin-bottom:16px}
+.lab-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab label{font-weight:700;font-size:14.5px;min-width:7em}
+.lab input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+.lab .val{font-family:var(--font-mono);font-weight:700;font-size:18px;min-width:2em}
+.lab pre.code{margin:0}
+.screen{font-family:var(--font-mono);font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.lab-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.q-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-head b{font-family:var(--font-head);font-weight:400;font-size:22px;color:var(--accent)}
+.q-type{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.q-type.hard{background:var(--tag-soft);color:var(--tag-fg)}
+.q p{margin-bottom:10px}.q ul{margin:0 0 10px;padding-left:22px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .ans{padding-top:8px}details .ans p{margin-bottom:6px}
+.trap{font-size:14.5px;background:var(--tag-soft);border-radius:10px;padding:8px 14px;margin-top:6px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.err-sym{padding:14px 20px;background:var(--bad-soft);display:grid;gap:4px}
+.err-sym .s1{font-weight:700;color:var(--bad);font-size:17.5px}
+.err-sym .msg{font-family:var(--font-mono);font-size:13px;color:var(--fg);opacity:.85;word-break:break-all}
+.err-body{padding:14px 20px;display:grid;gap:8px}
+.err-body .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.err-body .row b{color:var(--muted);font-size:14.5px;padding-top:2px}
+.err-body .row>span{min-width:0}
+.err-body pre.code{margin:6px 0 0;font-size:14px;padding:10px 14px}
+@media (max-width:480px){.err-body .row{grid-template-columns:1fr;gap:0}}
+.note-small{font-size:14px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.lk .when{font-size:13px;color:var(--accent);font-weight:700}
+.lk .what{font-family:var(--font-head);font-size:19px}
+.lk .why{font-size:14.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.tl{display:grid;gap:6px;width:100%;max-width:560px}
+.tl .row3{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px;align-items:center;font-size:13.5px}
+.tl .row3 b{font-family:var(--font-mono);font-size:13px}
+.tl .axis{position:relative;height:26px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.tl .axis i{position:absolute;top:4px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--accent)}
+.tl .axis i.w{background:var(--tag)}
+.tl .ticks{display:flex;justify-content:space-between;font:12px var(--font-mono);color:var(--muted);grid-column:2}
+.tm select{font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);max-width:100%}
+.tm .clock{font-family:var(--font-mono);font-size:15px;font-weight:700}
+.tm .axis2{position:relative;height:46px;border-radius:10px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.tm .axis2 .now{position:absolute;top:0;bottom:0;width:2px;background:var(--bad)}
+.tm .axis2 .ev{position:absolute;top:13px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--accent)}
+.tm .axis2 .stop{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#fae5e5 0 6px,transparent 6px 12px)}
+.tm .ticks2{display:flex;justify-content:space-between;font:12px var(--font-mono);color:var(--muted)}
+.ucon5{font-family:var(--font-mono);font-size:12.5px;background:#1b1f27;color:#e6e9ef;border-radius:10px;padding:8px 10px;height:130px;overflow:auto;white-space:pre-wrap}
+.ucon5 .dim{color:#9ab}.ucon5 .ok{color:#8fd18f}.ucon5 .w{color:#f5c64a}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="crumb">3개월차 · 4주차 · 유니티 기초</div>
+  <h1>시간 다루기<span class="sub">타이머, Invoke, 코루틴</span></h1>
+  <p class="lead">"1초마다 적 등장", "3발 쏘고 2초 쉬기"처럼 게임에는 <b>시간에 맞춰 하는 일</b>이 많아요. C처럼 <code class="i">Sleep</code>으로 기다리면 게임 전체가 멈춰요. 유니티에는 멈추지 않고 기다리는 방법이 세 가지 있어요.</p>
+</header>
+
+<div class="hero" aria-label="0초부터 5초까지 시간 줄 위에 타이머, InvokeRepeating, 코루틴이 각각 일을 하는 시점을 점으로 표시한 그림">
+  <div class="tl">
+    <div class="row3"><b>timer (1초)</b><div class="axis"><i style="left:20%"></i><i style="left:40%"></i><i style="left:60%"></i><i style="left:80%"></i></div></div>
+    <div class="row3"><b>InvokeRepeating</b><div class="axis"><i style="left:20%"></i><i style="left:30%"></i><i style="left:40%"></i><i style="left:50%"></i><i style="left:60%"></i><i style="left:70%"></i><i style="left:80%"></i><i style="left:90%"></i></div></div>
+    <div class="row3"><b>코루틴 (3발+쉬기)</b><div class="axis"><i style="left:0%"></i><i style="left:6%"></i><i style="left:12%"></i><i class="w" style="left:58%"></i><i class="w" style="left:64%"></i><i class="w" style="left:70%"></i></div></div>
+    <div class="row3"><span></span><div class="ticks"><span>0초</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
+  </div>
+</div>
+
+<nav class="steps" aria-label="학습 단계">
+  <a href="#s1"><b>1</b>시간 다루기란?</a><a href="#s2"><b>2</b>왜 Sleep은 안 돼?</a><a href="#s3"><b>3</b>세 가지 방법</a><a href="#s4"><b>4</b>언제 뭘 써?</a><a href="#s5"><b>5</b>직접 해 보기</a><a href="#s6"><b>6</b>문제 풀기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>다음에 배울 것</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>시간 다루기란?</h2>
+  <div class="key">"몇 초 뒤에", "몇 초마다" 할 일을 게임을 멈추지 않고 예약하는 거예요.<small>방법 세 가지: deltaTime 타이머 · Invoke · 코루틴</small></div>
+  <p>가장 기본은 <b>타이머 변수</b>예요. 매 프레임 <code class="i">timer += Time.deltaTime;</code>으로 흐른 시간을 더하다가, 정한 시간이 넘으면 일을 하고 0으로 되돌려요. 프리팹 시간에 Spawner에서 써 봤어요.</p>
+  <p>더 짧게 쓰는 방법이 <b>Invoke</b>(함수를 몇 초 뒤에 불러 줘), 순서대로 기다리며 여러 일을 하는 방법이 <b>코루틴</b>이에요.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>왜 Sleep은 안 돼?</h2>
+  <div class="cards">
+    <div class="card"><span class="w">C의 Sleep은 다 멈춰요</span><span class="e"><code class="i">Sleep(1000)</code> 동안 Update도, 화면 그리기도 멈춰요. 유니티가 "응답 없음"이 돼요.</span></div>
+    <div class="card"><span class="w">유니티는 프레임마다 확인</span><span class="e">타이머, Invoke, 코루틴 모두 "시간 됐나?"를 매 프레임 살짝 확인하고 바로 돌아가요. 그래서 안 멈춰요.</span></div>
+    <div class="card"><span class="w">일시정지도 같이</span><span class="e"><code class="i">Time.timeScale = 0</code>으로 게임을 멈추면 셋 다 같이 멈춰요. Sleep은 그런 게 안 돼요.</span></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>세 가지 방법</h2>
+  <div class="way">
+    <div class="way-head"><span class="badge">방법 1</span><h3>deltaTime 타이머</h3></div>
+<pre class="code cs">float timer = 0f;
+
+void Update()
+{
+    timer += Time.deltaTime;
+    if (timer >= 1f)              // 1초마다
+    {
+        timer = 0f;
+        Spawn();
+    }
+}</pre>
+  </div>
+  <div class="way main">
+    <div class="way-head"><span class="badge">방법 2</span><h3>Invoke / InvokeRepeating</h3></div>
+<pre class="code cs">void Start()
+{
+    Invoke("Spawn", 2f);                  // 2초 뒤에 한 번
+    InvokeRepeating("Spawn", 1f, 0.5f);   // 1초 뒤부터 0.5초마다 계속
+}
+
+void Spawn()
+{
+    Instantiate(enemyPrefab, transform.position, Quaternion.identity);
+}
+
+// 멈추기: CancelInvoke("Spawn");</pre>
+    <p>함수 이름을 <b>글자("Spawn")</b>로 써요. 오타가 나도 빨간 줄이 안 생기니 조심해요.</p>
+  </div>
+  <div class="way main">
+    <div class="way-head"><span class="badge">방법 3</span><h3>코루틴: 기다렸다가 이어서</h3></div>
+<pre class="code cs">using System.Collections;           // IEnumerator를 쓰려면 꼭
+using UnityEngine;
+
+public class Enemy : MonoBehaviour
+{
+    void Start()
+    {
+        StartCoroutine(Pattern());   // 코루틴 시작
+    }
+
+    IEnumerator Pattern()
+    {
+        while (true)
+        {
+            for (int i = 0; i &lt; 3; i++)
+            {
+                Shoot();
+                yield return new WaitForSeconds(0.3f);   // 0.3초 쉬고 다음 줄
+            }
+            yield return new WaitForSeconds(2f);         // 2초 쉬기
+        }
+    }
+
+    void Shoot() { Debug.Log("탕!"); }
+}</pre>
+    <p><code class="i">yield return</code>을 만나면 거기서 <b>잠깐 멈췄다가</b>, 시간이 지나면 다음 줄부터 이어서 해요. 그동안 게임은 계속 돌아가요. 그래서 코루틴 안의 <code class="i">while (true)</code>는 괜찮아요(yield가 있으니까).</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>언제 뭘 써?</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>방법</th><th>좋은 점</th><th>이럴 때</th></tr></thead>
+    <tbody>
+      <tr><td class="m">deltaTime 타이머</td><td>원리가 다 보임, 간격을 바로바로 바꿈</td><td>점점 빨라지는 생성 간격</td></tr>
+      <tr><td class="m">Invoke("함수", 초)</td><td>한 줄</td><td>3초 뒤 폭발, 2초 뒤 재시작</td></tr>
+      <tr><td class="m">InvokeRepeating("함수", 처음, 간격)</td><td>한 줄로 반복</td><td>일정한 간격의 적 생성</td></tr>
+      <tr><td class="m">StartCoroutine(함수())</td><td>여러 단계를 순서대로</td><td>3발 쏘고 2초 쉬기, 깜빡이는 무적 시간</td></tr>
+    </tbody></table></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>코루틴에서 기다리기</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td class="m">yield return new WaitForSeconds(1f);</td><td>1초 기다리기 (timeScale 영향 받음)</td></tr>
+      <tr><td class="m">yield return null;</td><td>다음 프레임까지 기다리기</td></tr>
+      <tr><td class="m">yield return new WaitForSecondsRealtime(1f);</td><td>일시정지 중에도 1초 (메뉴 화면)</td></tr>
+      <tr><td class="m">StopCoroutine(…) / StopAllCoroutines();</td><td>코루틴 멈추기</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>직접 해 보기</h2>
+  <p>방법을 고르고 ▶ Play를 누르면 5초 동안 Spawn(또는 Shoot)이 언제 불리는지 점으로 찍혀요. "2.5초에 일시정지"를 켜면 <code class="i">Time.timeScale = 0</code>이 돼요.</p>
+  <div class="lab tm" id="tm">
+    <div class="lab-row"><select id="tm-sel" aria-label="방법 고르기">
+      <option value="timer">timer 1초 (deltaTime 타이머)</option>
+      <option value="inv">Invoke("Spawn", 2f)</option>
+      <option value="rep" selected>InvokeRepeating("Spawn", 1f, 0.5f)</option>
+      <option value="co">코루틴: 3발(0.3초 간격) + 2초 쉬기</option>
+      <option value="typo">Invoke("Spwan", 2f)  ← 오타</option>
+    </select></div>
+    <div class="lab-row"><label style="min-width:auto"><input type="checkbox" id="tm-pause"> 2.5초에 Time.timeScale = 0 (2초 동안)</label></div>
+    <div class="lab-row"><button type="button" class="primary" id="tm-play">▶ Play</button><span class="clock" id="tm-clock" aria-live="off">게임 시간 0.0초</span></div>
+    <div class="axis2" id="tm-ax"><div class="now" id="tm-now" style="left:0"></div></div>
+    <div class="ticks2"><span>0초</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+    <div class="ucon5" id="tm-con" role="log" aria-label="Console 창"><span class="dim">Console 창이 비어 있어요</span></div>
+  </div>
+  <p class="lab-note">일시정지(빗금) 동안에는 게임 시간이 안 흘러서 점이 안 생겨요. 진짜 시간으로 5초가 지나도, 게임 시간은 그만큼 덜 흘렀어요.</p>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>문제 풀기</h2>
+  <div class="q"><div class="q-head"><b>1번</b><span class="q-type">개수 맞히기</span></div><p><code class="i">InvokeRepeating("Spawn", 1f, 0.5f);</code>를 Start에서 불렀어요. 게임 시작 후 3초 동안(3초 포함) Spawn은 몇 번 불릴까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>5번</b>이에요. 1.0, 1.5, 2.0, 2.5, 3.0초.</p><div class="trap">많이 틀리는 답: 6번 (0초부터 센 경우)</div></div></details></div>
+  <div class="q"><div class="q-head"><b>2번</b><span class="q-type">원인 찾기</span></div><pre class="code cs">void Start()
+{
+    Pattern();
+}
+
+IEnumerator Pattern()
+{
+    Debug.Log("시작");
+    yield return new WaitForSeconds(1f);
+    Debug.Log("1초 뒤");
+}</pre><p>"시작"조차 안 찍혀요. 왜일까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>코루틴은 <code class="i">StartCoroutine(Pattern());</code>으로 시작해야 해요. 그냥 부르면 아무 일도 안 일어나요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>3번</b><span class="q-type">결과 맞히기</span></div><pre class="code cs">void Start()
+{
+    Invoke("Boom", 3f);
+    Time.timeScale = 0f;
+}</pre><p>Boom은 언제 불릴까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>안 불려요</b>(timeScale을 다시 1로 돌리기 전까지). Invoke의 3초는 게임 시간이라, 시간이 멈추면 같이 멈춰요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>4번</b><span class="q-type">코드 쓰기</span></div><p>폭탄이 만들어지고 <b>3초 뒤</b>에 <code class="i">Explode()</code> 함수를 부르게 Start를 써 보세요.</p>
+    <details><summary>정답 보기</summary><div class="ans"><pre class="code cs">void Start()
+{
+    Invoke("Explode", 3f);
+}</pre></div></details></div>
+  <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><p>적 생성 간격을 처음 2초에서 시작해 생성할 때마다 0.1초씩 줄이고 싶어요(최소 0.5초). InvokeRepeating과 deltaTime 타이머 중 무엇이 쉬울까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>deltaTime 타이머</b>예요. 간격을 변수로 두고 바로 바꿀 수 있어요.</p><pre class="code cs">float timer = 0f, interval = 2f;
+
+void Update()
+{
+    timer += Time.deltaTime;
+    if (timer >= interval)
+    {
+        timer = 0f;
+        Spawn();
+        interval = Mathf.Max(0.5f, interval - 0.1f);
+    }
+}</pre></div></details></div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>이럴 땐?</h2>
+  <div class="err"><div class="err-sym"><span class="s1">Invoke한 함수가 안 불려요</span><span class="msg">Trying to Invoke method: Spawner.Spwan couldn't be called.</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>글자로 쓴 함수 이름이 틀렸어요. 글자라서 Visual Studio가 빨간 줄로 알려 주지 않아요.</span></div>
+      <div class="row"><b>어떻게?</b><span>이름을 똑같이 맞추거나, <code class="i">Invoke(nameof(Spawn), 2f);</code>처럼 <code class="i">nameof</code>를 쓰면 오타가 컴파일 에러로 잡혀요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">IEnumerator를 모른대요</span><span class="msg">error CS0246: The type or namespace name 'IEnumerator' could not be found (are you missing a using directive or an assembly reference?)</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Unity 6 새 스크립트에는 <code class="i">using System.Collections;</code>가 없을 수 있어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>맨 위에 <code class="i">using System.Collections;</code>를 추가해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">꺼진 오브젝트에서 코루틴 시작</span><span class="msg">Coroutine couldn't be started because the the game object 'Enemy' is inactive!</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Hierarchy에서 체크가 꺼진(비활성) 오브젝트로 StartCoroutine을 불렀어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>오브젝트를 먼저 켜고(<code class="i">SetActive(true)</code>) 시작하거나, 켜져 있는 다른 오브젝트에서 시작해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">기다리라고 했는데 안 기다려요</span><span class="msg">에러 없음. "1초 뒤"가 바로 찍힘</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">new WaitForSeconds(1f);</code>만 쓰고 <code class="i">yield return</code>을 빠뜨렸어요.</span></div>
+      <div class="row"><b>어떻게?</b><span><code class="i">yield return new WaitForSeconds(1f);</code> 통째로 써요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">기다리는 동안 유니티가 멈춰요</span><span class="msg">Unity (응답 없음)</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">Thread.Sleep</code>을 썼거나, Update·코루틴 안에 yield 없는 <code class="i">while</code>로 시간을 기다렸어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>타이머 변수, Invoke, 코루틴 중 하나로 바꿔요. 코루틴 안 while에는 꼭 yield return을 넣어요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">InvokeRepeating이 안 멈춰요</span><span class="msg">에러 없음. 게임 오버 후에도 적이 계속 나옴</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>반복은 멈추라고 할 때까지 계속돼요.</span></div>
+      <div class="row"><b>어떻게?</b><span>게임 오버 때 <code class="i">CancelInvoke("Spawn");</code> (코루틴은 <code class="i">StopAllCoroutines();</code>)</span></div></div></div>
+  <p class="note-small">메시지는 Unity 6 기준이에요. 버전에 따라 문구가 조금 다를 수 있어요.</p>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>다음에 배울 것</h2>
+  <div class="links">
+    <div class="lk"><span class="when">3개월차 4주차</span><span class="what">씬 전환과 게임 오버</span><span class="why">timeScale로 멈추고 다시 시작하기</span></div>
+    <div class="lk"><span class="when">3개월차 4주차</span><span class="what">종스크롤 슈팅 게임 2/2</span><span class="why">적의 공격 패턴을 코루틴으로</span></div>
+    <div class="lk"><span class="when">4개월차</span><span class="what">클리커 게임</span><span class="why">1초마다 들어오는 인컴</span></div>
+  </div>
+</section>
+<footer>유니티 기초 학습 자료 · 시간 다루기 · 이전: Rigidbody2D로 움직이기 · 다음: 씬 전환과 게임 오버</footer>
+</div>
+<script>
+(function(){
+  const sel=document.getElementById('tm-sel'),pz=document.getElementById('tm-pause'),ax=document.getElementById('tm-ax'),now=document.getElementById('tm-now'),clock=document.getElementById('tm-clock'),con=document.getElementById('tm-con'),btn=document.getElementById('tm-play');
+  const REAL=5; // 진짜 시간 5초 동안 보여 줘요
+  let raf=null;
+  function events(v){ // 게임 시간 기준 [시각, 글자]
+    const e=[];
+    if(v==='timer')for(let t=1;t<=5;t++)e.push([t,'Spawn  (timer >= 1)']);
+    if(v==='inv')e.push([2,'Spawn  (Invoke 2초 뒤)']);
+    if(v==='rep')for(let t=1;t<=5.001;t+=0.5)e.push([Math.round(t*10)/10,'Spawn  (InvokeRepeating)']);
+    if(v==='co'){let t=0;while(t<=5){for(let i=0;i<3;i++){if(t<=5)e.push([Math.round(t*10)/10,'탕!  ('+(i+1)+'발째)']);t+=0.3;}t+=2;}}
+    return e;
+  }
+  function log(t,c){if(con.querySelector('.dim:only-child'))con.innerHTML='';con.innerHTML+=(con.innerHTML?'\n':'')+'<span class="'+c+'">'+t+'</span>';con.scrollTop=con.scrollHeight;}
+  btn.addEventListener('click',()=>{
+    if(raf)cancelAnimationFrame(raf);
+    ax.querySelectorAll('.ev,.stop').forEach(n=>n.remove());con.innerHTML='';
+    const v=sel.value,ev=events(v),pause=pz.checked;
+    if(v==='typo')log('Trying to Invoke method: Spawner.Spwan couldn\'t be called.','w');
+    if(pause){const s=document.createElement('div');s.className='stop';s.style.left='50%';s.style.width='40%';ax.insertBefore(s,now);}
+    let k=0;const t0=performance.now();let paused=false;
+    (function step(n){
+      const real=Math.min(REAL,(n-t0)/1000);
+      let game=real;
+      if(pause){if(real>2.5&&real<4.5){game=2.5;}else if(real>=4.5)game=real-2;}
+      if(pause&&real>2.5&&!paused){paused=true;log('— Time.timeScale = 0 (일시정지) —','dim');}
+      if(pause&&real>=4.5&&paused===true){paused=2;log('— Time.timeScale = 1 (다시 시작) —','dim');}
+      while(k<ev.length&&ev[k][0]<=game+1e-6){
+        const realAt=pause&&ev[k][0]>2.5?ev[k][0]+2:ev[k][0];
+        const d=document.createElement('div');d.className='ev';d.style.left=(realAt/REAL*100)+'%';ax.appendChild(d);
+        log(ev[k][0].toFixed(1)+'초  '+ev[k][1],'ok');k++;
+      }
+      now.style.left=(real/REAL*100)+'%';
+      clock.textContent='진짜 시간 '+real.toFixed(1)+'초 · 게임 시간 '+game.toFixed(1)+'초';
+      if(real<REAL)raf=requestAnimationFrame(step);else{raf=null;if(!ax.querySelector('.ev'))log('(Spawn이 한 번도 안 불렸어요)','dim');}
+    })(t0);
+  });
+  sel.addEventListener('change',()=>{if(raf)cancelAnimationFrame(raf);raf=null;ax.querySelectorAll('.ev,.stop').forEach(n=>n.remove());now.style.left='0';clock.textContent='게임 시간 0.0초';con.innerHTML='<span class="dim">Console 창이 비어 있어요</span>';});
+})();
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const RX=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|NULL|typedef|new|delete|nullptr)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  const CSK=/^(public|private|protected|class|using|static|string|bool|true|false|foreach|in|var|null|this|override|ref|out|base|namespace)$/;
+  const CK=/^(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|new|delete|typedef)$/;
+  const RXC=/(\/\/[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  function hlCs(src){let out='',last=0;src.replace(RXC,(m,c,s,p,w,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;const kw=w&&(CSK.test(w)||CK.test(w));out+=(w&&!kw)?esc(m):'<span class="'+(c?'c':s?'s':(p||kw)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  function hl(src,cs){if(cs)return hlCs(src);let out='',last=0;src.replace(RX,(m,c,s,p,k,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;out+='<span class="'+(c?'c':s?'s':(p||k)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  window.hlC=hl;
+  document.querySelectorAll('pre.code').forEach(p=>{p.innerHTML=hl(p.textContent,p.classList.contains('cs'))});
+  function build(root,T){
+  if(!T||!root) return;
+  root.className='tracer';
+  root.innerHTML='<div class="tr-body"><div class="tr-code"></div><div class="tr-state"><div><div class="lbl">'+(T.memLabel||'지금 있는 변수')+'</div><div class="tr-mem"></div></div><div><div class="lbl">'+(T.outLabel||'화면에 나온 글자')+'</div><div class="tr-out"></div></div><div class="tr-note" aria-live="polite"></div></div></div><div class="tr-ctrl"><button type="button" data-a="reset">처음으로</button><button type="button" data-a="prev">한 줄 뒤로</button><button type="button" data-a="next" class="primary">다음 줄 실행</button><span class="pos"></span></div>';
+  const q=s=>root.querySelector(s);
+  q('.tr-code').innerHTML=T.code.map((l,i)=>'<div class="tr-line"><span class="ln">'+(i+1)+'</span><span>'+(hl(l,T.cs)||' ')+'</span></div>').join('');
+  const lines=[...root.querySelectorAll('.tr-line')];
+  let step=0;
+  function stateAt(n){const mem={};let out='';for(let i=0;i<n;i++){const s=T.steps[i];if(s.mem)for(const k in s.mem){if(s.mem[k]===null)delete mem[k];else mem[k]=s.mem[k];}if(s.out)out+=s.out;}return{mem,out};}
+  function show(v){
+    if(Array.isArray(v))return '<div class="arr">'+v.map((x,i)=>'<div class="ac"><span class="cell">'+esc(x)+'</span><small>['+i+']</small></div>').join('')+'</div>';
+    if(v&&typeof v==='object'&&v.f)return '<div class="rec">'+Object.keys(v.f).map(k=>'<span>'+esc(k)+' : <b>'+esc(v.f[k])+'</b></span>').join('')+'</div>'+(v.a?'<small>'+esc(v.a)+'</small>':'');
+    if(v&&typeof v==='object')return '<span class="cell">'+esc(v.v)+'</span><small>'+esc(v.a)+'</small>';
+    return '<span class="cell">'+esc(v)+'</span>';
+  }
+  function render(){
+    const cur=stateAt(step),prev=stateAt(Math.max(0,step-1));
+    lines.forEach((el,i)=>el.classList.toggle('on',step>0&&T.steps[step-1].ln===i));
+    const keys=Object.keys(cur.mem);
+    q('.tr-mem').innerHTML=keys.length?keys.map(k=>'<div class="named'+(step>0&&JSON.stringify(cur.mem[k])!==JSON.stringify(prev.mem[k])?' changed':'')+'"><span class="nametag">'+esc(k)+'</span>'+show(cur.mem[k])+'</div>').join(''):'<span class="empty">아직 만든 변수가 없어요</span>';
+    q('.tr-out').textContent=cur.out;
+    q('.tr-note').textContent=step===0?'"다음 줄 실행"을 눌러 시작해요.':T.steps[step-1].note;
+    q('.pos').textContent=step+' / '+T.steps.length;
+    q('[data-a=prev]').disabled=q('[data-a=reset]').disabled=step===0;
+    q('[data-a=next]').disabled=step===T.steps.length;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='next'&&step<T.steps.length)step++;else if(a==='prev'&&step>0)step--;else if(a==='reset')step=0;else return;render();});
+  render();
+  }
+  build(document.getElementById('tracer'),window.TRACE);
+  document.querySelectorAll('[data-trace]').forEach(el=>build(el,(window.TRACES||{})[el.dataset.trace]));
+})();
+</script>
+
+</body>
+</html>

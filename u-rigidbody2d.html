@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}code,pre,kbd,.tr-code,.screen{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<title>유니티 기초 · Rigidbody2D로 움직이기</title>
+
+</head>
+<body>
+<a href="./" style="display:inline-block;margin:14px 16px 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft,#e3edf9);color:var(--accent,#2d63a6);font:600 14px/1.4 'IBM Plex Sans KR','Malgun Gothic',sans-serif;text-decoration:none">← 전체 목차</a>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: C 기초 학습 자료 공통 틀. 한 칼럼, 강의 8단계 섹션, 이름표 상자 그림 */
+:root{--bg:#f3f6fa;--surface:#ffffff;--fg:#1d2533;--muted:#5c6779;--line:#dde3ec;--accent:#2d63a6;--accent-soft:#e3edf9;--tag:#f5c64a;--tag-fg:#3a2c00;--tag-soft:#fdf4d9;--code-bg:#1d2430;--code-fg:#e3e8ef;--code-dim:#8793a3;--code-kw:#8cc2f0;--code-num:#f2b77a;--code-str:#9fd6a8;--ok:#1d7357;--ok-soft:#e1f3ea;--bad:#b23b3b;--bad-soft:#fae5e5;--font-head:"Jua","IBM Plex Sans KR","Malgun Gothic",sans-serif;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:14px;margin-bottom:24px}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.2;text-wrap:balance}
+h1 .sub{display:block;font-size:.5em;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:60ch;font-size:17.5px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:6px 0 30px}
+.hero .eq{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:26px;font-weight:700;padding:8px 18px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.chip.y{background:var(--tag);color:var(--tag-fg)}
+.named{display:grid;justify-items:center;gap:6px}
+.nametag{font-family:var(--font-head);font-size:19px;background:var(--tag);color:var(--tag-fg);padding:2px 16px;border-radius:8px;transform:rotate(-3deg)}
+.cell{font-family:var(--font-mono);font-size:24px;font-weight:700;min-width:80px;text-align:center;padding:10px 14px;border:3px solid var(--accent);border-radius:14px;background:var(--surface)}
+.named small{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
+nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+nav.steps a{font-size:14.5px;text-decoration:none;color:var(--fg);padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.steps a b{color:var(--accent);margin-right:5px}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--accent);outline:none}
+section{margin-bottom:52px;scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:400;font-size:28px;margin:0 0 16px;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:20px;flex-shrink:0}
+h3{font-family:var(--font-head);font-weight:400;font-size:21px;margin:26px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.key{background:var(--tag-soft);border-radius:14px;padding:16px 20px;margin:0 0 18px;font-size:20px;font-weight:700;line-height:1.5}
+.key small{display:block;font-weight:400;font-size:15.5px;color:var(--muted);margin-top:6px}
+code.i{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.story>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.story .who{font-weight:700;margin-bottom:4px}.story .bad{color:var(--bad)}.story .good{color:var(--ok)}
+.story .res{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.story{grid-template-columns:1fr}}
+pre.code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:15px;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:0 0 16px}
+.c{color:var(--code-dim)}.k{color:var(--code-kw)}.nm{color:var(--code-num)}.s{color:var(--code-str)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0 18px}
+.part{display:grid;justify-items:center;gap:6px}
+.part code{font-family:var(--font-mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--surface);border:2px solid var(--line)}
+.part span{font-size:13.5px;color:var(--muted);font-weight:600}
+.part.p-a code{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.part.p-b code{background:var(--tag);border-color:var(--tag);color:var(--tag-fg)}
+.part.p-c code{color:var(--code-num);border-color:var(--code-num)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;display:grid;gap:12px}
+.way.main{border:2px solid var(--accent)}
+.way-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.way-head h3{margin:0}
+.badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--surface)}
+.way pre.code,.way p,.way .tablewrap{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .t{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent)}
+.card .w{font-weight:700}.card .e{font-size:15px;color:var(--muted)}
+.card pre{margin:4px 0 0;font-family:var(--font-mono);font-size:14px;background:var(--bg);padding:7px 11px;border-radius:8px;overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+td.m{font-family:var(--font-mono)}
+.secret{background:var(--surface);border:2px dashed var(--tag);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.secret h3{margin:0 0 8px}.secret pre.code{margin:8px 0}
+.tracer{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:620px){.tr-body{grid-template-columns:1fr}}
+.tr-code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:14.5px;padding:14px 0;overflow-x:auto;min-width:0}
+.tr-line{padding:3px 16px;white-space:pre;display:flex;gap:12px;border-left:4px solid transparent}
+.tr-line .ln{color:var(--code-dim);width:1.4em;text-align:right;flex-shrink:0}
+.tr-line.on{background:rgba(140,194,240,.18);border-left-color:var(--tag)}
+.tr-state{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.tr-mem{display:flex;gap:16px;flex-wrap:wrap;min-height:100px;align-items:flex-end}
+.tr-mem .cell{font-size:20px;min-width:64px}
+.tr-mem .named.changed>.cell,.tr-mem .named.changed .rec,.tr-mem .named.changed .arr{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.arr{display:flex;gap:4px;flex-wrap:wrap}.arr .ac{display:grid;justify-items:center;gap:2px}
+.arr .cell{min-width:48px;font-size:18px;padding:8px}
+.arr small{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.rec{border:3px solid var(--accent);border-radius:14px;background:var(--surface);padding:8px 14px;font-family:var(--font-mono);font-size:15px;display:grid;gap:2px}
+.empty{color:var(--muted);font-size:15px}
+.tr-out{font-family:var(--font-mono);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;min-height:64px;white-space:pre-wrap}
+.tr-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px;min-height:50px}
+.tr-ctrl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-ctrl .pos{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:14px;margin-bottom:16px}
+.lab-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab label{font-weight:700;font-size:14.5px;min-width:7em}
+.lab input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+.lab .val{font-family:var(--font-mono);font-weight:700;font-size:18px;min-width:2em}
+.lab pre.code{margin:0}
+.screen{font-family:var(--font-mono);font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.lab-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.q-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-head b{font-family:var(--font-head);font-weight:400;font-size:22px;color:var(--accent)}
+.q-type{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.q-type.hard{background:var(--tag-soft);color:var(--tag-fg)}
+.q p{margin-bottom:10px}.q ul{margin:0 0 10px;padding-left:22px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .ans{padding-top:8px}details .ans p{margin-bottom:6px}
+.trap{font-size:14.5px;background:var(--tag-soft);border-radius:10px;padding:8px 14px;margin-top:6px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.err-sym{padding:14px 20px;background:var(--bad-soft);display:grid;gap:4px}
+.err-sym .s1{font-weight:700;color:var(--bad);font-size:17.5px}
+.err-sym .msg{font-family:var(--font-mono);font-size:13px;color:var(--fg);opacity:.85;word-break:break-all}
+.err-body{padding:14px 20px;display:grid;gap:8px}
+.err-body .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.err-body .row b{color:var(--muted);font-size:14.5px;padding-top:2px}
+.err-body .row>span{min-width:0}
+.err-body pre.code{margin:6px 0 0;font-size:14px;padding:10px 14px}
+@media (max-width:480px){.err-body .row{grid-template-columns:1fr;gap:0}}
+.note-small{font-size:14px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.lk .when{font-size:13px;color:var(--accent);font-weight:700}
+.lk .what{font-family:var(--font-head);font-size:19px}
+.lk .why{font-size:14.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.rbh{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.rbh>div{border:2px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;gap:6px;justify-items:center;min-width:140px}
+.rbh .pic{position:relative;width:120px;height:70px}
+.rbh .bx{position:absolute;width:24px;height:24px;border-radius:5px;background:#e2574c}
+.rbh .ar{position:absolute;font:700 16px var(--font-mono);color:var(--accent)}
+.rbh b{font-family:var(--font-mono);font-size:14px}
+.rbh small{font-size:13px;color:var(--muted)}
+.phys{display:grid;gap:12px}
+.phys select{font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.pworld{position:relative;height:200px;border-radius:12px;background:linear-gradient(#cfe6ff,#eef6ff);border:1px solid var(--line);overflow:hidden}
+.pworld .gr{position:absolute;left:0;right:0;bottom:0;height:24px;background:#7c9a5b}
+.pworld .wl{position:absolute;right:0;top:0;bottom:24px;width:14px;background:#6b7686}
+.pworld .bx{position:absolute;width:28px;height:28px;border-radius:6px;background:#e2574c}
+.pworld .tag{position:absolute;left:8px;top:6px;font:700 12px var(--font-mono);color:#4f6b8c;white-space:pre}
+.pworld .warn{position:absolute;left:8px;bottom:30px;font-size:12px;font-weight:700;color:#b23b3b}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="crumb">3개월차 · 3주차 · 유니티 기초</div>
+  <h1>Rigidbody2D로 움직이기<span class="sub">순간이동 말고 물리로 밀기</span></h1>
+  <p class="lead">지금까지는 <code class="i">transform.Translate</code>로 위치를 조금씩 바꿨어요. 이건 사실 <b>아주 짧은 순간이동</b>이에요. <b>Rigidbody2D</b>를 붙이면 유니티의 물리 엔진이 중력, 속도, 부딪힘을 계산해서 진짜 물건처럼 움직여 줘요.</p>
+</header>
+
+<div class="hero" aria-label="중력으로 떨어지기, linearVelocity로 일정하게 날아가기, AddForce로 툭 밀기 세 그림">
+  <div class="rbh">
+    <div><div class="pic"><div class="bx" style="left:48px;top:4px"></div><span class="ar" style="left:54px;top:32px">↓</span></div><b>Gravity Scale</b><small>중력으로 떨어져요</small></div>
+    <div><div class="pic"><div class="bx" style="left:10px;top:23px"></div><span class="ar" style="left:42px;top:24px">→ → →</span></div><b>linearVelocity</b><small>정한 속도로 계속 가요</small></div>
+    <div><div class="pic"><div class="bx" style="left:48px;top:40px"></div><span class="ar" style="left:54px;top:8px">↑!</span></div><b>AddForce</b><small>툭 밀어요 (점프, 총알)</small></div>
+  </div>
+</div>
+
+<nav class="steps" aria-label="학습 단계">
+  <a href="#s1"><b>1</b>Rigidbody2D란?</a><a href="#s2"><b>2</b>왜 물리로?</a><a href="#s3"><b>3</b>코드로 움직이기</a><a href="#s4"><b>4</b>설정과 함수</a><a href="#s5"><b>5</b>직접 해 보기</a><a href="#s6"><b>6</b>문제 풀기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>다음에 배울 것</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>Rigidbody2D란?</h2>
+  <div class="key">오브젝트를 물리 엔진에 맡기는 부품이에요. 붙이면 중력을 받고, 속도와 힘으로 움직여요.<small>rigid body = 단단한 물체</small></div>
+  <p>붙이기만 하면 바로 아래로 떨어져요(중력). 바닥에 콜라이더가 있으면 그 위에 멈춰요. 우리는 위치를 직접 바꾸는 대신 <b>속도를 정하거나 힘을 줘요</b>. 그러면 물리 엔진이 위치를 계산해요.</p>
+  <p>스크립트에서는 <code class="i">GetComponent&lt;Rigidbody2D&gt;()</code>로 꺼내서 써요.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>왜 물리로?</h2>
+  <div class="cards">
+    <div class="card"><span class="w">벽을 안 뚫어요</span><span class="e">Translate는 순간이동이라 빠르면 벽을 통과해요. 물리로 움직이면 벽에 막혀요.</span></div>
+    <div class="card"><span class="w">자연스러운 점프·낙하</span><span class="e">위로 툭 밀기만 하면 중력이 알아서 포물선을 만들어요. 계산할 필요가 없어요.</span></div>
+    <div class="card"><span class="w">총알은 쏘고 잊기</span><span class="e">Start에서 속도만 정해 두면 Update 없이도 계속 날아가요.</span></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>코드로 움직이기</h2>
+  <div class="way main">
+    <div class="way-head"><span class="badge">총알</span><h3>속도를 정해서 계속 날아가기</h3></div>
+<pre class="code cs">public class Bullet : MonoBehaviour
+{
+    public float speed = 10f;
+
+    void Start()
+    {
+        Rigidbody2D rb = GetComponent&lt;Rigidbody2D&gt;();
+        rb.linearVelocity = new Vector2(0f, speed);    // 위로 1초에 10칸
+        Destroy(gameObject, 3f);
+    }
+}</pre>
+    <p>Rigidbody2D의 <b>Gravity Scale은 0</b>으로 해 둬야 총알이 떨어지지 않아요. Unity 6에서는 <code class="i">velocity</code> 대신 <code class="i">linearVelocity</code>라는 이름을 써요.</p>
+  </div>
+  <div class="way main">
+    <div class="way-head"><span class="badge">점프</span><h3>위로 툭 밀기</h3></div>
+<pre class="code cs">Rigidbody2D rb;
+
+void Start()
+{
+    rb = GetComponent&lt;Rigidbody2D&gt;();
+}
+
+void Update()
+{
+    if (Input.GetKeyDown(KeyCode.Space))
+    {
+        rb.AddForce(new Vector2(0f, 7f), ForceMode2D.Impulse);   // 한 번에 툭
+    }
+}</pre>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>transform.Translate</th><th>Rigidbody2D</th></tr></thead>
+    <tbody>
+      <tr><td>움직이는 방법</td><td>위치를 직접 바꿈 (순간이동)</td><td>속도·힘을 주면 엔진이 계산</td></tr>
+      <tr><td>중력</td><td>없음</td><td>있음 (Gravity Scale)</td></tr>
+      <tr><td>벽</td><td>빠르면 뚫음</td><td>막힘</td></tr>
+      <tr><td>매 프레임?</td><td>Update에서 계속</td><td>속도는 한 번 정하면 유지</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>설정과 함수</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Inspector 설정</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td class="m">Body Type: Dynamic</td><td>기본. 중력·힘·부딪힘 다 받아요 (플레이어, 상자)</td></tr>
+      <tr><td class="m">Body Type: Kinematic</td><td>중력·힘·부딪힘에 안 밀리고, 속도나 코드로만 움직여요 (움직이는 발판)</td></tr>
+      <tr><td class="m">Body Type: Static</td><td>절대 안 움직여요 (바닥, 벽)</td></tr>
+      <tr><td class="m">Gravity Scale</td><td>중력 배수. 0이면 안 떨어짐 (위에서 본 게임, 총알)</td></tr>
+      <tr><td class="m">Constraints → Freeze Rotation Z</td><td>부딪혀도 안 넘어지게</td></tr>
+    </tbody></table></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>코드</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><td class="m">rb.linearVelocity = new Vector2(x, y);</td><td>속도를 바로 정하기 (1초에 몇 칸)</td></tr>
+      <tr><td class="m">rb.AddForce(힘, ForceMode2D.Impulse);</td><td>한 번에 툭 (점프, 발사)</td></tr>
+      <tr><td class="m">rb.AddForce(힘);</td><td>계속 미는 힘 (FixedUpdate에서 매번)</td></tr>
+      <tr><td class="m">rb.gravityScale = 0f;</td><td>코드로 중력 끄기</td></tr>
+    </tbody></table></div>
+  <div class="secret">
+    <h3>FixedUpdate</h3>
+    <p>물리는 <b>0.02초마다</b> 일정하게 계산돼요. 계속 힘을 주는 코드는 <code class="i">FixedUpdate()</code>에 넣어요. 하지만 <b>키 입력 검사는 Update</b>에서 해요(FixedUpdate에선 GetKeyDown을 놓칠 수 있어요).</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>직접 해 보기</h2>
+  <p>설정을 바꾸고 버튼을 눌러 보세요. 오른쪽 회색은 벽(콜라이더), 아래 초록은 바닥이에요.</p>
+  <div class="lab phys" id="ph">
+    <div class="lab-row"><label for="ph-type" style="min-width:auto">Body Type</label><select id="ph-type"><option>Dynamic</option><option>Kinematic</option><option>Static</option></select>
+      <label for="ph-g" style="min-width:auto">Gravity Scale</label><input type="range" id="ph-g" min="0" max="3" step="0.5" value="1" style="max-width:140px"><span class="val" id="ph-gv">1</span></div>
+    <div class="lab-row"><button type="button" class="primary" data-a="jump">AddForce(0, 7) Impulse</button><button type="button" data-a="vel">linearVelocity = (6, 0)</button><button type="button" data-a="tp">Translate(4, 0, 0)</button><button type="button" data-a="reset">처음으로</button></div>
+    <div class="pworld" id="ph-w"><div class="gr"></div><div class="wl"></div><div class="bx" id="ph-b"></div><span class="tag" id="ph-tag"></span><span class="warn" id="ph-warn"></span></div>
+  </div>
+  <p class="lab-note">Translate를 여러 번 눌러 보세요. 한 번에 4칸씩 순간이동해서 결국 벽을 뚫고 나가요. linearVelocity로 가면 벽에 막혀요. Kinematic은 중력과 AddForce를 무시하고 벽에도 막히지 않아요. Static은 아무것도 안 들어요.</p>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>문제 풀기</h2>
+  <div class="q"><div class="q-head"><b>1번</b><span class="q-type">설정 고르기</span></div><p>위에서 내려다보는 슈팅 게임이에요. 플레이어에 Rigidbody2D를 붙였더니 아래로 떨어져요. 무엇을 바꿀까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>Gravity Scale을 0</b>으로 해요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>2번</b><span class="q-type">결과 맞히기</span></div><pre class="code cs">void Start()
+{
+    GetComponent&lt;Rigidbody2D&gt;().linearVelocity = new Vector2(0, 5);
+}</pre><p>Gravity Scale이 0인 총알이에요. Update는 없어요. 총알은 어떻게 될까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>위로 1초에 5칸씩 <b>계속</b> 날아가요. 속도는 한 번 정하면 무언가에 부딪히거나 바꾸기 전까지 유지돼요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>3번</b><span class="q-type">함수 고르기</span></div><p>점프는 <code class="i">AddForce(…, ForceMode2D.Impulse)</code>와 <code class="i">AddForce(…)</code>(기본 Force) 중 무엇이 맞을까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>Impulse</b>예요. 한 번에 툭 미는 힘이에요. 기본 Force는 매 물리 프레임 계속 미는 힘이라 한 번 쓰면 거의 안 움직여요.</p><div class="trap">많이 틀리는 답: AddForce(new Vector2(0, 7)) 한 번 (살짝 떴다 말아요)</div></div></details></div>
+  <div class="q"><div class="q-head"><b>4번</b><span class="q-type">고쳐 보기</span></div><pre class="code cs">Rigidbody2D rb;
+
+void Update()
+{
+    rb.linearVelocity = new Vector2(3, 0);
+}</pre><p>Play 하면 NullReferenceException이 나요. 무엇이 빠졌을까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>rb에 부품을 안 넣었어요. Start에 <code class="i">rb = GetComponent&lt;Rigidbody2D&gt;();</code>를 넣어요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><p>플레이어가 벽에 부딪힐 때마다 빙글 돌아서 넘어져요. 코드 없이 Inspector에서 막는 방법은?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>Rigidbody2D의 <b>Constraints → Freeze Rotation Z</b>를 체크해요.</p></div></details></div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>이럴 땐?</h2>
+  <div class="err"><div class="err-sym"><span class="s1">velocity에 노란 경고</span><span class="msg">warning CS0618: 'Rigidbody2D.velocity' is obsolete: 'velocity has been deprecated. Use linearVelocity instead.'</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Unity 6에서 이름이 <code class="i">linearVelocity</code>로 바뀌었어요. 옛날 강의 영상 코드를 따라 하면 자주 나와요.</span></div>
+      <div class="row"><b>어떻게?</b><span><code class="i">rb.velocity</code> → <code class="i">rb.linearVelocity</code>로 바꿔요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">rb가 비었대요</span><span class="msg">NullReferenceException: Object reference not set to an instance of an object</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">Rigidbody2D rb;</code>만 쓰고 GetComponent로 안 채웠거나, 오브젝트에 Rigidbody2D가 안 붙어 있어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Start에서 <code class="i">rb = GetComponent&lt;Rigidbody2D&gt;();</code>. Inspector에 부품이 있는지도 봐요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">Vector3를 넣으면 에러</span><span class="msg">error CS0029: Cannot implicitly convert type 'UnityEngine.Vector3' to 'UnityEngine.Vector2'</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Rigidbody2D는 Vector2(x, y)를 써요. 이 에러가 나면 대부분 Vector3 변수를 그대로 넣은 경우예요.</span></div>
+      <div class="row"><b>어떻게?</b><span><code class="i">new Vector2(x, y)</code>로 만들어 넣어요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">점프가 너무 약하거나 안 돼요</span><span class="msg">에러 없음. 스페이스를 눌러도 살짝만 뜸</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>AddForce에 ForceMode2D.Impulse를 안 썼거나, 힘 숫자가 작거나, 매 프레임 linearVelocity를 0으로 덮어쓰고 있어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Impulse를 붙이고 숫자를 5~10으로. 좌우 이동은 <code class="i">new Vector2(h * speed, rb.linearVelocity.y)</code>처럼 y는 그대로 둬요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">빠른 총알이 적을 뚫고 지나가요</span><span class="msg">에러 없음. 맞았는데 트리거가 안 불림</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>너무 빨라서 한 물리 프레임 사이에 적을 건너뛰었어요. Translate로 움직이면 더 심해요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Rigidbody2D로 움직이고, <b>Collision Detection</b>을 <b>Continuous</b>로 바꿔요.</span></div></div></div>
+  <p class="note-small">메뉴 이름과 메시지는 Unity 6 기준이에요. 버전에 따라 조금 다를 수 있어요.</p>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>다음에 배울 것</h2>
+  <div class="links">
+    <div class="lk"><span class="when">3개월차 3주차</span><span class="what">종스크롤 슈팅 게임</span><span class="why">총알을 linearVelocity로 발사</span></div>
+    <div class="lk"><span class="when">3개월차 4주차</span><span class="what">시간 다루기</span><span class="why">일정 간격으로 총알·적 만들기</span></div>
+    <div class="lk"><span class="when">4개월차</span><span class="what">Roll a Ball (3D)</span><span class="why">3D Rigidbody 제어와 이론</span></div>
+  </div>
+</section>
+<footer>유니티 기초 학습 자료 · Rigidbody2D로 움직이기 · 이전: UI (Canvas) · 다음: 시간 다루기</footer>
+</div>
+<script>
+(function(){
+  const W=document.getElementById('ph-w'),B=document.getElementById('ph-b'),tag=document.getElementById('ph-tag'),warn=document.getElementById('ph-warn'),type=document.getElementById('ph-type'),g=document.getElementById('ph-g'),gv=document.getElementById('ph-gv');
+  // 세상 단위: 가로 0~16칸, 세로 0~7칸(바닥 위). 1칸 = 폭/16
+  const WALL=15.5,SZ=1,G=9.81;
+  let x=2,y=0,vx=0,vy=0,raf=null,last=0,out=false;
+  function u(){return W.clientWidth/16;}
+  function draw(){const k=u();B.style.width=B.style.height=SZ*k+'px';B.style.left=x*k+'px';B.style.bottom=(24+y*k)+'px';
+    tag.textContent='Body Type '+type.value+'\nlinearVelocity ('+vx.toFixed(1)+', '+vy.toFixed(1)+')';}
+  function loop(now){const dt=Math.min(.04,(now-last)/1000);last=now;
+    const t=type.value;
+    if(t==='Dynamic')vy-=G*(+g.value)*dt;
+    x+=vx*dt;y+=vy*dt;
+    if(t!=='Static'){
+      if(y<0){y=0;if(t==='Dynamic')vy=0;else if(vy<0)vy=0;}
+      if(!out&&t==='Dynamic'&&x+SZ>WALL&&x<WALL+0.5){x=WALL-SZ;vx=0;}
+      if(t==='Kinematic'&&x+SZ>WALL&&!warn.textContent)warn.textContent='Kinematic은 벽에 막히지 않고 지나가요!';
+      if(x<0){x=0;vx=0;}
+    }
+    if(t==='Dynamic'&&y===0)vx*=Math.pow(0.4,dt); // 바닥 마찰
+    if(Math.abs(vx)<0.05)vx=0;
+    draw();
+    const moving=x<17&&(vx!==0||vy!==0||(t==='Dynamic'&&y>0));
+    raf=moving?requestAnimationFrame(loop):null;
+  }
+  function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(loop);}}
+  document.getElementById('ph').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,t=type.value;warn.textContent='';
+    if(a==='reset'){x=2;y=3;vx=0;vy=0;out=false;}
+    else if(t==='Static'){warn.textContent='Static은 아무것도 안 들어요. 바닥·벽용이에요.';return;}
+    else if(a==='jump'){if(t==='Kinematic'){warn.textContent='Kinematic은 AddForce를 무시해요.';return;}vy+=7;}
+    else if(a==='vel'){vx=6;}
+    else if(a==='tp'){x+=4;if(x+SZ>WALL){if(x>WALL+0.5){out=true;warn.textContent='순간이동으로 벽을 뚫고 나갔어요!';}else x=WALL-SZ;}}
+    draw();kick();});
+  g.addEventListener('input',()=>{gv.textContent=g.value;kick();});
+  type.addEventListener('change',()=>{vx=0;vy=0;warn.textContent=type.value==='Kinematic'?'Kinematic: 중력이 없어요. 공중에 떠 있을 수 있어요.':'';draw();kick();});
+  addEventListener('resize',draw);
+  x=2;y=3;draw();kick();
+})();
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const RX=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|NULL|typedef|new|delete|nullptr)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  const CSK=/^(public|private|protected|class|using|static|string|bool|true|false|foreach|in|var|null|this|override|ref|out|base|namespace)$/;
+  const CK=/^(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|new|delete|typedef)$/;
+  const RXC=/(\/\/[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  function hlCs(src){let out='',last=0;src.replace(RXC,(m,c,s,p,w,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;const kw=w&&(CSK.test(w)||CK.test(w));out+=(w&&!kw)?esc(m):'<span class="'+(c?'c':s?'s':(p||kw)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  function hl(src,cs){if(cs)return hlCs(src);let out='',last=0;src.replace(RX,(m,c,s,p,k,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;out+='<span class="'+(c?'c':s?'s':(p||k)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  window.hlC=hl;
+  document.querySelectorAll('pre.code').forEach(p=>{p.innerHTML=hl(p.textContent,p.classList.contains('cs'))});
+  function build(root,T){
+  if(!T||!root) return;
+  root.className='tracer';
+  root.innerHTML='<div class="tr-body"><div class="tr-code"></div><div class="tr-state"><div><div class="lbl">'+(T.memLabel||'지금 있는 변수')+'</div><div class="tr-mem"></div></div><div><div class="lbl">'+(T.outLabel||'화면에 나온 글자')+'</div><div class="tr-out"></div></div><div class="tr-note" aria-live="polite"></div></div></div><div class="tr-ctrl"><button type="button" data-a="reset">처음으로</button><button type="button" data-a="prev">한 줄 뒤로</button><button type="button" data-a="next" class="primary">다음 줄 실행</button><span class="pos"></span></div>';
+  const q=s=>root.querySelector(s);
+  q('.tr-code').innerHTML=T.code.map((l,i)=>'<div class="tr-line"><span class="ln">'+(i+1)+'</span><span>'+(hl(l,T.cs)||' ')+'</span></div>').join('');
+  const lines=[...root.querySelectorAll('.tr-line')];
+  let step=0;
+  function stateAt(n){const mem={};let out='';for(let i=0;i<n;i++){const s=T.steps[i];if(s.mem)for(const k in s.mem){if(s.mem[k]===null)delete mem[k];else mem[k]=s.mem[k];}if(s.out)out+=s.out;}return{mem,out};}
+  function show(v){
+    if(Array.isArray(v))return '<div class="arr">'+v.map((x,i)=>'<div class="ac"><span class="cell">'+esc(x)+'</span><small>['+i+']</small></div>').join('')+'</div>';
+    if(v&&typeof v==='object'&&v.f)return '<div class="rec">'+Object.keys(v.f).map(k=>'<span>'+esc(k)+' : <b>'+esc(v.f[k])+'</b></span>').join('')+'</div>'+(v.a?'<small>'+esc(v.a)+'</small>':'');
+    if(v&&typeof v==='object')return '<span class="cell">'+esc(v.v)+'</span><small>'+esc(v.a)+'</small>';
+    return '<span class="cell">'+esc(v)+'</span>';
+  }
+  function render(){
+    const cur=stateAt(step),prev=stateAt(Math.max(0,step-1));
+    lines.forEach((el,i)=>el.classList.toggle('on',step>0&&T.steps[step-1].ln===i));
+    const keys=Object.keys(cur.mem);
+    q('.tr-mem').innerHTML=keys.length?keys.map(k=>'<div class="named'+(step>0&&JSON.stringify(cur.mem[k])!==JSON.stringify(prev.mem[k])?' changed':'')+'"><span class="nametag">'+esc(k)+'</span>'+show(cur.mem[k])+'</div>').join(''):'<span class="empty">아직 만든 변수가 없어요</span>';
+    q('.tr-out').textContent=cur.out;
+    q('.tr-note').textContent=step===0?'"다음 줄 실행"을 눌러 시작해요.':T.steps[step-1].note;
+    q('.pos').textContent=step+' / '+T.steps.length;
+    q('[data-a=prev]').disabled=q('[data-a=reset]').disabled=step===0;
+    q('[data-a=next]').disabled=step===T.steps.length;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='next'&&step<T.steps.length)step++;else if(a==='prev'&&step>0)step--;else if(a==='reset')step=0;else return;render();});
+  render();
+  }
+  build(document.getElementById('tracer'),window.TRACE);
+  document.querySelectorAll('[data-trace]').forEach(el=>build(el,(window.TRACES||{})[el.dataset.trace]));
+})();
+</script>
+
+</body>
+</html>

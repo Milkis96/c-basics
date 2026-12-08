@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}code,pre,kbd,.tr-code,.screen{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<title>유니티 기초 · 유니티의 Random</title>
+
+</head>
+<body>
+<a href="./" style="display:inline-block;margin:14px 16px 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft,#e3edf9);color:var(--accent,#2d63a6);font:600 14px/1.4 'IBM Plex Sans KR','Malgun Gothic',sans-serif;text-decoration:none">← 전체 목차</a>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: C 기초 학습 자료 공통 틀. 한 칼럼, 강의 8단계 섹션, 이름표 상자 그림 */
+:root{--bg:#f3f6fa;--surface:#ffffff;--fg:#1d2533;--muted:#5c6779;--line:#dde3ec;--accent:#2d63a6;--accent-soft:#e3edf9;--tag:#f5c64a;--tag-fg:#3a2c00;--tag-soft:#fdf4d9;--code-bg:#1d2430;--code-fg:#e3e8ef;--code-dim:#8793a3;--code-kw:#8cc2f0;--code-num:#f2b77a;--code-str:#9fd6a8;--ok:#1d7357;--ok-soft:#e1f3ea;--bad:#b23b3b;--bad-soft:#fae5e5;--font-head:"Jua","IBM Plex Sans KR","Malgun Gothic",sans-serif;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:14px;margin-bottom:24px}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.2;text-wrap:balance}
+h1 .sub{display:block;font-size:.5em;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:60ch;font-size:17.5px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:6px 0 30px}
+.hero .eq{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:26px;font-weight:700;padding:8px 18px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.chip.y{background:var(--tag);color:var(--tag-fg)}
+.named{display:grid;justify-items:center;gap:6px}
+.nametag{font-family:var(--font-head);font-size:19px;background:var(--tag);color:var(--tag-fg);padding:2px 16px;border-radius:8px;transform:rotate(-3deg)}
+.cell{font-family:var(--font-mono);font-size:24px;font-weight:700;min-width:80px;text-align:center;padding:10px 14px;border:3px solid var(--accent);border-radius:14px;background:var(--surface)}
+.named small{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
+nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+nav.steps a{font-size:14.5px;text-decoration:none;color:var(--fg);padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.steps a b{color:var(--accent);margin-right:5px}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--accent);outline:none}
+section{margin-bottom:52px;scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:400;font-size:28px;margin:0 0 16px;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:20px;flex-shrink:0}
+h3{font-family:var(--font-head);font-weight:400;font-size:21px;margin:26px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.key{background:var(--tag-soft);border-radius:14px;padding:16px 20px;margin:0 0 18px;font-size:20px;font-weight:700;line-height:1.5}
+.key small{display:block;font-weight:400;font-size:15.5px;color:var(--muted);margin-top:6px}
+code.i{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.story>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.story .who{font-weight:700;margin-bottom:4px}.story .bad{color:var(--bad)}.story .good{color:var(--ok)}
+.story .res{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.story{grid-template-columns:1fr}}
+pre.code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:15px;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:0 0 16px}
+.c{color:var(--code-dim)}.k{color:var(--code-kw)}.nm{color:var(--code-num)}.s{color:var(--code-str)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0 18px}
+.part{display:grid;justify-items:center;gap:6px}
+.part code{font-family:var(--font-mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--surface);border:2px solid var(--line)}
+.part span{font-size:13.5px;color:var(--muted);font-weight:600}
+.part.p-a code{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.part.p-b code{background:var(--tag);border-color:var(--tag);color:var(--tag-fg)}
+.part.p-c code{color:var(--code-num);border-color:var(--code-num)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;display:grid;gap:12px}
+.way.main{border:2px solid var(--accent)}
+.way-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.way-head h3{margin:0}
+.badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--surface)}
+.way pre.code,.way p,.way .tablewrap{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .t{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent)}
+.card .w{font-weight:700}.card .e{font-size:15px;color:var(--muted)}
+.card pre{margin:4px 0 0;font-family:var(--font-mono);font-size:14px;background:var(--bg);padding:7px 11px;border-radius:8px;overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+td.m{font-family:var(--font-mono)}
+.secret{background:var(--surface);border:2px dashed var(--tag);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.secret h3{margin:0 0 8px}.secret pre.code{margin:8px 0}
+.tracer{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:620px){.tr-body{grid-template-columns:1fr}}
+.tr-code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:14.5px;padding:14px 0;overflow-x:auto;min-width:0}
+.tr-line{padding:3px 16px;white-space:pre;display:flex;gap:12px;border-left:4px solid transparent}
+.tr-line .ln{color:var(--code-dim);width:1.4em;text-align:right;flex-shrink:0}
+.tr-line.on{background:rgba(140,194,240,.18);border-left-color:var(--tag)}
+.tr-state{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.tr-mem{display:flex;gap:16px;flex-wrap:wrap;min-height:100px;align-items:flex-end}
+.tr-mem .cell{font-size:20px;min-width:64px}
+.tr-mem .named.changed>.cell,.tr-mem .named.changed .rec,.tr-mem .named.changed .arr{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.arr{display:flex;gap:4px;flex-wrap:wrap}.arr .ac{display:grid;justify-items:center;gap:2px}
+.arr .cell{min-width:48px;font-size:18px;padding:8px}
+.arr small{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.rec{border:3px solid var(--accent);border-radius:14px;background:var(--surface);padding:8px 14px;font-family:var(--font-mono);font-size:15px;display:grid;gap:2px}
+.empty{color:var(--muted);font-size:15px}
+.tr-out{font-family:var(--font-mono);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;min-height:64px;white-space:pre-wrap}
+.tr-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px;min-height:50px}
+.tr-ctrl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-ctrl .pos{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:14px;margin-bottom:16px}
+.lab-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab label{font-weight:700;font-size:14.5px;min-width:7em}
+.lab input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+.lab .val{font-family:var(--font-mono);font-weight:700;font-size:18px;min-width:2em}
+.lab pre.code{margin:0}
+.screen{font-family:var(--font-mono);font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.lab-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.q-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-head b{font-family:var(--font-head);font-weight:400;font-size:22px;color:var(--accent)}
+.q-type{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.q-type.hard{background:var(--tag-soft);color:var(--tag-fg)}
+.q p{margin-bottom:10px}.q ul{margin:0 0 10px;padding-left:22px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .ans{padding-top:8px}details .ans p{margin-bottom:6px}
+.trap{font-size:14.5px;background:var(--tag-soft);border-radius:10px;padding:8px 14px;margin-top:6px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.err-sym{padding:14px 20px;background:var(--bad-soft);display:grid;gap:4px}
+.err-sym .s1{font-weight:700;color:var(--bad);font-size:17.5px}
+.err-sym .msg{font-family:var(--font-mono);font-size:13px;color:var(--fg);opacity:.85;word-break:break-all}
+.err-body{padding:14px 20px;display:grid;gap:8px}
+.err-body .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.err-body .row b{color:var(--muted);font-size:14.5px;padding-top:2px}
+.err-body .row>span{min-width:0}
+.err-body pre.code{margin:6px 0 0;font-size:14px;padding:10px 14px}
+@media (max-width:480px){.err-body .row{grid-template-columns:1fr;gap:0}}
+.note-small{font-size:14px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.lk .when{font-size:13px;color:var(--accent);font-weight:700}
+.lk .what{font-family:var(--font-head);font-size:19px}
+.lk .why{font-size:14.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.dice{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.dice .call{font-family:var(--font-mono);font-size:15px;font-weight:700;padding:6px 12px;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+.dice .arrow{font-family:var(--font-head);font-size:20px;color:var(--muted)}
+.dice .res{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.dice .res span{display:grid;place-items:center;min-width:34px;height:38px;padding:0 6px;border-radius:10px;border:2px solid var(--accent);font:700 17px var(--font-mono);background:var(--surface)}
+.dice .res span.x{border-style:dashed;border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.hist{display:grid;gap:6px}
+.hist .bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-family:var(--font-mono);font-size:13.5px}
+.hist .bar .rail{height:20px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.hist .bar .fill{height:100%;background:var(--accent);width:0;transition:width .3s}
+.hist .bar.zero .fill{background:var(--bad)}
+.hist .bar.zero b{color:var(--bad)}
+.rnd-sel{font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);max-width:100%}
+.rocks{position:relative;height:120px;border-radius:12px;background:linear-gradient(#cfe6ff,#eef6ff);border:1px solid var(--line);overflow:hidden}
+.rocks .rk{position:absolute;border-radius:50%;background:#6b7686;border:2px solid #4a525e;box-sizing:border-box;transform:translate(-50%,-50%)}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="crumb">3개월차 · 2주차 · 유니티 기초</div>
+  <h1>유니티의 Random<span class="sub">정수와 실수는 끝이 달라요</span></h1>
+  <p class="lead">C에서는 <code class="i">srand</code>로 씨앗을 뿌리고 <code class="i">rand() % 6 + 1</code>로 주사위를 굴렸어요. 유니티는 <code class="i">Random.Range(최소, 최대)</code> 한 줄이면 돼요. 단, <b>정수로 쓰면 최대값은 안 나와요</b>.</p>
+</header>
+
+<div class="hero" aria-label="Random.Range(1, 7)은 1부터 6까지 나오고 7은 안 나와요">
+  <div class="dice">
+    <span class="call">Random.Range(1, 7)</span><span class="arrow">→</span>
+    <div class="res"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span class="x">7</span></div>
+  </div>
+</div>
+
+<nav class="steps" aria-label="학습 단계">
+  <a href="#s1"><b>1</b>Random.Range란?</a><a href="#s2"><b>2</b>왜 쓰나요?</a><a href="#s3"><b>3</b>C와 비교</a><a href="#s4"><b>4</b>Random 종류</a><a href="#s5"><b>5</b>직접 해 보기</a><a href="#s6"><b>6</b>문제 풀기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>다음에 배울 것</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>Random.Range란?</h2>
+  <div class="key">최소와 최대 사이에서 아무 수나 하나 골라 주는 함수예요.<small>정수끼리면 최대는 빼고, 실수끼리면 최대도 포함해요</small></div>
+  <p><code class="i">Random.Range(0, 3)</code>은 정수 <b>0, 1, 2</b> 중 하나예요. 3은 안 나와요. 배열 칸 번호를 고를 때 딱 맞아요: <code class="i">Random.Range(0, arr.Length)</code>.</p>
+  <p><code class="i">Random.Range(0f, 3f)</code>처럼 <b>f를 붙이면 실수</b>가 나와요. 1.27, 2.9 같은 값이고, 이때는 3.0도 나올 수 있어요.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>왜 쓰나요?</h2>
+  <div class="cards">
+    <div class="card"><span class="w">매번 다른 게임</span><span class="e">돌이 늘 같은 자리에서 떨어지면 금방 외워요. 위치를 랜덤으로 하면 매번 새로워요.</span></div>
+    <div class="card"><span class="w">다양한 적</span><span class="e">돌마다 속도와 크기를 조금씩 다르게 하면 큰 돌, 빠른 돌이 섞여요. (피하기 게임 2/2)</span></div>
+    <div class="card"><span class="w">확률</span><span class="e">"10% 확률로 아이템 떨구기"는 <code class="i">Random.value &lt; 0.1f</code> 한 줄이에요.</span></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>C와 비교</h2>
+  <div class="way">
+    <div class="way-head"><span class="badge">C</span><h3>씨앗 뿌리고 나머지 연산</h3></div>
+<pre class="code">srand(time(NULL));             // 한 번만
+int dice = rand() % 6 + 1;     // 1 ~ 6</pre>
+  </div>
+  <div class="way main">
+    <div class="way-head"><span class="badge">유니티</span><h3>Random.Range 한 줄</h3></div>
+<pre class="code cs">int dice = Random.Range(1, 7);           // 1 ~ 6 (7은 안 나와요)
+float x = Random.Range(-8f, 8f);         // -8.0 ~ 8.0 실수</pre>
+    <p>씨앗(srand)은 유니티가 시작할 때 알아서 뿌려 줘서 안 써도 돼요.</p>
+  </div>
+  <div class="way main">
+    <div class="way-head"><span class="badge">피하기 게임</span><h3>돌마다 속도·크기 다르게</h3></div>
+<pre class="code cs">public class Rock : MonoBehaviour
+{
+    float speed;
+
+    void Start()
+    {
+        speed = Random.Range(3f, 8f);                  // 느린 돌, 빠른 돌
+        float s = Random.Range(0.5f, 1.5f);
+        transform.localScale = new Vector3(s, s, 1f);  // 작은 돌, 큰 돌
+    }
+
+    void Update()
+    {
+        transform.Translate(0, -speed * Time.deltaTime, 0);
+    }
+}</pre>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>쓴 코드</th><th>나올 수 있는 값</th></tr></thead>
+    <tbody>
+      <tr><td class="m">Random.Range(0, 3)</td><td>0, 1, 2 (정수, 3 빠짐)</td></tr>
+      <tr><td class="m">Random.Range(1, 7)</td><td>1 ~ 6 (주사위)</td></tr>
+      <tr><td class="m">Random.Range(0f, 3f)</td><td>0.0 ~ 3.0 실수 (3.0 포함)</td></tr>
+      <tr><td class="m">Random.Range(0, 3f)</td><td>하나라도 f면 실수 버전</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Random 종류</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>코드</th><th>값</th><th>게임 예</th></tr></thead>
+    <tbody>
+      <tr><td class="m">Random.Range(a, b)</td><td>a 이상 b 미만 정수 / a ~ b 실수</td><td>위치, 속도, 칸 번호</td></tr>
+      <tr><td class="m">Random.value</td><td>0.0 ~ 1.0 실수</td><td>확률 (값 &lt; 0.3f 이면 30%)</td></tr>
+      <tr><td class="m">Random.insideUnitCircle</td><td>반지름 1 원 안의 아무 점 (Vector2)</td><td>주변 아무 데나 생성</td></tr>
+      <tr><td class="m">Random.InitState(42)</td><td>씨앗을 직접 정하기</td><td>매번 똑같은 랜덤 (테스트)</td></tr>
+    </tbody></table></div>
+  <div class="secret">
+    <h3>배열에서 하나 고르기</h3>
+    <p><code class="i">string[] items = { "하트", "별", "코인" };</code>에서 하나를 고를 땐 <code class="i">items[Random.Range(0, items.Length)]</code>. 최대값이 빠지는 덕분에 칸 번호가 넘치지 않아요.</p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>직접 해 보기</h2>
+  <h3>실험 1. 몇이 몇 번 나올까?</h3>
+  <p>코드를 고르고 여러 번 굴려 보세요. 빨간 막대는 한 번도 안 나온 값이에요.</p>
+  <div class="lab" id="rd">
+    <div class="lab-row"><select id="rd-sel" class="rnd-sel" aria-label="굴릴 코드">
+      <option value="i03">Random.Range(0, 3)</option>
+      <option value="i16" selected>Random.Range(1, 6)  ← 주사위?</option>
+      <option value="i17">Random.Range(1, 7)</option>
+      <option value="f03">Random.Range(0f, 3f)</option>
+    </select></div>
+    <div class="lab-row"><button type="button" class="primary" data-n="1">1번</button><button type="button" data-n="100">100번</button><button type="button" data-n="1000">1000번</button><button type="button" data-n="0">지우기</button></div>
+    <div class="screen" id="rd-last" aria-live="polite">아직 안 굴렸어요</div>
+    <div class="hist" id="rd-h"></div>
+    <div class="lab-note" id="rd-note"></div>
+  </div>
+  <h3>실험 2. 돌 크기·위치 랜덤</h3>
+  <p>버튼을 누를 때마다 <code class="i">x = Random.Range(-8f, 8f)</code>, <code class="i">s = Random.Range(0.5f, 1.5f)</code>로 돌 10개를 새로 놓아요.</p>
+  <div class="lab" id="rk">
+    <div class="rocks" id="rk-st"></div>
+    <div class="lab-row"><button type="button" class="primary" id="rk-go">다시 굴리기</button></div>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>문제 풀기</h2>
+  <div class="q"><div class="q-head"><b>1번</b><span class="q-type">값 맞히기</span></div><p><code class="i">Random.Range(0, 4)</code>에서 나올 수 있는 값을 모두 써 보세요.</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>0, 1, 2, 3</b>이에요. 정수 버전은 최대값 4가 빠져요.</p><div class="trap">많이 틀리는 답: 0, 1, 2, 3, 4</div></div></details></div>
+  <div class="q"><div class="q-head"><b>2번</b><span class="q-type">고쳐 보기</span></div><pre class="code cs">int dice = Random.Range(1, 6);</pre><p>주사위인데 6이 한 번도 안 나와요. 고쳐 보세요.</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><code class="i">Random.Range(1, 7)</code>로 바꿔요. 최대값은 "원하는 끝 + 1"을 써요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>3번</b><span class="q-type">차이 알기</span></div><p><code class="i">Random.Range(0, 2)</code>와 <code class="i">Random.Range(0f, 2f)</code>는 무엇이 다를까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>앞은 정수 <b>0 또는 1</b>, 뒤는 <b>0.0 ~ 2.0 사이 아무 실수</b>(2.0 포함)예요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>4번</b><span class="q-type">코드 쓰기</span></div><p>적을 쓰러뜨리면 <b>25% 확률</b>로 아이템을 떨구고 싶어요. if 조건을 써 보세요.</p>
+    <details><summary>정답 보기</summary><div class="ans"><pre class="code cs">if (Random.value &lt; 0.25f)
+{
+    Instantiate(itemPrefab, transform.position, Quaternion.identity);
+}</pre><p><code class="i">Random.Range(0, 4) == 0</code>도 25%예요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>5번</b><span class="q-type hard">도전</span></div><pre class="code cs">int r = Random.Range(0, 10);
+if (r &lt; 7) Debug.Log("돌");
+else Debug.Log("아이템");</pre><p>"아이템"이 나올 확률은 몇 %일까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p><b>30%</b>예요. r은 0~9 열 가지이고, 7, 8, 9 세 가지일 때 아이템이에요.</p></div></details></div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>이럴 땐?</h2>
+  <div class="err"><div class="err-sym"><span class="s1">Random이 헷갈린대요</span><span class="msg">error CS0104: 'Random' is an ambiguous reference between 'UnityEngine.Random' and 'System.Random'</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>맨 위에 <code class="i">using System;</code>을 넣어서 C#의 Random과 유니티의 Random 두 개가 보여요.</span></div>
+      <div class="row"><b>어떻게?</b><span><code class="i">using System;</code>이 필요 없으면 지워요. 필요하면 <code class="i">UnityEngine.Random.Range(…)</code>처럼 앞에 붙여 써요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">rand를 모른대요</span><span class="msg">error CS0103: The name 'rand' does not exist in the current context</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>C의 <code class="i">rand()</code>는 C#에 없어요.</span></div>
+      <div class="row"><b>어떻게?</b><span><code class="i">Random.Range(최소, 최대)</code>로 바꿔요. srand도 지워요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">변수 선언에서 Random을 쓰면 에러</span><span class="msg">UnityException: RandomRangeInt is not allowed to be called from a MonoBehaviour constructor (or instance field initializer), call it in Awake or Start instead.</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">int hp = Random.Range(50, 100);</code>처럼 클래스 맨 위 변수 자리에서 불렀어요. 유니티가 준비되기 전이라 막혀요.</span></div>
+      <div class="row"><b>어떻게?</b><span>변수는 <code class="i">int hp;</code>로만 만들고, 값은 <code class="i">Start()</code> 안에서 넣어요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">최대값이 한 번도 안 나와요</span><span class="msg">에러 없음. Random.Range(1, 6)인데 6이 안 나옴</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>정수 버전은 최대값을 빼요.</span></div>
+      <div class="row"><b>어떻게?</b><span>최대값을 1 늘려요. 실수가 필요하면 f를 붙여요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">돌이 모두 같은 속도예요</span><span class="msg">에러 없음. 랜덤인데 다 똑같음</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Spawner에서 한 번만 뽑은 값을 모든 돌에 썼거나, <code class="i">Random.Range(3, 8)</code>처럼 정수로 뽑아서 값이 몇 개 안 돼요.</span></div>
+      <div class="row"><b>어떻게?</b><span>돌 스크립트의 <b>Start</b>에서 각자 뽑아요. 실수 버전(3f, 8f)을 써요.</span></div></div></div>
+  <p class="note-small">메시지는 Unity 6 기준이에요. 버전에 따라 문구가 조금 다를 수 있어요.</p>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>다음에 배울 것</h2>
+  <div class="links">
+    <div class="lk"><span class="when">3개월차 2주차</span><span class="what">다른 오브젝트 값 바꾸기</span><span class="why">아이템을 먹으면 플레이어 speed 올리기</span></div>
+    <div class="lk"><span class="when">3개월차 2주차</span><span class="what">피하기 게임 2/2</span><span class="why">떨어지는 돌의 속도·크기 다양화</span></div>
+    <div class="lk"><span class="when">3개월차 4주차</span><span class="what">시간 다루기</span><span class="why">랜덤한 간격으로 적 등장</span></div>
+  </div>
+</section>
+<footer>유니티 기초 학습 자료 · 유니티의 Random · 이전: 프리팹과 Instantiate · Destroy · 다음: 다른 오브젝트 값 바꾸기</footer>
+</div>
+<script>
+(function(){
+  const sel=document.getElementById('rd-sel'),h=document.getElementById('rd-h'),last=document.getElementById('rd-last'),note=document.getElementById('rd-note');
+  const CFG={i03:{int:true,a:0,b:3},i16:{int:true,a:1,b:6},i17:{int:true,a:1,b:7},f03:{int:false,a:0,b:3}};
+  let cnt=[],total=0;
+  function keys(c){if(c.int){const k=[];for(let v=c.a;v<=c.b;v++)k.push(v);return k;}return ['0.0~1.0','1.0~2.0','2.0~3.0'];}
+  function reset(){const c=CFG[sel.value];cnt=keys(c).map(()=>0);total=0;last.textContent='아직 안 굴렸어요';draw();}
+  function roll(){const c=CFG[sel.value];
+    if(c.int){const v=c.a+Math.floor(Math.random()*(c.b-c.a));cnt[v-c.a]++;return v+'';}
+    const v=Math.random()*3;cnt[Math.min(2,Math.floor(v))]++;return v.toFixed(2);}
+  function draw(){const c=CFG[sel.value],k=keys(c),mx=Math.max(1,...cnt);
+    h.innerHTML=k.map((name,i)=>'<div class="bar'+(total>0&&cnt[i]===0?' zero':'')+'"><b>'+name+'</b><div class="rail"><div class="fill" style="width:'+(cnt[i]/mx*100)+'%"></div></div><span>'+cnt[i]+'번</span></div>').join('');
+    if(total===0){note.textContent='버튼을 눌러 굴려 보세요.';return;}
+    if(c.int)note.textContent='정수 버전: '+c.b+'은(는) '+total+'번 굴려도 한 번도 안 나와요. 최대값은 빠져요.'+(sel.value==='i16'?' 주사위라면 Random.Range(1, 7)이에요.':'');
+    else note.textContent='실수 버전: 0.0 ~ 3.0 사이 아무 실수가 나와요. 칸은 구간으로 묶어 셌어요.';
+  }
+  document.getElementById('rd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;
+    if(n===0){reset();return;}let v;for(let i=0;i<n;i++)v=roll();total+=n;last.textContent=(n===1?'나온 값: ':'마지막 값: ')+v+'   (모두 '+total+'번)';draw();});
+  sel.addEventListener('change',reset);
+  reset();
+  const st=document.getElementById('rk-st');
+  function rocks(){st.innerHTML='';for(let i=0;i<10;i++){const x=Math.random()*16-8,s=0.5+Math.random(),d=document.createElement('div');d.className='rk';
+    d.style.left=(50+x/18*100)+'%';d.style.top=(15+Math.random()*70)+'%';d.style.width=d.style.height=(22*s)+'px';d.title='x '+x.toFixed(1)+', s '+s.toFixed(2);st.appendChild(d);}}
+  document.getElementById('rk-go').addEventListener('click',rocks);rocks();
+})();
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const RX=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|NULL|typedef|new|delete|nullptr)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  const CSK=/^(public|private|protected|class|using|static|string|bool|true|false|foreach|in|var|null|this|override|ref|out|base|namespace)$/;
+  const CK=/^(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|new|delete|typedef)$/;
+  const RXC=/(\/\/[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  function hlCs(src){let out='',last=0;src.replace(RXC,(m,c,s,p,w,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;const kw=w&&(CSK.test(w)||CK.test(w));out+=(w&&!kw)?esc(m):'<span class="'+(c?'c':s?'s':(p||kw)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  function hl(src,cs){if(cs)return hlCs(src);let out='',last=0;src.replace(RX,(m,c,s,p,k,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;out+='<span class="'+(c?'c':s?'s':(p||k)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  window.hlC=hl;
+  document.querySelectorAll('pre.code').forEach(p=>{p.innerHTML=hl(p.textContent,p.classList.contains('cs'))});
+  function build(root,T){
+  if(!T||!root) return;
+  root.className='tracer';
+  root.innerHTML='<div class="tr-body"><div class="tr-code"></div><div class="tr-state"><div><div class="lbl">'+(T.memLabel||'지금 있는 변수')+'</div><div class="tr-mem"></div></div><div><div class="lbl">'+(T.outLabel||'화면에 나온 글자')+'</div><div class="tr-out"></div></div><div class="tr-note" aria-live="polite"></div></div></div><div class="tr-ctrl"><button type="button" data-a="reset">처음으로</button><button type="button" data-a="prev">한 줄 뒤로</button><button type="button" data-a="next" class="primary">다음 줄 실행</button><span class="pos"></span></div>';
+  const q=s=>root.querySelector(s);
+  q('.tr-code').innerHTML=T.code.map((l,i)=>'<div class="tr-line"><span class="ln">'+(i+1)+'</span><span>'+(hl(l,T.cs)||' ')+'</span></div>').join('');
+  const lines=[...root.querySelectorAll('.tr-line')];
+  let step=0;
+  function stateAt(n){const mem={};let out='';for(let i=0;i<n;i++){const s=T.steps[i];if(s.mem)for(const k in s.mem){if(s.mem[k]===null)delete mem[k];else mem[k]=s.mem[k];}if(s.out)out+=s.out;}return{mem,out};}
+  function show(v){
+    if(Array.isArray(v))return '<div class="arr">'+v.map((x,i)=>'<div class="ac"><span class="cell">'+esc(x)+'</span><small>['+i+']</small></div>').join('')+'</div>';
+    if(v&&typeof v==='object'&&v.f)return '<div class="rec">'+Object.keys(v.f).map(k=>'<span>'+esc(k)+' : <b>'+esc(v.f[k])+'</b></span>').join('')+'</div>'+(v.a?'<small>'+esc(v.a)+'</small>':'');
+    if(v&&typeof v==='object')return '<span class="cell">'+esc(v.v)+'</span><small>'+esc(v.a)+'</small>';
+    return '<span class="cell">'+esc(v)+'</span>';
+  }
+  function render(){
+    const cur=stateAt(step),prev=stateAt(Math.max(0,step-1));
+    lines.forEach((el,i)=>el.classList.toggle('on',step>0&&T.steps[step-1].ln===i));
+    const keys=Object.keys(cur.mem);
+    q('.tr-mem').innerHTML=keys.length?keys.map(k=>'<div class="named'+(step>0&&JSON.stringify(cur.mem[k])!==JSON.stringify(prev.mem[k])?' changed':'')+'"><span class="nametag">'+esc(k)+'</span>'+show(cur.mem[k])+'</div>').join(''):'<span class="empty">아직 만든 변수가 없어요</span>';
+    q('.tr-out').textContent=cur.out;
+    q('.tr-note').textContent=step===0?'"다음 줄 실행"을 눌러 시작해요.':T.steps[step-1].note;
+    q('.pos').textContent=step+' / '+T.steps.length;
+    q('[data-a=prev]').disabled=q('[data-a=reset]').disabled=step===0;
+    q('[data-a=next]').disabled=step===T.steps.length;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='next'&&step<T.steps.length)step++;else if(a==='prev'&&step>0)step--;else if(a==='reset')step=0;else return;render();});
+  render();
+  }
+  build(document.getElementById('tracer'),window.TRACE);
+  document.querySelectorAll('[data-trace]').forEach(el=>build(el,(window.TRACES||{})[el.dataset.trace]));
+})();
+</script>
+
+</body>
+</html>
