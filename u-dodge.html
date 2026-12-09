@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}code,pre,kbd,.tr-code,.screen{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<title>유니티 기초 · 피하기 게임 만들기</title>
+
+</head>
+<body>
+<a href="./" style="display:inline-block;margin:14px 16px 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft,#e3edf9);color:var(--accent,#2d63a6);font:600 14px/1.4 'IBM Plex Sans KR','Malgun Gothic',sans-serif;text-decoration:none">← 전체 목차</a>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: C 기초 학습 자료 공통 틀. 한 칼럼, 강의 8단계 섹션, 이름표 상자 그림 */
+:root{--bg:#f3f6fa;--surface:#ffffff;--fg:#1d2533;--muted:#5c6779;--line:#dde3ec;--accent:#2d63a6;--accent-soft:#e3edf9;--tag:#f5c64a;--tag-fg:#3a2c00;--tag-soft:#fdf4d9;--code-bg:#1d2430;--code-fg:#e3e8ef;--code-dim:#8793a3;--code-kw:#8cc2f0;--code-num:#f2b77a;--code-str:#9fd6a8;--ok:#1d7357;--ok-soft:#e1f3ea;--bad:#b23b3b;--bad-soft:#fae5e5;--font-head:"Jua","IBM Plex Sans KR","Malgun Gothic",sans-serif;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:14px;margin-bottom:24px}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.2;text-wrap:balance}
+h1 .sub{display:block;font-size:.5em;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:60ch;font-size:17.5px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:6px 0 30px}
+.hero .eq{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:26px;font-weight:700;padding:8px 18px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.chip.y{background:var(--tag);color:var(--tag-fg)}
+.named{display:grid;justify-items:center;gap:6px}
+.nametag{font-family:var(--font-head);font-size:19px;background:var(--tag);color:var(--tag-fg);padding:2px 16px;border-radius:8px;transform:rotate(-3deg)}
+.cell{font-family:var(--font-mono);font-size:24px;font-weight:700;min-width:80px;text-align:center;padding:10px 14px;border:3px solid var(--accent);border-radius:14px;background:var(--surface)}
+.named small{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
+nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+nav.steps a{font-size:14.5px;text-decoration:none;color:var(--fg);padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.steps a b{color:var(--accent);margin-right:5px}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--accent);outline:none}
+section{margin-bottom:52px;scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:400;font-size:28px;margin:0 0 16px;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:20px;flex-shrink:0}
+h3{font-family:var(--font-head);font-weight:400;font-size:21px;margin:26px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.key{background:var(--tag-soft);border-radius:14px;padding:16px 20px;margin:0 0 18px;font-size:20px;font-weight:700;line-height:1.5}
+.key small{display:block;font-weight:400;font-size:15.5px;color:var(--muted);margin-top:6px}
+code.i{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.story>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.story .who{font-weight:700;margin-bottom:4px}.story .bad{color:var(--bad)}.story .good{color:var(--ok)}
+.story .res{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.story{grid-template-columns:1fr}}
+pre.code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:15px;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:0 0 16px}
+.c{color:var(--code-dim)}.k{color:var(--code-kw)}.nm{color:var(--code-num)}.s{color:var(--code-str)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0 18px}
+.part{display:grid;justify-items:center;gap:6px}
+.part code{font-family:var(--font-mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--surface);border:2px solid var(--line)}
+.part span{font-size:13.5px;color:var(--muted);font-weight:600}
+.part.p-a code{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.part.p-b code{background:var(--tag);border-color:var(--tag);color:var(--tag-fg)}
+.part.p-c code{color:var(--code-num);border-color:var(--code-num)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;display:grid;gap:12px}
+.way.main{border:2px solid var(--accent)}
+.way-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.way-head h3{margin:0}
+.badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--surface)}
+.way pre.code,.way p,.way .tablewrap{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .t{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent)}
+.card .w{font-weight:700}.card .e{font-size:15px;color:var(--muted)}
+.card pre{margin:4px 0 0;font-family:var(--font-mono);font-size:14px;background:var(--bg);padding:7px 11px;border-radius:8px;overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+td.m{font-family:var(--font-mono)}
+.secret{background:var(--surface);border:2px dashed var(--tag);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.secret h3{margin:0 0 8px}.secret pre.code{margin:8px 0}
+.tracer{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:620px){.tr-body{grid-template-columns:1fr}}
+.tr-code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:14.5px;padding:14px 0;overflow-x:auto;min-width:0}
+.tr-line{padding:3px 16px;white-space:pre;display:flex;gap:12px;border-left:4px solid transparent}
+.tr-line .ln{color:var(--code-dim);width:1.4em;text-align:right;flex-shrink:0}
+.tr-line.on{background:rgba(140,194,240,.18);border-left-color:var(--tag)}
+.tr-state{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.tr-mem{display:flex;gap:16px;flex-wrap:wrap;min-height:100px;align-items:flex-end}
+.tr-mem .cell{font-size:20px;min-width:64px}
+.tr-mem .named.changed>.cell,.tr-mem .named.changed .rec,.tr-mem .named.changed .arr{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.arr{display:flex;gap:4px;flex-wrap:wrap}.arr .ac{display:grid;justify-items:center;gap:2px}
+.arr .cell{min-width:48px;font-size:18px;padding:8px}
+.arr small{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.rec{border:3px solid var(--accent);border-radius:14px;background:var(--surface);padding:8px 14px;font-family:var(--font-mono);font-size:15px;display:grid;gap:2px}
+.empty{color:var(--muted);font-size:15px}
+.tr-out{font-family:var(--font-mono);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;min-height:64px;white-space:pre-wrap}
+.tr-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px;min-height:50px}
+.tr-ctrl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-ctrl .pos{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:14px;margin-bottom:16px}
+.lab-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab label{font-weight:700;font-size:14.5px;min-width:7em}
+.lab input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+.lab .val{font-family:var(--font-mono);font-weight:700;font-size:18px;min-width:2em}
+.lab pre.code{margin:0}
+.screen{font-family:var(--font-mono);font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.lab-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.q-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-head b{font-family:var(--font-head);font-weight:400;font-size:22px;color:var(--accent)}
+.q-type{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.q-type.hard{background:var(--tag-soft);color:var(--tag-fg)}
+.q p{margin-bottom:10px}.q ul{margin:0 0 10px;padding-left:22px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .ans{padding-top:8px}details .ans p{margin-bottom:6px}
+.trap{font-size:14.5px;background:var(--tag-soft);border-radius:10px;padding:8px 14px;margin-top:6px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.err-sym{padding:14px 20px;background:var(--bad-soft);display:grid;gap:4px}
+.err-sym .s1{font-weight:700;color:var(--bad);font-size:17.5px}
+.err-sym .msg{font-family:var(--font-mono);font-size:13px;color:var(--fg);opacity:.85;word-break:break-all}
+.err-body{padding:14px 20px;display:grid;gap:8px}
+.err-body .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.err-body .row b{color:var(--muted);font-size:14.5px;padding-top:2px}
+.err-body .row>span{min-width:0}
+.err-body pre.code{margin:6px 0 0;font-size:14px;padding:10px 14px}
+@media (max-width:480px){.err-body .row{grid-template-columns:1fr;gap:0}}
+.note-small{font-size:14px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.lk .when{font-size:13px;color:var(--accent);font-weight:700}
+.lk .what{font-family:var(--font-head);font-size:19px}
+.lk .why{font-size:14.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.step{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 16px;margin:16px 0}
+.step h3{margin-top:0}
+.step .todo{font-weight:700}
+.think{background:var(--tag-soft);border-radius:10px;padding:10px 14px;margin:10px 0}
+.think>b{display:block;font-size:14px;color:var(--muted)}
+.think ul{margin:4px 0 0;padding-left:20px}
+.sample{white-space:pre-wrap;word-break:break-all;font-size:15px}
+.out{white-space:pre;overflow-x:auto;min-height:4.8em;font-size:15px;line-height:1.5}
+.lab select,.lab input[type=text],.lab input[type=number]{max-width:100%;font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.lab .tr-code{border-radius:10px}
+.lab .tr-line.on{background:rgba(245,198,74,.22)}
+.term{display:inline;padding:0 6px;margin:0 1px;border-radius:6px;border:0;border-bottom:2px dashed var(--accent);background:var(--accent-soft);color:var(--accent);font:inherit;font-weight:700;cursor:pointer;line-height:inherit}
+.term::after{content:" ?";font-size:.8em}
+dialog.pop{width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);border:0;border-radius:16px;padding:0;background:var(--surface);color:var(--fg);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog.pop::backdrop{background:rgba(0,0,0,.45)}
+.pop-in{padding:18px 18px 20px;overflow-wrap:anywhere}
+.pop-in h3{margin:0 0 8px}
+.pop-x{float:right;margin:-4px -4px 0 8px}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.uses a,.uses span{font-size:14px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.dg-hero{position:relative;width:min(360px,100%);height:170px;border-radius:12px;background:linear-gradient(#cfe6ff,#eef6ff);overflow:hidden}
+.dg-hero i{position:absolute;width:22px;height:22px;border-radius:50%;background:#6b7686;border:2px solid #4a525e;box-sizing:border-box}
+.dg-hero b{position:absolute;left:44%;bottom:12px;width:40px;height:18px;background:#e2574c;border-radius:4px}
+.dg-hero span{position:absolute;left:44%;bottom:34px;font-size:12px;color:#4f6b8c;font-weight:700;width:40px;text-align:center}
+.dg-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.dg-steps label{display:flex;gap:8px;align-items:center;font-size:14.5px;font-weight:600;padding:6px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-width:0}
+.dg-steps label small{color:var(--muted);font-family:var(--font-mono);font-size:12px;margin-left:auto}
+.dg-steps input{accent-color:var(--accent);width:18px;height:18px;flex-shrink:0}
+.dg-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+@media (max-width:620px){.dg-wrap{grid-template-columns:1fr}}
+#dg-cv{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;touch-action:none}
+.dg-side{display:grid;gap:6px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.dg-hier{font-family:var(--font-mono);font-size:13px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:grid;gap:1px;min-height:80px}
+.dg-hier .cln{color:#2d63a6}.dg-hier .gone{text-decoration:line-through;color:var(--muted)}.dg-hier .warn{color:var(--bad);font-weight:700}
+.ucon3{font-family:var(--font-mono);font-size:12.5px;background:#1b1f27;color:#e6e9ef;border-radius:10px;padding:8px 10px;min-height:44px;max-height:120px;overflow:auto;white-space:pre-wrap}
+.ucon3 .dim{color:#9ab}
+.dg-bar{position:relative;height:30px;margin:6px 0 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.dg-bar .zone{position:absolute;left:16.67%;right:16.67%;top:0;bottom:0;background:var(--ok-soft);border-left:2px solid var(--ok);border-right:2px solid var(--ok)}
+.dg-bar i,.dg-bar b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%}
+.dg-bar i{border:2px dashed var(--muted)}.dg-bar b{background:#e2574c}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="crumb">3개월차 · 1–2주차 · 유니티 실습</div>
+  <h1>피하기 게임 만들기<span class="sub">배운 부품을 모아 처음부터 직접</span></h1>
+  <p class="lead">1주차에 배운 Transform, 키보드 입력, 프리팹, 충돌을 한 게임에 모아요. 빈 씬에서 시작해서 한 단계씩 만들고, <b>단계마다 Play를 눌러 확인</b>해요. 먼저 생각하고, 막히면 힌트, 그래도 막히면 정답을 열어 보세요.</p>
+</header>
+
+<div class="hero" aria-label="하늘에서 회색 돌이 떨어지고 아래쪽 빨간 플레이어가 좌우로 피하는 그림">
+  <div class="dg-hero"><i style="left:18%;top:12%"></i><i style="left:46%;top:38%"></i><i style="left:74%;top:20%"></i><i style="left:62%;top:64%"></i><b></b><span>◀ ▶</span></div>
+</div>
+
+<nav class="steps" aria-label="학습 단계">
+  <a href="#s1"><b>1</b>무엇을 만들까?</a><a href="#s2"><b>2</b>1단계: 플레이어</a><a href="#s3"><b>3</b>2단계: 떨어지는 돌</a><a href="#s4"><b>4</b>3단계: 게임 오버</a><a href="#s5"><b>5</b>4단계: 다양하게 (2/2)</a><a href="#s6"><b>6</b>미리 해 보기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>더 해 보기</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>무엇을 만들까?</h2>
+  <div class="key">위에서 돌이 쏟아지고, 플레이어는 좌우로만 움직여 피해요. 닿으면 게임 오버예요.</div>
+  <div class="cards">
+    <div class="card"><span class="w">Player</span><span class="e">빨간 네모. ← → 키로 좌우 이동, 화면 밖으로 못 나가요.</span></div>
+    <div class="card"><span class="w">Rock (프리팹)</span><span class="e">회색 원. 아래로 떨어지다가 화면 밖으로 나가면 스스로 없어져요.</span></div>
+    <div class="card"><span class="w">Spawner</span><span class="e">눈에 안 보이는 빈 오브젝트. 1초마다 랜덤한 x에 돌을 찍어 내요.</span></div>
+  </div>
+  <div class="uses"><a href="u-editor.html">유니티 화면 구성</a><a href="u-component.html">컴포넌트</a><a href="u-transform.html">Transform</a><a href="u-input.html">키보드 입력 · deltaTime</a><a href="u-prefab.html">프리팹 · Instantiate</a><a href="u-collision.html">충돌과 트리거</a><a href="u-random.html">Random (2/2)</a><a href="u-getcomponent.html">GetComponent (2/2)</a></div>
+  <div class="think"><b>만들기 전에 생각해 보기</b>위 세 가지를 어떤 순서로 만들면 좋을까요? "만들고 바로 Play로 확인할 수 있는 순서"를 생각해 보세요.</div>
+  <details><summary>순서 보기</summary><div class="ans"><p>① 플레이어 움직이기 → ② 돌 하나 떨어뜨리기 → ③ 돌을 프리팹으로 만들고 Spawner로 계속 찍기 → ④ 화면 밖 돌 지우기 → ⑤ 닿으면 게임 오버. 여기까지가 <b>1/2</b>(1주차)예요. 2주차(<b>2/2</b>)에 돌의 속도·크기를 다양하게 하고, 이동속도 업 아이템을 붙여요.</p><p>한 번에 다 짜면 어디서 틀렸는지 못 찾아요. <b>하나 만들 때마다 Play</b>예요.</p></div></details>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>1단계: 플레이어</h2>
+  <div class="step"><h3>1-1. 씬 준비하기</h3>
+    <p class="todo">할 일: 2D 프로젝트에서 플레이어로 쓸 빨간 네모를 화면 아래쪽에 놓아요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>네모는 어느 창에서 어떤 메뉴로 만들까요?</li><li>화면 아래쪽은 y가 + 일까요, − 일까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>Hierarchy 창에서 오른쪽 클릭 → <b>2D Object → Sprites → Square</b>. Inspector에서 이름과 Transform, Sprite Renderer의 Color를 바꿔요.</p></div></details>
+    <details><summary>정답 보기</summary><div class="ans"><ul><li>이름: <b>Player</b>, Position (0, -4, 0), Scale (1, 0.5, 1)</li><li>Sprite Renderer → Color: 빨강</li><li>Main Camera는 그대로 (기본 Size 5면 화면 위아래가 대략 y = 5 ~ -5예요)</li></ul></div></details>
+  </div>
+  <div class="step"><h3>1-2. 좌우로 움직이기</h3>
+    <p class="todo">할 일: Player 스크립트를 만들어 붙이고, ← →를 누르는 동안 좌우로 움직이게 해요. 빠르기는 Inspector에서 바꿀 수 있게 해요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>"누르는 동안"은 GetKey, GetKeyDown 중 무엇일까요?</li><li>컴퓨터마다 빠르기가 같으려면 무엇을 곱해야 할까요?</li><li>Inspector에 칸이 보이게 하려면 변수 앞에 무엇을 붙일까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><a href="u-input.html">키보드 입력</a>에서 쓴 <code class="i">Input.GetKey(KeyCode.LeftArrow)</code>와 <code class="i">transform.Translate(x, 0, 0)</code>을 써요. x에는 <code class="i">speed * Time.deltaTime</code>을 넣어요. 변수는 <code class="i">public float speed = 5f;</code></p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+    public float speed = 5f;
+
+    void Update()
+    {
+        if (Input.GetKey(KeyCode.LeftArrow))
+            transform.Translate(-speed * Time.deltaTime, 0, 0);
+        if (Input.GetKey(KeyCode.RightArrow))
+            transform.Translate(speed * Time.deltaTime, 0, 0);
+    }
+}</pre><p>Play를 눌러 움직여 보세요. Unity 6에서 Input 관련 에러가 나면 <a href="u-input.html">키보드 입력</a> 페이지의 Active Input Handling 설정을 봐요.</p></div></details>
+  </div>
+  <div class="step"><h3>1-3. 화면 밖으로 못 나가게</h3>
+    <p class="todo">할 일: 플레이어의 x가 -8보다 작아지거나 8보다 커지지 않게 막아요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>if 두 개로 막을 수도 있어요. 어떻게 쓸까요?</li><li><code class="i">transform.position.x = 8f;</code>처럼 x만 바로 바꿀 수 있을까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>position은 통째로 꺼내서(복사) 고친 다음 다시 넣어요. 범위 안에 가두는 함수 <button type="button" class="term" data-pop="clamp">Mathf.Clamp</button>를 쓰면 한 줄이에요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">void Update()
+{
+    // (1-2의 이동 코드)
+
+    Vector3 p = transform.position;     // 꺼내서
+    p.x = Mathf.Clamp(p.x, -8f, 8f);    // 고치고
+    transform.position = p;             // 다시 넣기
+}</pre></div></details>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>2단계: 떨어지는 돌</h2>
+  <div class="step"><h3>2-1. 돌 하나 떨어뜨리기</h3>
+    <p class="todo">할 일: 회색 원(Rock)을 화면 위에 놓고, Rock 스크립트로 1초에 5만큼 아래로 떨어지게 해요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>원은 Square 대신 어떤 메뉴일까요?</li><li>아래로 가려면 Translate의 어느 칸에 어떤 부호를 넣을까요?</li></ul></div>
+    <details><summary>정답 코드 보기</summary><div class="ans"><p>Hierarchy → 2D Object → Sprites → <b>Circle</b>, 이름 Rock, Position (0, 6, 0), 색 회색.</p><pre class="code cs">using UnityEngine;
+
+public class Rock : MonoBehaviour
+{
+    public float speed = 5f;
+
+    void Update()
+    {
+        transform.Translate(0, -speed * Time.deltaTime, 0);
+    }
+}</pre></div></details>
+  </div>
+  <div class="step"><h3>2-2. 돌을 프리팹으로</h3>
+    <p class="todo">할 일: 돌을 도장(프리팹)으로 저장하고, 씬에 있던 돌은 지워요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>프리팹은 어느 창에서 어느 창으로 끌어다 놓으면 생길까요?</li><li>씬의 돌을 지워도 프리팹은 남을까요?</li></ul></div>
+    <details><summary>정답 보기</summary><div class="ans"><p>Hierarchy의 Rock을 <b>Project 창</b>으로 끌어다 놓으면 파란 아이콘의 Rock 프리팹이 생겨요. 프리팹은 파일이라 씬의 Rock을 지워도 남아요. 자세한 건 <a href="u-prefab.html">프리팹</a>에 있어요.</p></div></details>
+  </div>
+  <div class="step"><h3>2-3. Spawner가 1초마다 찍어 내기</h3>
+    <p class="todo">할 일: 빈 오브젝트 Spawner를 만들고, 1초마다 x가 -8 ~ 8 사이 랜덤인 곳(y = 6)에 돌을 만들어요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>"1초마다"는 어떻게 셀까요? 흐른 시간을 모아 둘 변수가 필요해요.</li><li>스크립트는 프리팹을 어떻게 알까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>타이머 변수에 매 프레임 <code class="i">Time.deltaTime</code>을 더하다가 1이 넘으면 0으로 돌리고 찍어요. 프리팹은 <code class="i">public GameObject rockPrefab;</code> 칸을 만들고 Inspector에서 Project 창의 Rock 프리팹을 끌어다 넣어요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">using UnityEngine;
+
+public class Spawner : MonoBehaviour
+{
+    public GameObject rockPrefab;
+    float timer = 0f;
+
+    void Update()
+    {
+        timer += Time.deltaTime;
+        if (timer &gt;= 1f)
+        {
+            timer = 0f;
+            float x = Random.Range(-8f, 8f);
+            Instantiate(rockPrefab, new Vector3(x, 6f, 0f), Quaternion.identity);
+        }
+    }
+}</pre><p>Hierarchy → Create Empty로 Spawner를 만들고 이 스크립트를 붙여요. Rock Prefab 칸이 비어 있으면 에러가 나요.</p></div></details>
+  </div>
+  <div class="step"><h3>2-4. 화면 밖으로 나간 돌 지우기</h3>
+    <p class="todo">할 일: Play를 켜 두고 Hierarchy를 보세요. Rock(Clone)이 계속 늘어나요. 화면 아래로 나간 돌은 스스로 없어지게 해요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>이 일은 Spawner와 Rock 중 누가 하는 게 쉬울까요?</li><li>"나 자신"을 없앨 때 Destroy에 무엇을 넣을까요? <code class="i">this</code>일까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>Rock이 자기 y를 보고 -6보다 작으면 스스로 없어져요. this는 스크립트 부품만 가리켜서, 오브젝트 통째로는 <code class="i">gameObject</code>예요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">void Update()       // Rock 스크립트
+{
+    transform.Translate(0, -speed * Time.deltaTime, 0);
+
+    if (transform.position.y &lt; -6f)
+        Destroy(gameObject);
+}</pre><p>프리팹을 고쳤으니 Project 창의 Rock 프리팹에 이 스크립트가 붙어 있는지 확인해요. 6번 "미리 해 보기"에서 이 단계를 끄고 켜 보면 차이가 보여요.</p></div></details>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>3단계: 닿으면 게임 오버</h2>
+  <div class="step"><h3>3-1. 충돌 준비하기</h3>
+    <p class="todo">할 일: 돌이 플레이어에 "닿았다"를 유니티가 알려 주게 부품을 붙여요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>막히는 게 아니라 "지나가며 알아채기"면 충돌과 트리거 중 무엇일까요?</li><li>Rigidbody2D는 누구에게 붙일까요? 붙이면 플레이어가 떨어지는데, 어떻게 막을까요?</li><li>플레이어는 닿은 게 돌인지 어떻게 알까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>트리거예요. 둘 다 Collider2D, <b>둘 중 하나는 Rigidbody2D</b>가 있어야 함수가 불려요. 닿은 상대는 <button type="button" class="term" data-pop="tag">태그(Tag)</button>로 구별해요.</p></div></details>
+    <details><summary>정답 보기</summary><div class="ans"><div class="tablewrap" style="margin:0"><table><thead><tr><th></th><th>Player</th><th>Rock 프리팹</th></tr></thead><tbody>
+      <tr><td>콜라이더</td><td>Box Collider 2D</td><td>Circle Collider 2D, <b>Is Trigger 켜기</b></td></tr>
+      <tr><td>Rigidbody2D</td><td>붙이고 <b>Gravity Scale 0</b></td><td>없음</td></tr>
+      <tr><td>Tag</td><td>(그대로)</td><td><b>Rock</b> (Add Tag로 만들기)</td></tr></tbody></table></div></div></details>
+  </div>
+  <div class="step"><h3>3-2. 닿으면 플레이어 없애기</h3>
+    <p class="todo">할 일: Player 스크립트에서, 태그가 Rock인 것에 닿으면 Console에 "게임 오버"를 찍고 플레이어를 없애요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>2D 트리거에 닿을 때 불리는 함수 이름은? 괄호 안에는 무엇이 들어와요?</li><li>태그는 어떻게 비교할까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><a href="u-collision.html">충돌과 트리거</a>의 <code class="i">OnTriggerEnter2D(Collider2D other)</code>와 <code class="i">other.CompareTag("Rock")</code>을 써요. 2D 함수인지(이름 끝 2D) 꼭 확인해요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">void OnTriggerEnter2D(Collider2D other)   // Player 스크립트
+{
+    if (other.CompareTag("Rock"))
+    {
+        Debug.Log("게임 오버");
+        Destroy(gameObject);              // 나(플레이어) 없애기
+    }
+}</pre><p>이걸로 <b>피하기 게임 1/2 완성</b>이에요. 게임 오버 화면과 다시 하기는 <a href="u-scene.html">씬 전환과 게임 오버</a>(4주차)에서 붙여요.</p></div></details>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>4단계: 다양하게 만들기 (2/2)</h2>
+  <p>2주차에 <a href="u-random.html">유니티의 Random</a>과 <a href="u-getcomponent.html">다른 오브젝트 값 바꾸기</a>를 배운 다음 이어서 해요.</p>
+  <div class="step"><h3>4-1. 돌마다 속도·크기 다르게</h3>
+    <p class="todo">할 일: 돌이 만들어질 때 속도는 3 ~ 8, 크기는 0.5 ~ 1.5배 사이에서 랜덤으로 정해요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>"만들어질 때 한 번"은 Start일까요, Update일까요?</li><li>Spawner에서 한 번 뽑아 모든 돌에 쓰면 어떻게 될까요?</li><li>크기는 Transform의 어느 값일까요? x, y를 같은 수로 키우려면?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>Rock 스크립트의 <b>Start</b>에서 돌마다 따로 뽑아요. 실수 범위니까 <code class="i">Random.Range(3f, 8f)</code>처럼 f를 붙여요. 크기는 <code class="i">transform.localScale</code>이에요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">void Start()        // Rock 스크립트
+{
+    speed = Random.Range(3f, 8f);
+    float s = Random.Range(0.5f, 1.5f);
+    transform.localScale = new Vector3(s, s, 1f);
+}</pre></div></details>
+  </div>
+  <div class="step"><h3>4-2. 이동속도 업 아이템</h3>
+    <p class="todo">할 일: 돌 10개 중 1개 꼴로 초록 아이템(태그 Item)이 떨어지게 하고, 플레이어가 먹으면 speed가 2 올라가고 아이템은 없어지게 해요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>"10번 중 1번"을 Random.Range로 어떻게 만들까요? 정수 Range의 끝 숫자는 나올까요?</li><li>아이템은 돌 프리팹을 복사해서 만들면 빠를까요? 무엇을 바꿔야 할까요?</li><li>먹었을 때 없앨 것은 플레이어일까요, 아이템일까요? Destroy에 무엇을 넣어요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><code class="i">Random.Range(0, 10) == 0</code>이면 10번에 1번이에요(정수는 끝 숫자 10이 안 나와요). Rock 프리팹을 복제(Ctrl + D)해서 이름 Item, 색 초록, 태그 Item으로 바꿔요. 먹을 때는 상대의 오브젝트 <code class="i">other.gameObject</code>를 없애요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">// Spawner
+public GameObject itemPrefab;
+
+// 찍어 낼 때
+GameObject what = rockPrefab;
+if (Random.Range(0, 10) == 0) what = itemPrefab;   // 10번에 1번
+Instantiate(what, new Vector3(x, 6f, 0f), Quaternion.identity);</pre>
+<pre class="code cs">// Player의 OnTriggerEnter2D 안에 추가
+else if (other.CompareTag("Item"))
+{
+    speed += 2f;
+    Destroy(other.gameObject);    // 아이템 없애기
+}</pre><p>speed는 Update 밖에 있는 <code class="i">public float speed</code>예요. 그래서 값이 계속 남아요.</p></div></details>
+  </div>
+  <div class="q"><div class="q-head"><b>확인</b><span class="q-type">결과 맞히기</span></div><p>4-2에서 <code class="i">Destroy(other.gameObject)</code> 대신 <code class="i">Destroy(gameObject)</code>라고 쓰면 아이템을 먹을 때 무슨 일이 생길까요?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>Player 스크립트 안의 gameObject는 <b>플레이어 자신</b>이에요. 아이템을 먹는 순간 플레이어가 사라져요.</p></div></details></div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>미리 해 보기</h2>
+  <p>유니티에서 만들기 전에, 단계를 하나씩 켜 보며 게임이 어떻게 달라지는지 보세요. 단계를 끄면 그 코드를 아직 안 짠 상태예요. ← → 키나 아래 버튼으로 움직여요.</p>
+  <div class="lab">
+    <div class="dg-steps" id="dg-steps"></div>
+    <div class="dg-wrap"><canvas id="dg-cv" width="480" height="300" aria-label="피하기 게임 미리보기 화면"></canvas>
+      <div class="dg-side"><div class="lbl">Hierarchy</div><div class="dg-hier" id="dg-hier"></div><div class="lbl">Console</div><div class="ucon3" id="dg-con"></div></div></div>
+    <div class="lab-row"><button type="button" class="primary" id="dg-play">▶ Play</button><button type="button" id="dg-l" aria-label="왼쪽">◀</button><button type="button" id="dg-r" aria-label="오른쪽">▶</button><span class="val" id="dg-info" style="font-size:14px"></span></div>
+    <div class="lab-note" id="dg-note" aria-live="polite">단계를 켜고 Play를 눌러 보세요.</div>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>이럴 땐?</h2>
+  <div class="err"><div class="err-sym"><span class="s1">Play 하자마자 플레이어가 아래로 떨어져요</span><span class="msg">에러 없음</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Player의 Rigidbody2D가 중력을 받아요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Rigidbody2D의 <b>Gravity Scale을 0</b>으로 해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">돌이 닿아도 아무 일이 없어요</span><span class="msg">에러 없음. "게임 오버"가 안 찍혀요</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>넷 중 하나예요. ① 둘 다 Rigidbody2D가 없음 ② 돌의 Is Trigger가 꺼짐(그러면 부딪혀 밀려요) ③ 돌의 Tag가 Rock이 아님(대소문자 포함) ④ 함수 이름이 3D용 OnTriggerEnter</span></div>
+      <div class="row"><b>어떻게?</b><span>3-1 표와 하나씩 맞춰 봐요. 프리팹에서 바꿨는지(씬의 복사본 말고)도 확인해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">돌이 하나도 안 나오고 에러가 나요</span><span class="msg">Spawner의 Instantiate 줄에서 에러 (Rock Prefab 칸이 None)</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Spawner의 Rock Prefab 칸이 비어 있어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Spawner를 고르고 Project 창의 파란 Rock 프리팹을 그 칸으로 끌어다 놓아요. Hierarchy의 돌을 넣으면 안 돼요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">게임이 점점 느려져요</span><span class="msg">Hierarchy에 Rock(Clone)이 수백 개</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>2-4를 안 했어요. 화면 밖 돌도 계속 떨어지며 계산돼요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Rock의 Update에서 y가 -6보다 작으면 <code class="i">Destroy(gameObject)</code>. 프리팹 쪽 스크립트를 고쳤는지 확인해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">아이템을 먹어도 빨라지지 않아요</span><span class="msg">void Update() { float speed = 5f; … }</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Update 안에서 speed를 <b>새로 만들어서</b> 매 프레임 5로 돌아가요. 올린 건 바깥 speed인데, 움직일 때는 안쪽 speed를 써요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Update 안의 <code class="i">float speed = 5f;</code> 줄을 지우고 클래스의 <code class="i">public float speed</code> 하나만 써요. Inspector 값이 코드의 5f보다 우선인 것도 기억해요.</span></div></div></div>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>더 해 보기</h2>
+  <div class="q"><div class="q-head"><b>도전 1</b><span class="q-type">시간</span></div><p>게임 오버 때 "12.3초 버텼어요"를 Console에 찍어 보세요.</p>
+    <details><summary>힌트</summary><div class="ans"><p>Player에 <code class="i">float alive = 0f;</code>를 두고 Update에서 deltaTime을 더해요. 출력은 <code class="i">alive.ToString("F1")</code>로 소수 첫째 자리까지예요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>도전 2</b><span class="q-type">타이머</span></div><p>시간이 갈수록 돌이 더 자주 나오게 해 보세요(최소 0.3초 간격).</p>
+    <details><summary>힌트</summary><div class="ans"><p>Spawner의 <code class="i">1f</code>를 변수 <code class="i">interval</code>로 바꾸고, 찍을 때마다 <code class="i">interval -= 0.02f;</code> 한 뒤 0.3보다 작아지지 않게 <code class="i">Mathf.Max</code>로 막아요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>도전 3</b><span class="q-type hard">GetComponent</span></div><p>무적 아이템을 먹으면 3초 동안 돌에 맞아도 안 죽고, 그동안 플레이어가 반투명해지게 해 보세요.</p>
+    <details><summary>힌트</summary><div class="ans"><p><code class="i">bool invincible</code>과 남은 시간 변수를 두고, Rock에 닿았을 때 invincible이면 그냥 넘어가요. 색은 <code class="i">GetComponent&lt;SpriteRenderer&gt;().color</code>의 a(투명도)를 0.5로 바꿔요.</p></div></details></div>
+  <div class="links">
+    <div class="lk"><span class="when">3개월차 3주차</span><span class="what">UI (Canvas)</span><span class="why">버틴 시간과 점수를 화면에 글자로 띄워요</span></div>
+    <div class="lk"><span class="when">3개월차 4주차</span><span class="what">씬 전환과 게임 오버</span><span class="why">게임 오버 화면과 "다시 하기" 버튼을 붙여요</span></div>
+    <div class="lk"><span class="when">3개월차 4주차</span><span class="what">사운드</span><span class="why">돌에 맞을 때, 아이템 먹을 때 효과음을 넣어요</span></div>
+  </div>
+</section>
+<dialog class="pop" id="pop-clamp" aria-labelledby="pop-clamp-t"><div class="pop-in">
+  <button type="button" class="pop-x" data-close>닫기 ✕</button>
+  <h3 id="pop-clamp-t">Mathf.Clamp가 뭐예요?</h3>
+  <p>값을 <b>최소 ~ 최대 사이에 가둬 주는</b> 함수예요. 넘치면 끝 값으로 잘라 줘요. <code class="i">Mathf.Clamp(값, 최소, 최대)</code></p>
+  <div class="lab-row"><label for="cl-x" style="min-width:0">p.x</label><input type="range" id="cl-x" min="-12" max="12" step="0.5" value="10" style="max-width:220px"><span class="val" id="cl-xv"></span></div>
+  <div class="dg-bar" aria-hidden="true"><span class="zone"></span><i id="cl-raw"></i><b id="cl-out"></b></div>
+  <div class="screen" id="cl-txt" style="font-size:15px"></div>
+  <p style="margin-top:12px">if 두 개로 쓴 것과 같아요.</p>
+  <pre class="code cs" style="font-size:14px">if (p.x &lt; -8f) p.x = -8f;
+if (p.x &gt; 8f) p.x = 8f;</pre>
+</div></dialog>
+<dialog class="pop" id="pop-tag" aria-labelledby="pop-tag-t"><div class="pop-in">
+  <button type="button" class="pop-x" data-close>닫기 ✕</button>
+  <h3 id="pop-tag-t">태그(Tag)가 뭐예요?</h3>
+  <p>오브젝트에 붙이는 <b>이름표</b>예요. 플레이어에 닿은 것이 돌인지, 아이템인지, 벽인지 이름표를 보고 구별해요.</p>
+  <ol><li>Project 창의 Rock 프리팹을 골라요.</li><li>Inspector 맨 위 <b>Tag</b> 메뉴 → <b>Add Tag…</b> → + 를 눌러 <code class="i">Rock</code>을 만들어요.</li><li>다시 Rock 프리팹을 골라 Tag 메뉴에서 <b>Rock</b>을 선택해요. (만들기만 하고 고르지 않는 실수가 많아요)</li></ol>
+  <p>코드에서는 <code class="i">other.CompareTag("Rock")</code>으로 확인해요. 대소문자까지 똑같아야 해요.</p>
+  <p class="note-small">처음 나온 곳: <a href="u-collision.html">충돌과 트리거</a></p>
+</div></dialog>
+<footer>유니티 기초 학습 자료 · 피하기 게임 만들기 · 이전: 프리팹과 Instantiate · Destroy · 다음: 유니티의 Random</footer>
+
+</div>
+<script>
+window.addEventListener('DOMContentLoaded',function(){
+  const $=id=>document.getElementById(id);
+  const hl=(s,cs)=>window.hlC?window.hlC(s,cs):s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  document.querySelectorAll('[data-pop]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById('pop-'+b.dataset.pop);if(!d)return;if(d.showModal)d.showModal();else d.setAttribute('open','');}));
+  document.querySelectorAll('dialog.pop').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close?d.close():d.removeAttribute('open');d.addEventListener('click',e=>{if(e.target===d)d.close();});});
+  /* Clamp 창 */
+  function cl(){const x=+$('cl-x').value,c=Math.min(8,Math.max(-8,x)),pc=v=>((v+12)/24*100)+'%';
+    $('cl-xv').textContent=x;$('cl-raw').style.left=pc(x);$('cl-out').style.left=pc(c);
+    $('cl-txt').textContent='Mathf.Clamp('+x+'f, -8f, 8f) → '+c+(x!==c?'   (넘쳐서 '+c+'로 잘렸어요)':'   (범위 안이라 그대로)');}
+  $('cl-x').oninput=cl;cl();
+
+  /* 미리 해 보기 */
+  const STEPS=[['move','좌우로 움직이기','1-2'],['clamp','화면 밖 막기','1-3'],['spawn','Spawner로 계속 찍기','2-3'],['clean','화면 밖 돌 지우기','2-4'],['hit','닿으면 게임 오버','3-2'],['vary','속도·크기 랜덤','4-1'],['item','이동속도 업 아이템','4-2']];
+  const ON={move:true,clamp:false,spawn:true,clean:false,hit:false,vary:false,item:false};
+  $('dg-steps').innerHTML=STEPS.map(([k,t,n])=>'<label><input type="checkbox" data-k="'+k+'"'+(ON[k]?' checked':'')+'>'+t+'<small>'+n+'</small></label>').join('');
+  $('dg-steps').querySelectorAll('input').forEach(el=>el.onchange=()=>{ON[el.dataset.k]=el.checked;if(G)stop();hint();});
+  const cv=$('dg-cv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,U=W/18; /* 1 유닛 = U 픽셀, x -9~9 */
+  const sx=x=>W/2+x*U,sy=y=>H/2-y*U;
+  let G=null,raf=0,last=0,keyL=false,keyR=false,logs=[];
+  function log(t){logs.push(t);if(logs.length>6)logs.shift();$('dg-con').innerHTML=logs.map(s=>s.replace(/[&<>]/g,'')).join('\n');}
+  function start(){
+    logs=[];$('dg-con').innerHTML='<span class="dim">Console 창이 비어 있어요</span>';
+    G={px:0,alive:true,speed:5,t:0,timer:0,rocks:[],made:0};
+    if(!ON.spawn)G.rocks.push({x:0,y:6,v:5,s:1,item:false});
+    $('dg-play').textContent='■ Stop';last=performance.now();raf=requestAnimationFrame(tick);
+  }
+  function stop(){cancelAnimationFrame(raf);G=null;$('dg-play').textContent='▶ Play';draw();hier();info();}
+  function tick(now){
+    const dt=Math.min(.05,(now-last)/1000);last=now;const g=G;g.t+=dt;
+    if(g.alive&&ON.move){if(keyL)g.px-=g.speed*dt;if(keyR)g.px+=g.speed*dt;}
+    if(ON.clamp)g.px=Math.min(8,Math.max(-8,g.px));
+    if(ON.spawn){g.timer+=dt;if(g.timer>=1){g.timer=0;const item=ON.item&&Math.floor(Math.random()*10)===0;
+      const s=ON.vary?.5+Math.random():1;g.rocks.push({x:-8+Math.random()*16,y:6,v:ON.vary?3+Math.random()*5:5,s,item});g.made++;}}
+    for(const r of g.rocks)r.y-=r.v*dt;
+    if(ON.clean)g.rocks=g.rocks.filter(r=>r.y>=-6);
+    else g.rocks=g.rocks.filter(r=>r.y>-60); /* 화면 밖에서도 계속 있음 (그림만 생략) */
+    if(g.alive&&ON.hit){
+      for(const r of g.rocks){const rad=.5*r.s;if(Math.abs(r.x-g.px)<.5+rad&&Math.abs(r.y-(-4))<.25+rad){
+        if(r.item){g.speed+=2;r.dead=true;log('speed = '+g.speed);}
+        else{g.alive=false;log('게임 오버');break;}}}
+      g.rocks=g.rocks.filter(r=>!r.dead);
+    }
+    draw();hier();info();
+    raf=requestAnimationFrame(tick);
+  }
+  function draw(){
+    const grd=ctx.createLinearGradient(0,0,0,H);grd.addColorStop(0,'#cfe6ff');grd.addColorStop(1,'#eef6ff');ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(79,107,140,.35)';ctx.setLineDash([4,4]);[-8,8].forEach(x=>{ctx.beginPath();ctx.moveTo(sx(x),0);ctx.lineTo(sx(x),H);ctx.stroke();});ctx.setLineDash([]);
+    ctx.fillStyle='#4f6b8c';ctx.font='bold 11px sans-serif';ctx.fillText('x = -8',sx(-8)+3,12);ctx.fillText('x = 8',sx(8)-36,12);
+    const g=G||{px:0,alive:true,rocks:[]};
+    for(const r of g.rocks){ctx.beginPath();ctx.arc(sx(r.x),sy(r.y),.5*r.s*U,0,7);ctx.fillStyle=r.item?'#3fae6a':'#6b7686';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=r.item?'#257a47':'#4a525e';ctx.stroke();}
+    if(g.alive){ctx.fillStyle='#e2574c';ctx.fillRect(sx(g.px)-.5*U,sy(-4)-.25*U,U,.5*U);}
+    if(G&&!g.alive){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,H/2-22,W,44);ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText('게임 오버',W/2,H/2+7);ctx.textAlign='left';}
+    if(!G){ctx.fillStyle='rgba(29,37,51,.6)';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText('▶ Play를 눌러요',W/2,H/2);ctx.textAlign='left';}
+  }
+  function hier(){
+    const g=G,n=g?g.rocks.filter(r=>!r.item).length:0,m=g?g.rocks.filter(r=>r.item).length:0;
+    let h='<span>Main Camera</span><span'+(g&&!g.alive?' class="gone"':'')+'>Player</span>';
+    if(ON.spawn)h+='<span>Spawner</span>';
+    if(g&&(n||!ON.spawn))h+='<span class="cln'+(n>12?' warn':'')+'">'+(ON.spawn?'Rock(Clone) × '+n:'Rock')+(n>12?'  계속 쌓여요!':'')+'</span>';
+    if(m)h+='<span class="cln">Item(Clone) × '+m+'</span>';
+    $('dg-hier').innerHTML=h;
+  }
+  function info(){const g=G;$('dg-info').textContent=g?'speed '+g.speed+' · '+g.t.toFixed(1)+'초':'';
+    if(!g)return;let t='';
+    if(!ON.move)t='플레이어 스크립트가 없어서 키를 눌러도 안 움직여요.';
+    else if(!ON.clamp&&Math.abs(g.px)>9)t='플레이어가 화면 밖으로 나갔어요. 1-3을 켜 보세요.';
+    else if(!ON.spawn)t='씬에 놓은 돌 하나만 떨어지고 끝나요. 2-3을 켜 보세요.';
+    else if(!ON.clean&&g.rocks.some(r=>r.y<-6))t='화면 밖으로 나간 돌 '+g.rocks.filter(r=>r.y<-6).length+'개가 지워지지 않고 남아 있어요(Hierarchy 숫자). 2-4를 켜 보세요.';
+    else if(!ON.hit)t='돌이 플레이어를 그냥 지나가요. 3-2를 켜 보세요.';
+    else if(!g.alive)t='"게임 오버"가 찍히고 플레이어가 Destroy 됐어요. Spawner는 그대로 돌아요.';
+    else t=ON.item?'초록 아이템을 먹으면 speed가 2씩 올라요.':ON.vary?'돌마다 빠르기와 크기가 달라요.':'잘 피해 보세요!';
+    $('dg-note').textContent=t;}
+  function hint(){$('dg-note').textContent='단계를 바꿨어요. Play를 눌러 보세요.';}
+  $('dg-play').onclick=()=>{if(G)stop();else start();};
+  document.addEventListener('keydown',e=>{if(!G)return;if(e.key==='ArrowLeft'){keyL=true;e.preventDefault();}if(e.key==='ArrowRight'){keyR=true;e.preventDefault();}});
+  document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft')keyL=false;if(e.key==='ArrowRight')keyR=false;});
+  [['dg-l',v=>keyL=v],['dg-r',v=>keyR=v]].forEach(([id,f])=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();f(true);});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>f(false)));});
+  draw();hier();
+
+});
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const RX=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|NULL|typedef|new|delete|nullptr)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  const CSK=/^(public|private|protected|class|using|static|string|bool|true|false|foreach|in|var|null|this|override|ref|out|base|namespace)$/;
+  const CK=/^(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|new|delete|typedef)$/;
+  const RXC=/(\/\/[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  function hlCs(src){let out='',last=0;src.replace(RXC,(m,c,s,p,w,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;const kw=w&&(CSK.test(w)||CK.test(w));out+=(w&&!kw)?esc(m):'<span class="'+(c?'c':s?'s':(p||kw)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  function hl(src,cs){if(cs)return hlCs(src);let out='',last=0;src.replace(RX,(m,c,s,p,k,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;out+='<span class="'+(c?'c':s?'s':(p||k)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  window.hlC=hl;
+  document.querySelectorAll('pre.code').forEach(p=>{p.innerHTML=hl(p.textContent,p.classList.contains('cs'))});
+  function build(root,T){
+  if(!T||!root) return;
+  root.className='tracer';
+  root.innerHTML='<div class="tr-body"><div class="tr-code"></div><div class="tr-state"><div><div class="lbl">'+(T.memLabel||'지금 있는 변수')+'</div><div class="tr-mem"></div></div><div><div class="lbl">'+(T.outLabel||'화면에 나온 글자')+'</div><div class="tr-out"></div></div><div class="tr-note" aria-live="polite"></div></div></div><div class="tr-ctrl"><button type="button" data-a="reset">처음으로</button><button type="button" data-a="prev">한 줄 뒤로</button><button type="button" data-a="next" class="primary">다음 줄 실행</button><span class="pos"></span></div>';
+  const q=s=>root.querySelector(s);
+  q('.tr-code').innerHTML=T.code.map((l,i)=>'<div class="tr-line"><span class="ln">'+(i+1)+'</span><span>'+(hl(l,T.cs)||' ')+'</span></div>').join('');
+  const lines=[...root.querySelectorAll('.tr-line')];
+  let step=0;
+  function stateAt(n){const mem={};let out='';for(let i=0;i<n;i++){const s=T.steps[i];if(s.mem)for(const k in s.mem){if(s.mem[k]===null)delete mem[k];else mem[k]=s.mem[k];}if(s.out)out+=s.out;}return{mem,out};}
+  function show(v){
+    if(Array.isArray(v))return '<div class="arr">'+v.map((x,i)=>'<div class="ac"><span class="cell">'+esc(x)+'</span><small>['+i+']</small></div>').join('')+'</div>';
+    if(v&&typeof v==='object'&&v.f)return '<div class="rec">'+Object.keys(v.f).map(k=>'<span>'+esc(k)+' : <b>'+esc(v.f[k])+'</b></span>').join('')+'</div>'+(v.a?'<small>'+esc(v.a)+'</small>':'');
+    if(v&&typeof v==='object')return '<span class="cell">'+esc(v.v)+'</span><small>'+esc(v.a)+'</small>';
+    return '<span class="cell">'+esc(v)+'</span>';
+  }
+  function render(){
+    const cur=stateAt(step),prev=stateAt(Math.max(0,step-1));
+    lines.forEach((el,i)=>el.classList.toggle('on',step>0&&T.steps[step-1].ln===i));
+    const keys=Object.keys(cur.mem);
+    q('.tr-mem').innerHTML=keys.length?keys.map(k=>'<div class="named'+(step>0&&JSON.stringify(cur.mem[k])!==JSON.stringify(prev.mem[k])?' changed':'')+'"><span class="nametag">'+esc(k)+'</span>'+show(cur.mem[k])+'</div>').join(''):'<span class="empty">아직 만든 변수가 없어요</span>';
+    q('.tr-out').textContent=cur.out;
+    q('.tr-note').textContent=step===0?'"다음 줄 실행"을 눌러 시작해요.':T.steps[step-1].note;
+    q('.pos').textContent=step+' / '+T.steps.length;
+    q('[data-a=prev]').disabled=q('[data-a=reset]').disabled=step===0;
+    q('[data-a=next]').disabled=step===T.steps.length;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='next'&&step<T.steps.length)step++;else if(a==='prev'&&step>0)step--;else if(a==='reset')step=0;else return;render();});
+  render();
+  }
+  build(document.getElementById('tracer'),window.TRACE);
+  document.querySelectorAll('[data-trace]').forEach(el=>build(el,(window.TRACES||{})[el.dataset.trace]));
+})();
+</script>
+
+</body>
+</html>
