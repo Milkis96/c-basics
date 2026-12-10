@@ -469,6 +469,7 @@ public class PlayerHp : MonoBehaviour      // Player(몸)에 붙여요
   <div class="q"><div class="q-head"><b>도전 3</b><span class="q-type hard">콜라이더</span></div><p>머리를 맞히면 데미지 2배(헤드샷)를 만들어 보세요.</p>
     <details><summary>힌트</summary><div class="ans"><p>적의 자식으로 작은 Sphere(태그 Head)를 머리에 놓아요. 레이가 맞은 <code class="i">hit.collider.CompareTag("Head")</code>면 Enemy는 <code class="i">hit.collider.GetComponentInParent&lt;Enemy&gt;()</code>로 부모에서 찾아 Hit(d * 2).</p></div></details></div>
   <div class="links">
+    <div class="lk"><span class="when">5개월차 3–4주차</span><span class="what">FPS 완성하기</span><span class="why">버그를 잡고 타이틀·게임 오버를 붙여 빌드해요 (3/4 · 4/4)</span></div>
     <div class="lk"><span class="when">6개월차</span><span class="what">멀티플레이</span><span class="why">이 FPS를 친구와 같은 방에서 하려면 Photon이 필요해요</span></div>
     <div class="lk"><span class="when">4개월차</span><span class="what">Roll a Ball 만들기</span><span class="why">3D 물리와 Rigidbody를 처음 써 본 곳이에요</span></div>
     <div class="lk"><span class="when">3개월차</span><span class="what">슈팅 게임 만들기</span><span class="why">Hit 함수, 체력, 점수 UI를 2D로 먼저 만들어 봤어요</span></div>
@@ -490,7 +491,7 @@ public class PlayerHp : MonoBehaviour      // Player(몸)에 붙여요
   <svg id="sp-svg" viewBox="-110 -80 220 160" width="100%" height="170" aria-hidden="true"></svg>
   <p class="note-small">화면 정면에서 본 탄착점이에요. 가운데 십자가 forward, 점들이 6줄의 도착점. 퍼짐을 키우면 넓게, 0이면 한 점에 모여요. 멀수록 점 사이도 넓어져요.</p>
 </div></dialog>
-<footer>유니티 기초 학습 자료 · FPS 만들기 · 이전: NavMesh로 추적 · 다음: 멀티플레이와 Photon 기초</footer>
+<footer>유니티 기초 학습 자료 · FPS 만들기 · 이전: NavMesh로 추적 · 다음: FPS 완성하기</footer>
 
 </div>
 <script>

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}code,pre,kbd,.tr-code,.screen{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<title>유니티 기초 · 처음 혼자 게임 만들기</title>
+
+</head>
+<body>
+<a href="./" style="display:inline-block;margin:14px 16px 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft,#e3edf9);color:var(--accent,#2d63a6);font:600 14px/1.4 'IBM Plex Sans KR','Malgun Gothic',sans-serif;text-decoration:none">← 전체 목차</a>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: C 기초 학습 자료 공통 틀. 한 칼럼, 강의 8단계 섹션, 이름표 상자 그림 */
+:root{--bg:#f3f6fa;--surface:#ffffff;--fg:#1d2533;--muted:#5c6779;--line:#dde3ec;--accent:#2d63a6;--accent-soft:#e3edf9;--tag:#f5c64a;--tag-fg:#3a2c00;--tag-soft:#fdf4d9;--code-bg:#1d2430;--code-fg:#e3e8ef;--code-dim:#8793a3;--code-kw:#8cc2f0;--code-num:#f2b77a;--code-str:#9fd6a8;--ok:#1d7357;--ok-soft:#e1f3ea;--bad:#b23b3b;--bad-soft:#fae5e5;--font-head:"Jua","IBM Plex Sans KR","Malgun Gothic",sans-serif;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:14px;margin-bottom:24px}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.2;text-wrap:balance}
+h1 .sub{display:block;font-size:.5em;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:60ch;font-size:17.5px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:6px 0 30px}
+.hero .eq{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:26px;font-weight:700;padding:8px 18px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.chip.y{background:var(--tag);color:var(--tag-fg)}
+.named{display:grid;justify-items:center;gap:6px}
+.nametag{font-family:var(--font-head);font-size:19px;background:var(--tag);color:var(--tag-fg);padding:2px 16px;border-radius:8px;transform:rotate(-3deg)}
+.cell{font-family:var(--font-mono);font-size:24px;font-weight:700;min-width:80px;text-align:center;padding:10px 14px;border:3px solid var(--accent);border-radius:14px;background:var(--surface)}
+.named small{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
+nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+nav.steps a{font-size:14.5px;text-decoration:none;color:var(--fg);padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.steps a b{color:var(--accent);margin-right:5px}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--accent);outline:none}
+section{margin-bottom:52px;scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:400;font-size:28px;margin:0 0 16px;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:20px;flex-shrink:0}
+h3{font-family:var(--font-head);font-weight:400;font-size:21px;margin:26px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.key{background:var(--tag-soft);border-radius:14px;padding:16px 20px;margin:0 0 18px;font-size:20px;font-weight:700;line-height:1.5}
+.key small{display:block;font-weight:400;font-size:15.5px;color:var(--muted);margin-top:6px}
+code.i{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.story>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.story .who{font-weight:700;margin-bottom:4px}.story .bad{color:var(--bad)}.story .good{color:var(--ok)}
+.story .res{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.story{grid-template-columns:1fr}}
+pre.code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:15px;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:0 0 16px}
+.c{color:var(--code-dim)}.k{color:var(--code-kw)}.nm{color:var(--code-num)}.s{color:var(--code-str)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0 18px}
+.part{display:grid;justify-items:center;gap:6px}
+.part code{font-family:var(--font-mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--surface);border:2px solid var(--line)}
+.part span{font-size:13.5px;color:var(--muted);font-weight:600}
+.part.p-a code{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.part.p-b code{background:var(--tag);border-color:var(--tag);color:var(--tag-fg)}
+.part.p-c code{color:var(--code-num);border-color:var(--code-num)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;display:grid;gap:12px}
+.way.main{border:2px solid var(--accent)}
+.way-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.way-head h3{margin:0}
+.badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--surface)}
+.way pre.code,.way p,.way .tablewrap{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .t{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent)}
+.card .w{font-weight:700}.card .e{font-size:15px;color:var(--muted)}
+.card pre{margin:4px 0 0;font-family:var(--font-mono);font-size:14px;background:var(--bg);padding:7px 11px;border-radius:8px;overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+td.m{font-family:var(--font-mono)}
+.secret{background:var(--surface);border:2px dashed var(--tag);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.secret h3{margin:0 0 8px}.secret pre.code{margin:8px 0}
+.tracer{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:620px){.tr-body{grid-template-columns:1fr}}
+.tr-code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:14.5px;padding:14px 0;overflow-x:auto;min-width:0}
+.tr-line{padding:3px 16px;white-space:pre;display:flex;gap:12px;border-left:4px solid transparent}
+.tr-line .ln{color:var(--code-dim);width:1.4em;text-align:right;flex-shrink:0}
+.tr-line.on{background:rgba(140,194,240,.18);border-left-color:var(--tag)}
+.tr-state{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.tr-mem{display:flex;gap:16px;flex-wrap:wrap;min-height:100px;align-items:flex-end}
+.tr-mem .cell{font-size:20px;min-width:64px}
+.tr-mem .named.changed>.cell,.tr-mem .named.changed .rec,.tr-mem .named.changed .arr{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.arr{display:flex;gap:4px;flex-wrap:wrap}.arr .ac{display:grid;justify-items:center;gap:2px}
+.arr .cell{min-width:48px;font-size:18px;padding:8px}
+.arr small{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.rec{border:3px solid var(--accent);border-radius:14px;background:var(--surface);padding:8px 14px;font-family:var(--font-mono);font-size:15px;display:grid;gap:2px}
+.empty{color:var(--muted);font-size:15px}
+.tr-out{font-family:var(--font-mono);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;min-height:64px;white-space:pre-wrap}
+.tr-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px;min-height:50px}
+.tr-ctrl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-ctrl .pos{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:14px;margin-bottom:16px}
+.lab-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab label{font-weight:700;font-size:14.5px;min-width:7em}
+.lab input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+.lab .val{font-family:var(--font-mono);font-weight:700;font-size:18px;min-width:2em}
+.lab pre.code{margin:0}
+.screen{font-family:var(--font-mono);font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.lab-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.q-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-head b{font-family:var(--font-head);font-weight:400;font-size:22px;color:var(--accent)}
+.q-type{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.q-type.hard{background:var(--tag-soft);color:var(--tag-fg)}
+.q p{margin-bottom:10px}.q ul{margin:0 0 10px;padding-left:22px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .ans{padding-top:8px}details .ans p{margin-bottom:6px}
+.trap{font-size:14.5px;background:var(--tag-soft);border-radius:10px;padding:8px 14px;margin-top:6px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.err-sym{padding:14px 20px;background:var(--bad-soft);display:grid;gap:4px}
+.err-sym .s1{font-weight:700;color:var(--bad);font-size:17.5px}
+.err-sym .msg{font-family:var(--font-mono);font-size:13px;color:var(--fg);opacity:.85;word-break:break-all}
+.err-body{padding:14px 20px;display:grid;gap:8px}
+.err-body .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.err-body .row b{color:var(--muted);font-size:14.5px;padding-top:2px}
+.err-body .row>span{min-width:0}
+.err-body pre.code{margin:6px 0 0;font-size:14px;padding:10px 14px}
+@media (max-width:480px){.err-body .row{grid-template-columns:1fr;gap:0}}
+.note-small{font-size:14px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.lk .when{font-size:13px;color:var(--accent);font-weight:700}
+.lk .what{font-family:var(--font-head);font-size:19px}
+.lk .why{font-size:14.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.step{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 16px;margin:16px 0}
+.step h3{margin-top:0}
+.step .todo{font-weight:700}
+.think{background:var(--tag-soft);border-radius:10px;padding:10px 14px;margin:10px 0}
+.think>b{display:block;font-size:14px;color:var(--muted)}
+.think ul{margin:4px 0 0;padding-left:20px}
+.sample{white-space:pre-wrap;word-break:break-all;font-size:15px}
+.out{white-space:pre;overflow-x:auto;min-height:4.8em;font-size:15px;line-height:1.5}
+.lab select,.lab input[type=text],.lab input[type=number]{max-width:100%;font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.lab .tr-code{border-radius:10px}
+.lab .tr-line.on{background:rgba(245,198,74,.22)}
+.term{display:inline;padding:0 6px;margin:0 1px;border-radius:6px;border:0;border-bottom:2px dashed var(--accent);background:var(--accent-soft);color:var(--accent);font:inherit;font-weight:700;cursor:pointer;line-height:inherit}
+.term::after{content:" ?";font-size:.8em}
+dialog.pop{width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);border:0;border-radius:16px;padding:0;background:var(--surface);color:var(--fg);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog.pop::backdrop{background:rgba(0,0,0,.45)}
+.pop-in{padding:18px 18px 20px;overflow-wrap:anywhere}
+.pop-in h3{margin:0 0 8px}
+.pop-x{float:right;margin:-4px -4px 0 8px}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.uses a,.uses span{font-size:14px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.f2-hero{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.f2-hero>div{display:grid;gap:2px;justify-items:center;background:var(--bg,#fff);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-width:110px}
+.f2-hero>div b{font-family:var(--font-head);font-size:15px}
+.f2-hero>div small{font-size:12px;color:var(--muted);font-weight:700}
+.f2-hero>div:last-child{border-color:#2d63a6}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.mg-form{display:grid;gap:4px}
+.mg-form label{font-size:13px;color:var(--muted);font-weight:700;margin-top:6px}
+.mg-form input,.mg-feats input{width:100%;box-sizing:border-box}
+.mg-feats{display:grid;gap:6px;margin:6px 0}
+.mg-f{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}
+.mg-f select{font:inherit;font-size:14px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.mg-f .x{padding:4px 9px}
+.mg-out{font-family:var(--font-mono);font-size:13px;background:#1b1f27;color:#e6e9ef;border-radius:10px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;margin:8px 0 0;min-height:60px}
+.mg-out:empty{display:none}
+.lab-note.warn{color:#c0392b;font-weight:700}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="crumb">6개월차 · 3–4주차 · 최종 제작</div>
+  <h1>처음 혼자 게임 만들기<span class="sub">간단한 게임 제작 1/2 · 2/2: 작게 정하고, 끝까지 만들기</span></h1>
+  <p class="lead">지금까지는 따라 만들었다면, 이번 2주는 <b>내가 정한 게임</b>을 혼자 만들어요. 코드보다 어려운 건 "무엇을, 얼마나 만들지 정하기"와 "막혔을 때 버티기"예요. 처음 혼자 만들 때 알아 두면 좋은 것들을 모았어요.</p>
+</header>
+
+<div class="hero" aria-label="한 문장으로 정하기, 회색 상자로 돌아가게, 다듬고 빌드 세 단계가 화살표로 이어진 그림">
+  <div class="f2-hero"><div><b>✏️ 한 문장 기획</b><small>1일</small></div><span class="eq">→</span><div><b>⬜ 회색 상자로 돌아가게</b><small>1주차</small></div><span class="eq">→</span><div><b>✨ 다듬고 빌드</b><small>2주차</small></div></div>
+</div>
+
+<nav class="steps" aria-label="학습 단계">
+  <a href="#s1"><b>1</b>작게 정하기</a><a href="#s2"><b>2</b>기능 자르기</a><a href="#s3"><b>3</b>2주 계획</a><a href="#s4"><b>4</b>프로젝트 습관</a><a href="#s5"><b>5</b>막혔을 때</a><a href="#s6"><b>6</b>기획서 만들어 보기</a><a href="#s7"><b>7</b>자주 하는 실수</a><a href="#s8"><b>8</b>발표와 공유</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>작게 정하기</h2>
+  <div class="key">처음 게임은 "생각한 것의 1/3"만 만들어도 성공이에요.<small>2주는 생각보다 짧아요. 작게 끝낸 게임이 크게 시작해서 못 끝낸 게임보다 훨씬 좋아요.</small></div>
+  <div class="step"><h3>1-1. 한 문장으로 말해 보기</h3>
+    <p class="todo">할 일: 내 게임을 "<b>[누가] [무엇을 해서] [어떻게 되면 이기는]</b> 게임"으로 한 문장에 써요.</p>
+    <div class="cards">
+      <div class="card"><span class="w">좋은 예</span><span class="e">고양이가 떨어지는 생선을 받아서 60초 안에 30개 모으면 이기는 게임</span></div>
+      <div class="card"><span class="w">너무 큰 예</span><span class="e">마을을 돌아다니며 퀘스트를 받고 몬스터를 잡아 레벨을 올리는 RPG</span></div>
+    </div>
+    <div class="think"><b>생각해 보기</b><ul><li>"너무 큰 예"에는 만들어야 할 것이 몇 개나 들어 있을까요?</li></ul></div>
+    <details><summary>답 보기</summary><div class="ans"><p>마을(맵), NPC, 대화창, 퀘스트 관리, 몬스터 AI, 전투, 경험치·레벨, 인벤토리, 저장… 하나하나가 이번 2주만큼 걸려요. 한 문장에 <b>"그리고"가 많을수록</b> 커요.</p></div></details>
+  </div>
+  <div class="step"><h3>1-2. 해 본 것에서 고르기</h3>
+    <p>처음엔 <b>배운 것 하나를 비틀기</b>가 제일 안전해요. 새로운 기술은 하나만 넣어요.</p>
+    <div class="tablewrap"><table><thead><tr><th>해 본 것</th><th>이렇게 비틀어 보기</th></tr></thead><tbody>
+      <tr><td><a href="u-dodge.html">피하기 게임</a></td><td>피하는 대신 받기, 시간이 갈수록 빨라지기, 2명이 한 키보드로</td></tr>
+      <tr><td><a href="u-shooter.html">슈팅 게임</a></td><td>가로 스크롤, 보스 한 마리만 있는 게임</td></tr>
+      <tr><td><a href="u-clicker.html">클리커</a></td><td>클릭 대신 키 타이밍 맞추기, 농장 키우기</td></tr>
+      <tr><td><a href="u-rollaball.html">Roll a Ball</a></td><td>기울어지는 미로, 시간 제한 장애물 코스</td></tr>
+      <tr><td><a href="u-fps.html">FPS</a></td><td>적 대신 과녁 맞히기, 방 하나 탈출</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>기능 자르기 (1/2)</h2>
+  <div class="step"><h3>2-1. 코어 루프 찾기</h3>
+    <p>게임에서 <b>계속 반복하는 한 동작</b>이 <button type="button" class="term" data-pop="loop">코어 루프</button>예요. 이게 재미없으면 다른 걸 아무리 붙여도 재미없어요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>피하기 게임의 코어 루프는 뭘까요? 클리커는요?</li></ul></div>
+    <details><summary>답 보기</summary><div class="ans"><p>피하기: <b>보고 → 움직여서 피하기 → 살아남기</b>. 클리커: <b>누르기 → 모으기 → 사서 더 빨리 모으기</b>. 첫 주에는 이 동작만 만들어서 해 봐요.</p></div></details>
+  </div>
+  <div class="step"><h3>2-2. 꼭 / 좋음 / 나중</h3>
+    <p class="todo">할 일: 넣고 싶은 기능을 전부 적고, 세 칸으로 나눠요.</p>
+    <div class="tablewrap"><table><thead><tr><th>칸</th><th>뜻</th><th>예 (생선 받기 게임)</th></tr></thead><tbody>
+      <tr><td><b>꼭</b></td><td>없으면 게임이 안 돼요. 3~4개만.</td><td>좌우 이동, 생선 떨어지기, 받으면 점수, 60초 끝나면 결과</td></tr>
+      <tr><td><b>좋음</b></td><td>있으면 더 재미있어요. 꼭이 다 되면 하나씩.</td><td>폭탄 생선, 소리, 최고 점수 저장</td></tr>
+      <tr><td><b>나중</b></td><td>이번엔 안 해요. 적어만 두면 마음이 편해요.</td><td>스테이지 10개, 캐릭터 고르기, 온라인 순위</td></tr></tbody></table></div>
+    <details><summary>왜 "나중"에도 적어요?</summary><div class="ans"><p>머릿속에만 있으면 자꾸 하고 싶어져요. 적어 두면 "버린 게 아니라 미뤘다"가 돼서 지금 할 일에 집중할 수 있어요. 발표 때 "다음에 넣고 싶은 것"으로 말하기도 좋아요.</p></div></details>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>2주 계획 (2/2)</h2>
+  <div class="key">그림은 맨 마지막, 빌드는 맨 처음부터.<small>예쁜 그림보다 "끝까지 돌아가는 회색 상자 게임"이 먼저예요.</small></div>
+  <div class="tablewrap"><table><thead><tr><th>언제</th><th>할 일</th><th>끝났다는 기준</th></tr></thead><tbody>
+    <tr><td>1일</td><td>한 문장, 꼭/좋음/나중, 종이에 화면 그리기</td><td>선생님께 말로 30초 설명 가능</td></tr>
+    <tr><td>2~4일</td><td><b>회색 상자</b>(큐브·사각형)로 코어 루프</td><td>이기고 질 수 있음</td></tr>
+    <tr><td>5일</td><td>처음 <b>빌드</b>해 보기</td><td>빌드한 파일이 켜짐</td></tr>
+    <tr><td>6~8일</td><td>나머지 "꼭", 타이틀·결과 화면</td><td>처음부터 끝까지, 다시 하기까지 됨</td></tr>
+    <tr><td>9~10일</td><td>"좋음" 하나씩, 그림·소리 입히기</td><td>친구 한 명이 해 봄</td></tr>
+    <tr><td>마지막 2일</td><td><b>기능 그만 넣기</b>, 버그만 고치고 빌드</td><td>발표용 빌드 완성</td></tr></tbody></table></div>
+  <details><summary>왜 5일째에 벌써 빌드해요?</summary><div class="ans"><p>에디터에선 되는데 빌드하면 안 되는 일이 꽤 있어요(씬 순서, UnityEditor 코드, 해상도). 마지막 날 처음 빌드하면 고칠 시간이 없어요. 일찍 한 번 해 보면 마지막 날은 버튼만 누르면 돼요.</p></div></details>
+  <p>마지막 2일에 새 기능을 안 넣는 걸 <button type="button" class="term" data-pop="freeze">기능 동결</button>이라고 해요. 프로 개발팀도 꼭 지켜요.</p>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>프로젝트 습관</h2>
+  <div class="cards">
+    <div class="card"><span class="w">폴더 나누기</span><span class="e">Assets 안에 Scripts, Prefabs, Scenes, Sprites(또는 Models), Sounds. 처음 10분에 만들어 두면 끝까지 편해요.</span></div>
+    <div class="card"><span class="w">이름 짓기</span><span class="e">"GameObject (3)", "New Script" 말고 Player, EnemySpawner처럼. 스크립트 이름과 클래스 이름은 같아야 해요.</span></div>
+    <div class="card"><span class="w">자주 저장</span><span class="e">Ctrl+S는 씬 저장이에요. 씬 이름 옆에 *이 있으면 저장 안 된 거예요.</span></div>
+    <div class="card"><span class="w">Play 중 수정 조심</span><span class="e">Play 모드에서 바꾼 값은 멈추면 <b>되돌아가요</b>. 좋은 값을 찾으면 적어 뒀다가 멈추고 다시 넣어요.</span></div>
+  </div>
+  <div class="step"><h3>4-1. 백업하기</h3>
+    <p>컴퓨터가 꺼지거나 실수로 지우면 2주가 사라져요. 하루 끝날 때마다 백업해요.</p>
+    <ul>
+      <li><b>간단한 방법</b>: 프로젝트 폴더를 압축해서 날짜를 붙여 USB나 클라우드에. 이때 <b>Library, Temp, Logs, obj</b> 폴더는 빼도 돼요(유니티가 다시 만들어요).</li>
+      <li><b>추천</b>: GitHub Desktop으로 저장소를 만들고 하루에 몇 번씩 커밋. 만들 때 .gitignore를 <b>Unity</b>로 고르면 필요 없는 폴더는 알아서 빠져요.</li>
+    </ul>
+    <div class="think"><b>생각해 보기</b><ul><li>커밋 메모를 "수정"이라고만 쓰면 나중에 무엇이 곤란할까요?</li></ul></div>
+    <details><summary>답 보기</summary><div class="ans"><p>잘 되던 때로 돌아가고 싶을 때 어느 커밋인지 못 찾아요. "적 웨이브 추가", "점프 두 번 되는 버그 고침"처럼 <b>무엇을 했는지</b> 적어요.</p></div></details>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>막혔을 때</h2>
+  <div class="key">막히는 건 정상이에요. 막혔을 때 하는 순서를 정해 두면 돼요.</div>
+  <div class="tablewrap"><table><thead><tr><th>순서</th><th>할 일</th></tr></thead><tbody>
+    <tr><td>1</td><td><b>Console의 첫 번째 빨간 줄</b>을 읽어요. 아래 에러는 첫 번째 때문에 생긴 경우가 많아요. 더블클릭하면 그 줄로 가요.</td></tr>
+    <tr><td>2</td><td><b>Debug.Log</b>로 확인해요. "이 함수가 불리긴 하나?", "이 값이 뭔가?"를 찍어 봐요.</td></tr>
+    <tr><td>3</td><td><b>문제를 작게</b> 나눠요. "적이 안 죽어요" → 충돌은 되나? Hit는 불리나? hp는 줄어드나?</td></tr>
+    <tr><td>4</td><td><b>검색</b>해요. 에러 문구는 영어 그대로, 앞에 unity를 붙여서. 기능은 "unity how to ~"로.</td></tr>
+    <tr><td>5</td><td><b>30분 규칙</b>: 30분 동안 한 걸음도 못 나가면 손들고 물어보거나, 그 기능을 잠시 미뤄요.</td></tr></tbody></table></div>
+  <div class="step"><h3>5-1. 잘 물어보기 (사람에게도, AI에게도)</h3>
+    <p>"안 돼요"만 말하면 도와주는 사람도 처음부터 물어봐야 해요. 세 가지를 같이 말해요.</p>
+    <div class="cards">
+      <div class="card"><span class="w">① 하려는 것</span><span class="e">스페이스를 누르면 한 번만 점프하게 하고 싶어요.</span></div>
+      <div class="card"><span class="w">② 실제로 일어나는 것</span><span class="e">공중에서 계속 누르면 계속 올라가요. 에러는 없어요.</span></div>
+      <div class="card"><span class="w">③ 코드와 에러</span><span class="e">관련된 스크립트 전체, 에러가 있으면 Console 문구 그대로.</span></div>
+    </div>
+    <details><summary>AI한테 물어볼 때 주의할 점</summary><div class="ans"><p>받은 코드를 그냥 붙이지 말고 <b>한 줄씩 읽고 이해한 다음</b> 넣어요. 버전이 다른 코드(예: 옛날 이름 velocity)가 나올 수 있어요. 이해 못 한 코드는 다음에 고칠 수도 없어요. "왜 이렇게 고쳤는지 설명해 줘"를 같이 물어보세요.</p></div></details>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>기획서 만들어 보기</h2>
+  <p>칸을 채우면 한 장짜리 기획서와 2주 계획이 만들어져요. 복사해서 선생님께 보여 주세요.</p>
+  <div class="lab">
+    <div class="mg-form">
+      <label for="mg-title">게임 제목</label><input type="text" id="mg-title" placeholder="예: 생선 받기">
+      <label for="mg-one">한 문장 (누가 · 무엇을 해서 · 어떻게 되면 이기나)</label><input type="text" id="mg-one" placeholder="예: 고양이가 떨어지는 생선을 받아 60초 안에 30개 모으면 이겨요">
+      <label for="mg-win">지는 조건</label><input type="text" id="mg-win" placeholder="예: 폭탄 생선을 3번 받으면 져요">
+      <label for="mg-key">조작</label><input type="text" id="mg-key" placeholder="예: ← → 이동">
+    </div>
+    <div class="lbl" style="margin-top:10px">기능 목록 (적고 칸을 골라요)</div>
+    <div id="mg-feats" class="mg-feats"></div>
+    <div class="lab-row"><button type="button" id="mg-add">＋ 기능 추가</button><button type="button" class="primary" id="mg-make">기획서 만들기</button><button type="button" id="mg-copy">복사</button><button type="button" id="mg-ex">예시 채우기</button></div>
+    <div class="lab-note" id="mg-note" aria-live="polite">칸을 채우고 "기획서 만들기"를 눌러요.</div>
+    <pre class="mg-out" id="mg-out"></pre>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>자주 하는 실수</h2>
+  <div class="err"><div class="err-sym"><span class="s1">기능이 자꾸 늘어나요</span><span class="msg">"이것도 넣으면 좋겠다"</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>만들다 보면 아이디어가 계속 떠올라요. 다 넣으면 하나도 안 끝나요.</span></div>
+      <div class="row"><b>어떻게?</b><span>떠오르면 "나중" 칸에 적고 하던 일로 돌아와요. "꼭"이 다 끝나기 전엔 "좋음"도 안 해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">그림 고르다가 일주일이 갔어요</span><span class="msg">게임은 아직 안 움직여요</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>그림 찾기는 재미있고 결과가 바로 보여서 자꾸 먼저 하게 돼요.</span></div>
+      <div class="row"><b>어떻게?</b><span>회색 상자로 끝까지 돌아간 다음에 그림을 바꿔요. 프리팹이면 그림 바꾸기는 금방이에요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">어제 잘 되던 게 오늘 다 망가졌어요</span><span class="msg">뭘 바꿨는지 모르겠어요</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>백업이나 커밋이 없어서 돌아갈 곳이 없어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>잘 될 때마다 커밋. 큰 걸 바꾸기 전에도 커밋. (4-1)</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">발표 날 아침에 처음 빌드했어요</span><span class="msg">빌드가 안 되거나 화면이 이상해요</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>에디터와 빌드는 달라요(씬 순서, 해상도, UnityEditor 코드).</span></div>
+      <div class="row"><b>어떻게?</b><span>5일째에 한 번, 그 뒤로 이틀에 한 번 빌드해 봐요. 빌드 방법은 <a href="u-fps2.html#s5">FPS 완성하기 4단계</a>에 있어요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">인터넷에서 받은 그림·소리를 그냥 썼어요</span><span class="msg">써도 되는 건가요?</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>그림·소리·폰트에는 모두 주인이 있어요. 쓸 수 있는 조건(<button type="button" class="term" data-pop="license">라이선스</button>)이 달라요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Unity Asset Store 무료 에셋, CC0 같은 자유 이용 에셋을 써요. 출처 표시가 필요한 건 게임 끝 크레딧에 적어요. 받은 곳 주소를 메모해 두세요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">친구가 어떻게 하는지 몰라요</span><span class="msg">나는 아는데…</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>만든 사람은 조작을 다 알아서 설명이 빠진 걸 몰라요.</span></div>
+      <div class="row"><b>어떻게?</b><span>타이틀이나 첫 화면에 조작 키를 적어요. 친구에게 <b>말없이</b> 시켜 보고 멈칫하는 곳을 적어요.</span></div></div></div>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>발표와 공유</h2>
+  <div class="step"><h3>8-1. 2분 발표 순서</h3>
+    <ol><li>한 문장 소개 (1-1에서 쓴 것)</li><li>직접 해 보이기 (30초~1분)</li><li>제일 어려웠던 것과 어떻게 풀었는지 하나</li><li>"나중" 칸에 있던 것: 다음에 넣고 싶은 것</li></ol>
+    <details><summary>왜 "어려웠던 것"을 말해요?</summary><div class="ans"><p>듣는 친구들도 같은 데서 막혀요. 그리고 문제를 풀어 본 이야기가 포트폴리오에서 제일 좋은 이야기예요.</p></div></details>
+  </div>
+  <div class="step"><h3>8-2. 링크로 나눠 주기</h3>
+    <p>Build Profiles에서 플랫폼을 <b>Web</b>으로 바꿔 빌드하면 브라우저에서 돌아가는 게임이 나와요. 이 폴더를 압축해서 <b>itch.io</b>에 올리면 링크만으로 친구·가족이 해 볼 수 있어요.</p>
+    <ul><li>Web 모듈이 없으면 Unity Hub → 설치된 에디터 → 모듈 추가에서 넣어요.</li><li>Web 빌드는 PC 빌드보다 오래 걸려요. 하루 여유를 두세요.</li></ul>
+  </div>
+  <div class="links">
+    <div class="lk"><span class="when">5개월차 3–4주차</span><span class="what">FPS 완성하기</span><span class="why">버그 노트, 빌드, 말없이 시켜 보기를 해 본 곳이에요</span></div>
+    <div class="lk"><span class="when">6개월차</span><span class="what">멀티 술래잡기 만들기</span><span class="why">바로 앞에서 만든 게임이에요</span></div>
+    <div class="lk"><span class="when">4개월차</span><span class="what">저장과 불러오기</span><span class="why">최고 점수를 남기고 싶을 때</span></div>
+  </div>
+</section>
+<footer>유니티 기초 학습 자료 · 처음 혼자 게임 만들기 · 이전: 멀티 술래잡기 만들기</footer>
+
+<dialog class="pop" id="pop-loop" aria-labelledby="pop-loop-t"><div class="pop-in">
+  <button type="button" class="pop-x" data-close>닫기 ✕</button>
+  <h3 id="pop-loop-t">코어 루프</h3>
+  <p>게임 하는 사람이 <b>몇 초마다 계속 반복하는 동작</b>이에요. 슈팅이면 "피하면서 쏘기", 클리커면 "누르고 사기". 게임 시간의 대부분이 이 동작이라서, 이게 재미있어야 게임이 재미있어요.</p>
+</div></dialog>
+<dialog class="pop" id="pop-freeze" aria-labelledby="pop-freeze-t"><div class="pop-in">
+  <button type="button" class="pop-x" data-close>닫기 ✕</button>
+  <h3 id="pop-freeze-t">기능 동결 (feature freeze)</h3>
+  <p>정한 날부터는 <b>새 기능을 넣지 않고 버그만 고치는</b> 약속이에요. 새 기능은 새 버그를 데려와요. 마지막 날 넣은 기능 때문에 원래 되던 것까지 망가지는 일을 막아 줘요.</p>
+</div></dialog>
+<dialog class="pop" id="pop-license" aria-labelledby="pop-license-t"><div class="pop-in">
+  <button type="button" class="pop-x" data-close>닫기 ✕</button>
+  <h3 id="pop-license-t">라이선스</h3>
+  <p>만든 사람이 정한 "이렇게는 써도 돼요" 규칙이에요.</p>
+  <ul><li><b>CC0</b>: 마음대로 써도 돼요. 출처를 안 적어도 돼요(적으면 더 좋아요).</li><li><b>CC-BY</b>: 써도 되지만 <b>만든 사람 이름을 꼭</b> 적어야 해요.</li><li><b>Asset Store</b>: 받은 에셋은 내 게임 안에서 쓸 수 있어요. 에셋 파일만 따로 나눠 주면 안 돼요.</li><li>아무 말이 없는 그림: 쓰면 안 된다고 생각해요.</li></ul>
+</div></dialog>
+
+</div>
+<script>
+window.addEventListener('DOMContentLoaded',function(){
+  const $=id=>document.getElementById(id);
+  const hl=(s,cs)=>window.hlC?window.hlC(s,cs):s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  document.querySelectorAll('[data-pop]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById('pop-'+b.dataset.pop);if(!d)return;if(d.showModal)d.showModal();else d.setAttribute('open','');}));
+  document.querySelectorAll('dialog.pop').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close?d.close():d.removeAttribute('open');d.addEventListener('click',e=>{if(e.target===d)d.close();});});
+  /* 기획서 만들기 */
+  const TIERS=['꼭','좋음','나중'];
+  function addFeat(t,tier){const d=document.createElement('div');d.className='mg-f';
+    d.innerHTML='<input type="text" aria-label="기능" placeholder="예: 좌우 이동"><select aria-label="칸">'+TIERS.map(x=>'<option>'+x+'</option>').join('')+'</select><button type="button" class="x" aria-label="지우기">✕</button>';
+    d.querySelector('input').value=t||'';d.querySelector('select').value=tier||'꼭';d.querySelector('.x').onclick=()=>d.remove();$('mg-feats').appendChild(d);}
+  for(let i=0;i<3;i++)addFeat();
+  $('mg-add').onclick=()=>addFeat();
+  $('mg-ex').onclick=()=>{$('mg-title').value='생선 받기';$('mg-one').value='고양이가 떨어지는 생선을 받아 60초 안에 30개 모으면 이겨요';$('mg-win').value='폭탄 생선을 3번 받으면 져요';$('mg-key').value='← → 이동';
+    $('mg-feats').innerHTML='';[['좌우 이동','꼭'],['생선 떨어지기','꼭'],['받으면 점수','꼭'],['60초 타이머와 결과 화면','꼭'],['폭탄 생선','좋음'],['효과음','좋음'],['최고 점수 저장','좋음'],['스테이지 10개','나중'],['캐릭터 고르기','나중']].forEach(([t,k])=>addFeat(t,k));$('mg-make').onclick();};
+  let plan='';
+  $('mg-make').onclick=()=>{
+    const v=id=>$(id).value.trim(),F={꼭:[],좋음:[],나중:[]};
+    $('mg-feats').querySelectorAll('.mg-f').forEach(d=>{const t=d.querySelector('input').value.trim();if(t)F[d.querySelector('select').value].push(t);});
+    const warn=[];
+    if(!v('mg-one'))warn.push('한 문장을 먼저 써 보세요.');
+    else if((v('mg-one').match(/그리고|하고|면서/g)||[]).length>=2)warn.push('한 문장에 "그리고"가 많아요. 줄일 수 있을까요?');
+    if(!F.꼭.length)warn.push('"꼭" 기능이 하나도 없어요.');
+    if(F.꼭.length>5)warn.push('"꼭"이 '+F.꼭.length+'개예요. 2주엔 3~5개가 알맞아요. 몇 개를 "좋음"으로 옮겨 보세요.');
+    if(!v('mg-win'))warn.push('지는 조건이 없으면 긴장감이 없어요.');
+    const a=F.꼭,half=Math.ceil(a.length/2),core=a.slice(0,half).join(', ')||'(꼭 기능)',rest=a.slice(half).join(', ');
+    plan='■ '+(v('mg-title')||'(제목 없음)')+'\n'+
+      '한 문장: '+(v('mg-one')||'-')+'\n지는 조건: '+(v('mg-win')||'-')+'\n조작: '+(v('mg-key')||'-')+'\n\n'+
+      '[꼭] '+(F.꼭.join(', ')||'-')+'\n[좋음] '+(F.좋음.join(', ')||'-')+'\n[나중] '+(F.나중.join(', ')||'-')+'\n\n'+
+      '― 2주 계획 ―\n1일    한 문장·기능 목록·종이에 화면 그리기\n2~4일  회색 상자로: '+core+'\n5일    첫 빌드\n6~8일  '+(rest?rest+', ':'')+'타이틀·결과 화면·다시 하기\n9~10일 '+(F.좋음.length?F.좋음.slice(0,2).join(', ')+', ':'')+'그림·소리 입히기, 친구에게 시켜 보기\n11~12일 기능 그만 넣기! 버그만 고치고 발표용 빌드';
+    $('mg-out').textContent=plan;
+    $('mg-note').className='lab-note'+(warn.length?' warn':'');
+    $('mg-note').textContent=warn.length?warn.join(' '):'좋아요! 이 계획대로면 2주 안에 끝낼 수 있어요.';
+  };
+  $('mg-copy').onclick=()=>{if(!plan){$('mg-note').textContent='먼저 "기획서 만들기"를 눌러요.';return;}
+    const done=()=>{$('mg-note').className='lab-note';$('mg-note').textContent='복사했어요. 메모장이나 메신저에 붙여 넣어 보세요.';};
+    if(navigator.clipboard)navigator.clipboard.writeText(plan).then(done,()=>{$('mg-note').textContent='복사가 막혔어요. 아래 글을 직접 드래그해서 복사해요.';});
+    else $('mg-note').textContent='아래 글을 직접 드래그해서 복사해요.';};
+
+});
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const RX=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|NULL|typedef|new|delete|nullptr)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  const CSK=/^(public|private|protected|class|using|static|string|bool|true|false|foreach|in|var|null|this|override|ref|out|base|namespace)$/;
+  const CK=/^(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|new|delete|typedef)$/;
+  const RXC=/(\/\/[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  function hlCs(src){let out='',last=0;src.replace(RXC,(m,c,s,p,w,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;const kw=w&&(CSK.test(w)||CK.test(w));out+=(w&&!kw)?esc(m):'<span class="'+(c?'c':s?'s':(p||kw)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  function hl(src,cs){if(cs)return hlCs(src);let out='',last=0;src.replace(RX,(m,c,s,p,k,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;out+='<span class="'+(c?'c':s?'s':(p||k)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  window.hlC=hl;
+  document.querySelectorAll('pre.code').forEach(p=>{p.innerHTML=hl(p.textContent,p.classList.contains('cs'))});
+  function build(root,T){
+  if(!T||!root) return;
+  root.className='tracer';
+  root.innerHTML='<div class="tr-body"><div class="tr-code"></div><div class="tr-state"><div><div class="lbl">'+(T.memLabel||'지금 있는 변수')+'</div><div class="tr-mem"></div></div><div><div class="lbl">'+(T.outLabel||'화면에 나온 글자')+'</div><div class="tr-out"></div></div><div class="tr-note" aria-live="polite"></div></div></div><div class="tr-ctrl"><button type="button" data-a="reset">처음으로</button><button type="button" data-a="prev">한 줄 뒤로</button><button type="button" data-a="next" class="primary">다음 줄 실행</button><span class="pos"></span></div>';
+  const q=s=>root.querySelector(s);
+  q('.tr-code').innerHTML=T.code.map((l,i)=>'<div class="tr-line"><span class="ln">'+(i+1)+'</span><span>'+(hl(l,T.cs)||' ')+'</span></div>').join('');
+  const lines=[...root.querySelectorAll('.tr-line')];
+  let step=0;
+  function stateAt(n){const mem={};let out='';for(let i=0;i<n;i++){const s=T.steps[i];if(s.mem)for(const k in s.mem){if(s.mem[k]===null)delete mem[k];else mem[k]=s.mem[k];}if(s.out)out+=s.out;}return{mem,out};}
+  function show(v){
+    if(Array.isArray(v))return '<div class="arr">'+v.map((x,i)=>'<div class="ac"><span class="cell">'+esc(x)+'</span><small>['+i+']</small></div>').join('')+'</div>';
+    if(v&&typeof v==='object'&&v.f)return '<div class="rec">'+Object.keys(v.f).map(k=>'<span>'+esc(k)+' : <b>'+esc(v.f[k])+'</b></span>').join('')+'</div>'+(v.a?'<small>'+esc(v.a)+'</small>':'');
+    if(v&&typeof v==='object')return '<span class="cell">'+esc(v.v)+'</span><small>'+esc(v.a)+'</small>';
+    return '<span class="cell">'+esc(v)+'</span>';
+  }
+  function render(){
+    const cur=stateAt(step),prev=stateAt(Math.max(0,step-1));
+    lines.forEach((el,i)=>el.classList.toggle('on',step>0&&T.steps[step-1].ln===i));
+    const keys=Object.keys(cur.mem);
+    q('.tr-mem').innerHTML=keys.length?keys.map(k=>'<div class="named'+(step>0&&JSON.stringify(cur.mem[k])!==JSON.stringify(prev.mem[k])?' changed':'')+'"><span class="nametag">'+esc(k)+'</span>'+show(cur.mem[k])+'</div>').join(''):'<span class="empty">아직 만든 변수가 없어요</span>';
+    q('.tr-out').textContent=cur.out;
+    q('.tr-note').textContent=step===0?'"다음 줄 실행"을 눌러 시작해요.':T.steps[step-1].note;
+    q('.pos').textContent=step+' / '+T.steps.length;
+    q('[data-a=prev]').disabled=q('[data-a=reset]').disabled=step===0;
+    q('[data-a=next]').disabled=step===T.steps.length;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='next'&&step<T.steps.length)step++;else if(a==='prev'&&step>0)step--;else if(a==='reset')step=0;else return;render();});
+  render();
+  }
+  build(document.getElementById('tracer'),window.TRACE);
+  document.querySelectorAll('[data-trace]').forEach(el=>build(el,(window.TRACES||{})[el.dataset.trace]));
+})();
+</script>
+
+</body>
+</html>
