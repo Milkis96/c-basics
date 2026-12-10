@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}code,pre,kbd,.tr-code,.screen{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<title>유니티 기초 · FPS 만들기</title>
+
+</head>
+<body>
+<a href="./" style="display:inline-block;margin:14px 16px 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft,#e3edf9);color:var(--accent,#2d63a6);font:600 14px/1.4 'IBM Plex Sans KR','Malgun Gothic',sans-serif;text-decoration:none">← 전체 목차</a>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: C 기초 학습 자료 공통 틀. 한 칼럼, 강의 8단계 섹션, 이름표 상자 그림 */
+:root{--bg:#f3f6fa;--surface:#ffffff;--fg:#1d2533;--muted:#5c6779;--line:#dde3ec;--accent:#2d63a6;--accent-soft:#e3edf9;--tag:#f5c64a;--tag-fg:#3a2c00;--tag-soft:#fdf4d9;--code-bg:#1d2430;--code-fg:#e3e8ef;--code-dim:#8793a3;--code-kw:#8cc2f0;--code-num:#f2b77a;--code-str:#9fd6a8;--ok:#1d7357;--ok-soft:#e1f3ea;--bad:#b23b3b;--bad-soft:#fae5e5;--font-head:"Jua","IBM Plex Sans KR","Malgun Gothic",sans-serif;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:14px;margin-bottom:24px}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.2;text-wrap:balance}
+h1 .sub{display:block;font-size:.5em;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:60ch;font-size:17.5px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:6px 0 30px}
+.hero .eq{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:26px;font-weight:700;padding:8px 18px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.chip.y{background:var(--tag);color:var(--tag-fg)}
+.named{display:grid;justify-items:center;gap:6px}
+.nametag{font-family:var(--font-head);font-size:19px;background:var(--tag);color:var(--tag-fg);padding:2px 16px;border-radius:8px;transform:rotate(-3deg)}
+.cell{font-family:var(--font-mono);font-size:24px;font-weight:700;min-width:80px;text-align:center;padding:10px 14px;border:3px solid var(--accent);border-radius:14px;background:var(--surface)}
+.named small{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
+nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+nav.steps a{font-size:14.5px;text-decoration:none;color:var(--fg);padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.steps a b{color:var(--accent);margin-right:5px}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--accent);outline:none}
+section{margin-bottom:52px;scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:400;font-size:28px;margin:0 0 16px;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:20px;flex-shrink:0}
+h3{font-family:var(--font-head);font-weight:400;font-size:21px;margin:26px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.key{background:var(--tag-soft);border-radius:14px;padding:16px 20px;margin:0 0 18px;font-size:20px;font-weight:700;line-height:1.5}
+.key small{display:block;font-weight:400;font-size:15.5px;color:var(--muted);margin-top:6px}
+code.i{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.story>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.story .who{font-weight:700;margin-bottom:4px}.story .bad{color:var(--bad)}.story .good{color:var(--ok)}
+.story .res{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.story{grid-template-columns:1fr}}
+pre.code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:15px;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:0 0 16px}
+.c{color:var(--code-dim)}.k{color:var(--code-kw)}.nm{color:var(--code-num)}.s{color:var(--code-str)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0 18px}
+.part{display:grid;justify-items:center;gap:6px}
+.part code{font-family:var(--font-mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--surface);border:2px solid var(--line)}
+.part span{font-size:13.5px;color:var(--muted);font-weight:600}
+.part.p-a code{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.part.p-b code{background:var(--tag);border-color:var(--tag);color:var(--tag-fg)}
+.part.p-c code{color:var(--code-num);border-color:var(--code-num)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;display:grid;gap:12px}
+.way.main{border:2px solid var(--accent)}
+.way-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.way-head h3{margin:0}
+.badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--surface)}
+.way pre.code,.way p,.way .tablewrap{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .t{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent)}
+.card .w{font-weight:700}.card .e{font-size:15px;color:var(--muted)}
+.card pre{margin:4px 0 0;font-family:var(--font-mono);font-size:14px;background:var(--bg);padding:7px 11px;border-radius:8px;overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+td.m{font-family:var(--font-mono)}
+.secret{background:var(--surface);border:2px dashed var(--tag);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.secret h3{margin:0 0 8px}.secret pre.code{margin:8px 0}
+.tracer{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:620px){.tr-body{grid-template-columns:1fr}}
+.tr-code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:14.5px;padding:14px 0;overflow-x:auto;min-width:0}
+.tr-line{padding:3px 16px;white-space:pre;display:flex;gap:12px;border-left:4px solid transparent}
+.tr-line .ln{color:var(--code-dim);width:1.4em;text-align:right;flex-shrink:0}
+.tr-line.on{background:rgba(140,194,240,.18);border-left-color:var(--tag)}
+.tr-state{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.tr-mem{display:flex;gap:16px;flex-wrap:wrap;min-height:100px;align-items:flex-end}
+.tr-mem .cell{font-size:20px;min-width:64px}
+.tr-mem .named.changed>.cell,.tr-mem .named.changed .rec,.tr-mem .named.changed .arr{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.arr{display:flex;gap:4px;flex-wrap:wrap}.arr .ac{display:grid;justify-items:center;gap:2px}
+.arr .cell{min-width:48px;font-size:18px;padding:8px}
+.arr small{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.rec{border:3px solid var(--accent);border-radius:14px;background:var(--surface);padding:8px 14px;font-family:var(--font-mono);font-size:15px;display:grid;gap:2px}
+.empty{color:var(--muted);font-size:15px}
+.tr-out{font-family:var(--font-mono);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;min-height:64px;white-space:pre-wrap}
+.tr-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px;min-height:50px}
+.tr-ctrl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-ctrl .pos{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:14px;margin-bottom:16px}
+.lab-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab label{font-weight:700;font-size:14.5px;min-width:7em}
+.lab input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+.lab .val{font-family:var(--font-mono);font-weight:700;font-size:18px;min-width:2em}
+.lab pre.code{margin:0}
+.screen{font-family:var(--font-mono);font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.lab-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.q-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-head b{font-family:var(--font-head);font-weight:400;font-size:22px;color:var(--accent)}
+.q-type{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.q-type.hard{background:var(--tag-soft);color:var(--tag-fg)}
+.q p{margin-bottom:10px}.q ul{margin:0 0 10px;padding-left:22px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .ans{padding-top:8px}details .ans p{margin-bottom:6px}
+.trap{font-size:14.5px;background:var(--tag-soft);border-radius:10px;padding:8px 14px;margin-top:6px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.err-sym{padding:14px 20px;background:var(--bad-soft);display:grid;gap:4px}
+.err-sym .s1{font-weight:700;color:var(--bad);font-size:17.5px}
+.err-sym .msg{font-family:var(--font-mono);font-size:13px;color:var(--fg);opacity:.85;word-break:break-all}
+.err-body{padding:14px 20px;display:grid;gap:8px}
+.err-body .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.err-body .row b{color:var(--muted);font-size:14.5px;padding-top:2px}
+.err-body .row>span{min-width:0}
+.err-body pre.code{margin:6px 0 0;font-size:14px;padding:10px 14px}
+@media (max-width:480px){.err-body .row{grid-template-columns:1fr;gap:0}}
+.note-small{font-size:14px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.lk .when{font-size:13px;color:var(--accent);font-weight:700}
+.lk .what{font-family:var(--font-head);font-size:19px}
+.lk .why{font-size:14.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.step{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 16px;margin:16px 0}
+.step h3{margin-top:0}
+.step .todo{font-weight:700}
+.think{background:var(--tag-soft);border-radius:10px;padding:10px 14px;margin:10px 0}
+.think>b{display:block;font-size:14px;color:var(--muted)}
+.think ul{margin:4px 0 0;padding-left:20px}
+.sample{white-space:pre-wrap;word-break:break-all;font-size:15px}
+.out{white-space:pre;overflow-x:auto;min-height:4.8em;font-size:15px;line-height:1.5}
+.lab select,.lab input[type=text],.lab input[type=number]{max-width:100%;font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.lab .tr-code{border-radius:10px}
+.lab .tr-line.on{background:rgba(245,198,74,.22)}
+.term{display:inline;padding:0 6px;margin:0 1px;border-radius:6px;border:0;border-bottom:2px dashed var(--accent);background:var(--accent-soft);color:var(--accent);font:inherit;font-weight:700;cursor:pointer;line-height:inherit}
+.term::after{content:" ?";font-size:.8em}
+dialog.pop{width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);border:0;border-radius:16px;padding:0;background:var(--surface);color:var(--fg);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog.pop::backdrop{background:rgba(0,0,0,.45)}
+.pop-in{padding:18px 18px 20px;overflow-wrap:anywhere}
+.pop-in h3{margin:0 0 8px}
+.pop-x{float:right;margin:-4px -4px 0 8px}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.uses a,.uses span{font-size:14px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.dg-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+@media (max-width:620px){.dg-wrap{grid-template-columns:1fr}}
+.dg-side{display:grid;gap:6px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.ucon3{font-family:var(--font-mono);font-size:12.5px;background:#1b1f27;color:#e6e9ef;border-radius:10px;padding:8px 10px;min-height:120px;max-height:240px;overflow:auto;white-space:pre-wrap}
+.ucon3 .dim{color:#9ab}
+#fp-cv{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;touch-action:none;cursor:crosshair}
+.fp-seg{display:inline-flex;gap:4px;flex-wrap:wrap}
+.fp-hero{position:relative;width:min(360px,100%);height:180px;border-radius:12px;background:linear-gradient(#a9c7e8 0 45%,#7a8a6a 45%);overflow:hidden}
+.fp-hero .en{position:absolute;width:22px;height:46px;border-radius:11px;background:#e2574c}
+.fp-hero .aim{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border:2px solid #fff;border-radius:50%}
+.fp-hero .slots{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:4px;font-size:11px;white-space:nowrap}
+.fp-hero .slots>*{background:rgba(0,0,0,.45);color:#fff;padding:2px 7px;border-radius:5px;font-weight:600}
+.fp-hero .slots b{background:#f5c64a;color:#3a2c00}
+.fp-hero .hp{position:absolute;left:8px;top:6px;color:#fff;font-weight:700;font-size:12px;text-shadow:0 1px 2px #000}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="crumb">5개월차 · 1–2주차 · 유니티 실습</div>
+  <h1>FPS 만들기<span class="sub">1/4 · 2/4: 시점, 총 세 자루, 쫓아오는 적</span></h1>
+  <p class="lead">내 눈이 카메라가 되는 1인칭 슈팅 게임이에요. 마우스로 둘러보고, 총알 라이플·레이캐스트 저격총·샷건을 만들고, 벽을 돌아 쫓아오는 적을 붙여요. 단계마다 먼저 생각하고, 막히면 힌트, 그래도 막히면 정답을 열어 보세요.</p>
+</header>
+
+<div class="hero" aria-label="1인칭 화면 가운데 조준점, 앞쪽에 빨간 적 두 명, 아래에 무기 칸 세 개">
+  <div class="fp-hero"><span class="en" style="left:28%;top:34%"></span><span class="en" style="left:64%;top:42%"></span><i class="aim"></i><div class="slots"><b>1 라이플</b><span>2 저격총</span><span>3 샷건</span></div><span class="hp">HP 100</span></div>
+</div>
+
+<nav class="steps" aria-label="학습 단계">
+  <a href="#s1"><b>1</b>무엇을 만들까?</a><a href="#s2"><b>2</b>1단계: 시점과 이동</a><a href="#s3"><b>3</b>2단계: 라이플·저격총</a><a href="#s4"><b>4</b>3단계: 샷건 (2/4)</a><a href="#s5"><b>5</b>4단계: 쫓아오는 적 (2/4)</a><a href="#s6"><b>6</b>미리 해 보기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>더 해 보기</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>무엇을 만들까?</h2>
+  <div class="key">WASD로 걷고 마우스로 둘러보며, 숫자 키 1 · 2 · 3으로 무기를 바꿔 쫓아오는 적을 물리쳐요.</div>
+  <div class="cards">
+    <div class="card"><span class="w">Player (몸) + Main Camera (고개)</span><span class="e">몸은 좌우로 돌고 걸어요. 자식 카메라는 위아래로만 고개를 들어요.</span></div>
+    <div class="card"><span class="w">무기 세 자루</span><span class="e">1 라이플: 진짜 총알이 날아가요. 2 저격총: 레이저(레이)로 바로 맞혀요. 3 샷건: 레이 여러 줄이 퍼져요.</span></div>
+    <div class="card"><span class="w">Enemy</span><span class="e">체력이 있고, NavMesh로 벽을 돌아 쫓아와서 가까이 오면 때려요.</span></div>
+  </div>
+  <div class="uses"><a href="u-3d.html">3D 기초</a><a href="u-mouselook.html">마우스로 화면 돌리기</a><a href="u-raycast.html">레이캐스트</a><a href="u-navmesh.html">NavMesh로 추적</a><a href="u-shooter.html">슈팅 게임 (Hit 함수)</a><a href="c-if.html">switch</a></div>
+  <div class="think"><b>만들기 전에 생각해 보기</b>라이플은 총알 오브젝트를 날리고, 저격총은 레이를 쏴요. 두 방식은 무엇이 다를까요? 멀리 있는 작은 적을 맞히기 쉬운 쪽은?</div>
+  <details><summary>답 보기</summary><div class="ans"><p>총알 오브젝트는 <b>날아가는 시간</b>이 있고 눈에 보여요. 레이는 쏘는 순간 <b>그 자리에서 바로</b> 맞았는지 알아요. 아주 빠른 총알은 오브젝트로 만들면 한 프레임에 적을 건너뛸 수도 있어서, 저격총처럼 빠르고 정확한 총은 레이로 만들어요.</p><p>순서: ① 시점과 이동 → ② 라이플 → ③ 저격총과 무기 바꾸기까지 <b>1/4</b>(1주차). ④ 샷건 → ⑤ 적 체력과 NavMesh 추적까지 <b>2/4</b>(2주차)예요.</p></div></details>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>1단계: 시점과 이동</h2>
+  <div class="step"><h3>1-1. 맵과 몸, 고개</h3>
+    <p class="todo">할 일: Plane 바닥(Scale 3)에 Cube 벽 몇 개를 세우고, Capsule(Player, 태그 Player)을 y = 1에 놓아요. Main Camera는 Player의 <b>자식</b>으로 넣어 눈높이(0, 0.6, 0)에 둬요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>카메라를 몸의 자식으로 넣으면, 몸이 돌 때 카메라는 어떻게 될까요?</li><li>카메라의 Position이 (0, 0.6, 0)이면 세상 좌표일까요, 부모 기준일까요?</li></ul></div>
+    <details><summary>정답 보기</summary><div class="ans"><p>자식은 부모를 따라 같이 돌고 같이 움직여요. 자식의 Inspector Position은 <b>부모 기준(local)</b>이라, 몸 중심에서 0.6 위 = 눈높이예요. 몸에서 Capsule Collider는 그대로 두고, 눈에 거슬리면 Mesh Renderer만 꺼요.</p></div></details>
+  </div>
+  <div class="step"><h3>1-2. 마우스로 둘러보기</h3>
+    <p class="todo">할 일: 마우스를 좌우로 움직이면 몸이 돌고, 위아래로 움직이면 고개(카메라)만 위아래로 움직여요. 고개는 -80 ~ 80도까지만. 마우스 커서는 화면 가운데에 묶어요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>좌우와 위아래를 몸 하나에 다 돌리면 무슨 일이 생겼죠?</li><li>위아래 각도는 왜 변수(pitch)에 따로 모아 둘까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><a href="u-mouselook.html">마우스로 화면 돌리기</a>의 MouseLook 그대로예요. 몸 <code class="i">Rotate(0, mx, 0)</code>, 고개 <code class="i">cam.localEulerAngles = new Vector3(pitch, 0, 0)</code>, <code class="i">Mathf.Clamp(pitch, -80f, 80f)</code>. 보지 말고 먼저 써 본 다음 비교해요.</p></div></details>
+  </div>
+  <div class="step"><h3>1-3. 바라보는 쪽으로 걷기</h3>
+    <p class="todo">할 일: W · S는 앞뒤, A · D는 옆걸음. 몸이 돌아가 있으면 W는 "몸이 보는 앞"으로 가요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>Translate에 (0, 0, 1)을 넣으면 세상의 앞(+Z)으로 갈까요, 내 앞으로 갈까요?</li><li>이 스크립트를 카메라에 붙여서 위를 보며 W를 누르면 어떻게 될까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>Translate는 따로 말하지 않으면 <b>내 기준(local)</b>으로 움직여요. 그래서 몸에 붙이면 W가 늘 몸의 앞이에요. 카메라에 붙이면 고개 기울기까지 따라가서 하늘로 걸어 올라가요. 꼭 <b>몸(Player)</b>에 붙여요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">public class PlayerMove : MonoBehaviour      // Player(몸)에 붙여요
+{
+    public float speed = 5f;
+
+    void Update()
+    {
+        float h = Input.GetAxis("Horizontal");     // A D
+        float v = Input.GetAxis("Vertical");       // W S
+        transform.Translate(new Vector3(h, 0f, v) * speed * Time.deltaTime);
+    }
+}</pre><p>벽을 뚫고 지나가면 Player에 Rigidbody(Freeze Rotation X, Y, Z 체크)를 붙여요. 더 좋은 방법은 Character Controller인데, 이번엔 이걸로 충분해요.</p></div></details>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>2단계: 라이플과 저격총 (1/4)</h2>
+  <div class="step"><h3>2-1. 라이플: 진짜 총알 날리기</h3>
+    <p class="todo">할 일: 왼쪽 버튼을 누르고 있으면 0.1초마다 카메라 앞에서 작은 공(총알)이 카메라가 보는 쪽으로 날아가요. 적에 맞으면 적의 Hit(10)을 부르고 총알은 사라져요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>총알이 나가는 자리와 방향은 몸 기준일까요, 카메라 기준일까요? (위를 보고 쏘면?)</li><li>3D 총알이 땅으로 떨어지지 않게 하려면 Rigidbody의 어느 칸을 끌까요?</li><li>슈팅 게임 총알과 무엇이 같고, 무엇이 달라요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>카메라 기준이에요: 자리 <code class="i">cam.position + cam.forward * 0.6f</code>, 회전 <code class="i">cam.rotation</code>. 총알은 Rigidbody의 <b>Use Gravity</b>를 끄고 <code class="i">linearVelocity = transform.forward * speed</code>. 2D에서 transform.up이었던 자리가 3D에서는 forward예요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">public class Bullet3D : MonoBehaviour
+{
+    public float speed = 40f;
+
+    void Start()
+    {
+        GetComponent&lt;Rigidbody&gt;().linearVelocity = transform.forward * speed;
+        Destroy(gameObject, 3f);
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        Enemy e = collision.gameObject.GetComponent&lt;Enemy&gt;();
+        if (e != null) e.Hit(10);
+        Destroy(gameObject);                        // 벽이든 적이든 닿으면 끝
+    }
+}</pre>
+<pre class="code cs">// Gun (Player에 붙이기)
+public Transform cam;
+public GameObject bulletPrefab;
+float fireTimer = 0f;
+
+void Update()
+{
+    fireTimer += Time.deltaTime;
+    if (Input.GetMouseButton(0) &amp;&amp; fireTimer &gt;= 0.1f)
+    {
+        fireTimer = 0f;
+        Instantiate(bulletPrefab, cam.position + cam.forward * 0.6f, cam.rotation);
+    }
+}</pre><p>Enemy 스크립트의 Hit은 <a href="#s5">4단계</a>에서 만들어요. 먼저 빈 <code class="i">public void Hit(int d) { Debug.Log(d); }</code>로 두고 확인해도 좋아요.</p></div></details>
+  </div>
+  <div class="step"><h3>2-2. 저격총: 레이캐스트로 바로 맞히기</h3>
+    <p class="todo">할 일: 저격총은 클릭 한 번에 레이를 쏴서 맞은 게 적이면 Hit(50). 오른쪽 버튼을 누르고 있으면 확대(줌)돼요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>레이의 시작점과 방향은? 맞은 물체의 Enemy 부품은 어떻게 꺼낼까요?</li><li>아무것도 안 맞았을 때 hit.collider를 쓰면?</li><li>확대는 카메라를 앞으로 옮기는 걸까요, 다른 방법일까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><a href="u-raycast.html">레이캐스트</a>의 Sniper 코드와 같아요. <code class="i">Physics.Raycast(ray, out hit, 100f)</code>가 true일 때만 hit을 써요. 확대는 카메라의 <button type="button" class="term" data-pop="fov">fieldOfView</button>를 줄여요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">public Camera camLens;                  // Main Camera의 Camera 부품 (렌즈)
+
+void Snipe()
+{
+    Ray ray = new Ray(cam.position, cam.forward);
+    RaycastHit hit;
+    if (Physics.Raycast(ray, out hit, 100f))
+    {
+        Enemy e = hit.collider.GetComponent&lt;Enemy&gt;();
+        if (e != null) e.Hit(50);
+    }
+}
+
+void Update()
+{
+    // (앞의 코드)
+    camLens.fieldOfView = Input.GetMouseButton(1) ? 20f : 60f;   // 오른쪽 버튼 = 줌
+}</pre><p><code class="i">조건 ? A : B</code>는 "조건이 참이면 A, 아니면 B"를 한 줄로 쓴 거예요. if-else 4줄과 같아요.</p></div></details>
+  </div>
+  <div class="step"><h3>2-3. 숫자 키로 무기 바꾸기</h3>
+    <p class="todo">할 일: <code class="i">int weapon</code>에 지금 무기 번호를 두고, 1 · 2 키로 바꿔요. 쏘는 코드는 weapon에 따라 갈라져요. 저격총은 1초에 한 번만.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>숫자 키 1은 KeyCode의 무엇일까요?</li><li>무기가 3개, 4개로 늘어도 읽기 쉽게 가르려면 if-else와 C에서 배운 무엇을 쓸까요?</li><li>무기마다 쏘는 간격이 다르면 간격도 무기 번호에 따라 정해야 해요.</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>숫자 키는 <code class="i">KeyCode.Alpha1</code>, <code class="i">Alpha2</code>예요. 가르기는 C의 <a href="c-if.html">switch</a>가 C#에도 똑같이 있어요(break도 꼭).</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">int weapon = 1;
+
+void Update()
+{
+    if (Input.GetKeyDown(KeyCode.Alpha1)) weapon = 1;
+    if (Input.GetKeyDown(KeyCode.Alpha2)) weapon = 2;
+
+    fireTimer += Time.deltaTime;
+    switch (weapon)
+    {
+        case 1:   // 라이플: 누르고 있으면 0.1초마다
+            if (Input.GetMouseButton(0) &amp;&amp; fireTimer &gt;= 0.1f) { fireTimer = 0f; Shoot(); }
+            break;
+        case 2:   // 저격총: 클릭마다, 1초에 한 번
+            if (Input.GetMouseButtonDown(0) &amp;&amp; fireTimer &gt;= 1f) { fireTimer = 0f; Snipe(); }
+            break;
+    }
+    camLens.fieldOfView = (weapon == 2 &amp;&amp; Input.GetMouseButton(1)) ? 20f : 60f;
+}</pre><p>2-1의 Instantiate 줄은 <code class="i">void Shoot()</code> 함수로 옮겨요. 여기까지가 <b>FPS 1/4</b>예요.</p></div></details>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>3단계: 샷건 (2/4)</h2>
+  <div class="step"><h3>3-1. 퍼지는 레이 여러 줄</h3>
+    <p class="todo">할 일: 3번 무기 샷건은 클릭 한 번에 레이 6줄이 조금씩 다른 방향으로 퍼져요. 사거리는 15, 한 줄에 Hit(10). 0.8초에 한 번.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>저격총 레이를 6번 쏘면 6줄이 다 같은 곳으로 가요. 방향을 조금씩 흔들려면?</li><li>"앞으로 가다가 살짝 오른쪽, 살짝 위"를 벡터 더하기로 어떻게 쓸까요?</li><li>가까이서 쏘면 6줄이 다 맞아 60, 멀리서는 몇 줄만 맞아요. 그게 샷건다운 이유예요.</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>방향 = <code class="i">cam.forward + cam.right * 랜덤 + cam.up * 랜덤</code>. 랜덤은 <code class="i">Random.Range(-0.08f, 0.08f)</code>처럼 작게. <button type="button" class="term" data-pop="spread">cam.right · cam.up으로 퍼뜨리기</button>를 눌러 보세요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">void Shotgun()
+{
+    for (int i = 0; i &lt; 6; i++)
+    {
+        Vector3 dir = cam.forward
+                    + cam.right * Random.Range(-0.08f, 0.08f)
+                    + cam.up * Random.Range(-0.08f, 0.08f);
+
+        RaycastHit hit;
+        if (Physics.Raycast(cam.position, dir, out hit, 15f))
+        {
+            Enemy e = hit.collider.GetComponent&lt;Enemy&gt;();
+            if (e != null) e.Hit(10);
+        }
+        Debug.DrawRay(cam.position, dir * 15f, Color.yellow, 0.5f);   // Scene 창에서 퍼짐 확인
+    }
+}
+
+// switch에 추가
+case 3:
+    if (Input.GetMouseButtonDown(0) &amp;&amp; fireTimer &gt;= 0.8f) { fireTimer = 0f; Shotgun(); }
+    break;</pre><p><code class="i">Physics.Raycast(시작, 방향, out hit, 거리)</code>처럼 Ray를 안 만들고 바로 넣어도 돼요. Alpha3 키도 추가해요.</p></div></details>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>4단계: 체력이 있고 쫓아오는 적 (2/4)</h2>
+  <div class="step"><h3>4-1. 적 체력</h3>
+    <p class="todo">할 일: 빨간 Capsule(Enemy)에 hp 100을 주고, Hit(d)를 받으면 깎이다가 0 이하면 없어지게 해요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li><a href="u-shooter.html#s3">슈팅 게임</a>의 Enemy.Hit과 무엇이 다를까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>거의 같아요. hp만 100으로. 직접 써 보세요. 저격총 2발, 라이플 10발, 샷건은 가까이서 2발이면 쓰러져요.</p></div></details>
+  </div>
+  <div class="step"><h3>4-2. NavMesh로 벽을 돌아 쫓아오기</h3>
+    <p class="todo">할 일: 바닥에 NavMesh를 굽고(Bake), 적에 NavMeshAgent를 붙여 플레이어를 계속 쫓아오게 해요. 플레이어는 태그로 찾아요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>적이 프리팹이면 Inspector에서 Player를 끌어다 넣을 수 없어요. 무엇으로 찾을까요?</li><li>SetDestination은 Start와 Update 중 어디에서? 왜요?</li><li>벽을 옮긴 뒤에는 무엇을 다시 해야 할까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><a href="u-navmesh.html">NavMesh로 추적</a>의 EnemyChase예요. 찾기는 <code class="i">GameObject.FindWithTag("Player").transform</code>. 플레이어는 계속 움직이니 SetDestination은 Update에서. 벽을 옮기면 Bake를 다시.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">using UnityEngine;
+using UnityEngine.AI;
+
+public class Enemy : MonoBehaviour
+{
+    public int hp = 100;
+    NavMeshAgent agent;
+    Transform target;
+
+    void Start()
+    {
+        agent = GetComponent&lt;NavMeshAgent&gt;();
+        target = GameObject.FindWithTag("Player").transform;
+    }
+
+    void Update()
+    {
+        agent.SetDestination(target.position);
+    }
+
+    public void Hit(int d)
+    {
+        hp -= d;
+        if (hp &lt;= 0) Destroy(gameObject);
+    }
+}</pre></div></details>
+  </div>
+  <div class="step"><h3>4-3. 가까이 오면 때리기</h3>
+    <p class="todo">할 일: 적이 플레이어와 1.5보다 가까우면 1초마다 플레이어 hp를 10 깎아요. 플레이어 hp는 화면에 보여 주고, 0이 되면 게임 오버.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>두 위치 사이 거리를 구하는 함수는?</li><li>"1초마다"는 지금까지 여러 번 만든 타이머예요. 누구에게 둘까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><code class="i">Vector3.Distance(transform.position, target.position)</code>. 타이머는 적마다 따로 있어야 하니 Enemy에 둬요. 플레이어 쪽에는 <code class="i">public void Damage(int d)</code>를 만들어 hp와 UI를 맡겨요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">// Enemy에 추가
+float attackTimer = 0f;
+
+void Update()
+{
+    agent.SetDestination(target.position);
+
+    attackTimer += Time.deltaTime;
+    if (Vector3.Distance(transform.position, target.position) &lt; 1.5f &amp;&amp; attackTimer &gt;= 1f)
+    {
+        attackTimer = 0f;
+        target.GetComponent&lt;PlayerHp&gt;().Damage(10);
+    }
+}</pre>
+<pre class="code cs">using TMPro;
+
+public class PlayerHp : MonoBehaviour      // Player(몸)에 붙여요
+{
+    public int hp = 100;
+    public TMP_Text hpText;
+
+    void Start() { hpText.text = "HP " + hp; }
+
+    public void Damage(int d)
+    {
+        hp -= d;
+        hpText.text = "HP " + hp;
+        if (hp &lt;= 0) Debug.Log("게임 오버");   // 패널과 다시 하기는 씬 전환에서 배운 대로
+    }
+}</pre><p>적이 계속 나오게 하려면 <a href="u-dodge.html">피하기 게임</a>의 Spawner처럼 맵 구석 몇 군데에서 찍어 내요. 여기까지가 <b>FPS 2/4</b>예요.</p></div></details>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>미리 해 보기</h2>
+  <p>위에서 내려다본 맵이에요. 가운데가 나(파랑)고, 마우스(손가락)를 대는 쪽을 봐요. 누르면 쏴요. 무기를 바꿔 가며 쏴 보고, NavMesh를 끄고 켜서 적이 벽에서 어떻게 움직이는지 보세요.</p>
+  <div class="lab">
+    <div class="lab-row"><span class="fp-seg" role="group" aria-label="무기"><button type="button" data-w="1" aria-pressed="true">1 라이플</button><button type="button" data-w="2" aria-pressed="false">2 저격총</button><button type="button" data-w="3" aria-pressed="false">3 샷건</button></span><label for="fp-nav" style="min-width:0"><input type="checkbox" id="fp-nav" checked> NavMesh로 추적</label></div>
+    <div class="dg-wrap"><canvas id="fp-cv" width="480" height="360" aria-label="FPS 맵을 위에서 본 화면"></canvas>
+      <div class="dg-side"><div class="lbl">Console</div><div class="ucon3" id="fp-con"></div></div></div>
+    <div class="lab-row"><button type="button" class="primary" id="fp-play">▶ Play</button><span class="val" id="fp-info" style="font-size:14px"></span></div>
+    <div class="lab-note" id="fp-note" aria-live="polite">Play를 누르고 화면을 눌러 쏴 보세요.</div>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>이럴 땐?</h2>
+  <div class="err"><div class="err-sym"><span class="s1">W를 누르면 하늘로 걸어 올라가요</span><span class="msg">위를 보며 걸으면 날아요</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>PlayerMove를 <b>카메라</b>에 붙였거나, 몸 하나에 위아래 회전까지 줬어요. 앞이 하늘을 향해요.</span></div>
+      <div class="row"><b>어떻게?</b><span>이동과 좌우 회전은 몸, 위아래는 자식 카메라만. PlayerMove는 몸에 붙여요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">총알이 툭 떨어지거나 안 보여요</span><span class="msg">에러 없음</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>① 총알 Rigidbody의 Use Gravity가 켜짐 ② 카메라 안(몸 안)에서 만들어져서 내 콜라이더에 닿자마자 Destroy</span></div>
+      <div class="row"><b>어떻게?</b><span>Use Gravity를 끄고, 만드는 자리를 <code class="i">cam.forward * 0.6f</code>만큼 앞으로 띄워요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">허공을 쏘면 에러</span><span class="msg">NullReferenceException (hit.collider)</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Raycast가 false인데도 hit을 썼어요.</span></div>
+      <div class="row"><b>어떻게?</b><span><code class="i">if (Physics.Raycast(…))</code> 안에서만 hit을 써요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">저격총이 적을 맞혔는데 hp가 그대로예요</span><span class="msg">Console: Wall에 맞음</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>레이는 <b>처음 닿은 것</b>에서 멈춰요. 적 앞의 벽, 또는 내 몸 콜라이더에 먼저 맞았어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Debug.DrawRay로 확인해요. 내 몸에 맞는다면 Player를 Ignore Raycast 레이어로 바꾸거나 LayerMask를 써요(<a href="u-raycast.html">레이캐스트</a>).</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">적이 가만히 서 있어요</span><span class="msg">SetDestination 줄에서 에러</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>NavMesh를 Bake하지 않았거나, 적이 파란 영역 밖(공중)에 있어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>바닥의 NavMesh Surface에서 Bake. 적을 바닥 위 파란 곳에 놓아요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">적 하나가 맞으면 다른 적도 같이 죽어요</span><span class="msg">static int hp</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>hp를 static으로 만들어서 모든 적이 체력 하나를 같이 써요.</span></div>
+      <div class="row"><b>어떻게?</b><span>static을 빼요. 적마다 자기 hp가 있어야 해요.</span></div></div></div>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>더 해 보기</h2>
+  <div class="q"><div class="q-head"><b>도전 1</b><span class="q-type">코루틴</span></div><p>라이플에 탄창(30발)과 R 키 재장전(2초)을 붙여 보세요. 재장전 중엔 못 쏴요.</p>
+    <details><summary>힌트</summary><div class="ans"><p><code class="i">int ammo</code>, <code class="i">bool reloading</code>. R을 누르면 <code class="i">StartCoroutine(Reload())</code>, 안에서 reloading = true → <code class="i">yield return new WaitForSeconds(2f);</code> → ammo = 30, reloading = false(<a href="u-timer.html">시간 다루기</a>).</p></div></details></div>
+  <div class="q"><div class="q-head"><b>도전 2</b><span class="q-type">레이캐스트</span></div><p>맞은 자리에 작은 불꽃 이펙트를 남겨 보세요.</p>
+    <details><summary>힌트</summary><div class="ans"><p><code class="i">Instantiate(fx, hit.point, Quaternion.LookRotation(hit.normal))</code>, 그리고 <code class="i">Destroy(그것, 1f)</code>. hit.point는 맞은 자리, hit.normal은 맞은 면이 바라보는 쪽이에요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>도전 3</b><span class="q-type hard">콜라이더</span></div><p>머리를 맞히면 데미지 2배(헤드샷)를 만들어 보세요.</p>
+    <details><summary>힌트</summary><div class="ans"><p>적의 자식으로 작은 Sphere(태그 Head)를 머리에 놓아요. 레이가 맞은 <code class="i">hit.collider.CompareTag("Head")</code>면 Enemy는 <code class="i">hit.collider.GetComponentInParent&lt;Enemy&gt;()</code>로 부모에서 찾아 Hit(d * 2).</p></div></details></div>
+  <div class="links">
+    <div class="lk"><span class="when">6개월차</span><span class="what">멀티플레이</span><span class="why">이 FPS를 친구와 같은 방에서 하려면 Photon이 필요해요</span></div>
+    <div class="lk"><span class="when">4개월차</span><span class="what">Roll a Ball 만들기</span><span class="why">3D 물리와 Rigidbody를 처음 써 본 곳이에요</span></div>
+    <div class="lk"><span class="when">3개월차</span><span class="what">슈팅 게임 만들기</span><span class="why">Hit 함수, 체력, 점수 UI를 2D로 먼저 만들어 봤어요</span></div>
+  </div>
+</section>
+<dialog class="pop" id="pop-fov" aria-labelledby="pop-fov-t"><div class="pop-in">
+  <button type="button" class="pop-x" data-close>닫기 ✕</button>
+  <h3 id="pop-fov-t">fieldOfView(시야각)가 뭐예요?</h3>
+  <p>카메라가 <b>위아래로 얼마나 넓게 보는지</b>를 나타내는 각도예요(기본 60). 줄이면 좁은 곳을 화면 가득 보니까 <b>확대</b>, 늘리면 넓게 보니까 <b>축소</b>돼요. 카메라를 옮기는 게 아니라 렌즈를 바꾸는 거예요.</p>
+  <div class="lab-row"><label for="fv-a" style="min-width:0">fieldOfView</label><input type="range" id="fv-a" min="10" max="90" step="5" value="60" style="max-width:200px"><span class="val" id="fv-av"></span></div>
+  <svg id="fv-svg" viewBox="0 0 300 140" width="100%" height="140" aria-hidden="true"></svg>
+  <p class="note-small">저격총 줌은 20 정도, 보통은 60이에요. 너무 크게(90 이상) 하면 화면 가장자리가 늘어나 보여요.</p>
+</div></dialog>
+<dialog class="pop" id="pop-spread" aria-labelledby="pop-spread-t"><div class="pop-in">
+  <button type="button" class="pop-x" data-close>닫기 ✕</button>
+  <h3 id="pop-spread-t">cam.right · cam.up으로 퍼뜨리기</h3>
+  <p>카메라에는 세 방향 화살표가 있어요. <b>forward</b>(보는 앞), <b>right</b>(내 오른쪽), <b>up</b>(내 위). 앞 화살표에 오른쪽·위 화살표를 <b>조금씩</b> 더하면 앞에서 살짝 비껴간 방향이 돼요.</p>
+  <div class="lab-row"><label for="sp-a" style="min-width:0">퍼짐 ±</label><input type="range" id="sp-a" min="0" max="0.3" step="0.02" value="0.08" style="max-width:200px"><span class="val" id="sp-av"></span><button type="button" id="sp-go">한 발 쏘기</button></div>
+  <svg id="sp-svg" viewBox="-110 -80 220 160" width="100%" height="170" aria-hidden="true"></svg>
+  <p class="note-small">화면 정면에서 본 탄착점이에요. 가운데 십자가 forward, 점들이 6줄의 도착점. 퍼짐을 키우면 넓게, 0이면 한 점에 모여요. 멀수록 점 사이도 넓어져요.</p>
+</div></dialog>
+<footer>유니티 기초 학습 자료 · FPS 만들기 · 이전: NavMesh로 추적 · 다음: 멀티플레이와 Photon 기초</footer>
+
+</div>
+<script>
+window.addEventListener('DOMContentLoaded',function(){
+  const $=id=>document.getElementById(id);
+  const hl=(s,cs)=>window.hlC?window.hlC(s,cs):s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  document.querySelectorAll('[data-pop]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById('pop-'+b.dataset.pop);if(!d)return;if(d.showModal)d.showModal();else d.setAttribute('open','');}));
+  document.querySelectorAll('dialog.pop').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close?d.close():d.removeAttribute('open');d.addEventListener('click',e=>{if(e.target===d)d.close();});});
+  /* fov 창 */
+  function fv(){const a=+$('fv-a').value;$('fv-av').textContent=a;const h=Math.tan(a/2*Math.PI/180)*120,tgt=Math.min(1,22/h);
+    $('fv-svg').innerHTML='<polygon points="20,70 260,'+(70-h)+' 260,'+(70+h)+'" fill="rgba(45,99,166,.15)" stroke="#2d63a6"/><circle cx="20" cy="70" r="6" fill="#2d63a6"/><rect x="246" y="58" width="14" height="24" rx="4" fill="#e2574c"/><text x="150" y="134" text-anchor="middle" font-size="12" fill="currentColor">적이 화면 높이의 '+Math.round(tgt*100)+'%를 차지해요</text>';}
+  $('fv-a').oninput=fv;fv();
+  /* 퍼짐 창 */
+  let spDots=[];
+  function sp(){const a=+$('sp-a').value;$('sp-av').textContent=a.toFixed(2);const S=300;
+    $('sp-svg').innerHTML='<rect x="-110" y="-80" width="220" height="160" fill="rgba(122,138,106,.2)"/><line x1="-10" y1="0" x2="10" y2="0" stroke="#2d63a6" stroke-width="2"/><line x1="0" y1="-10" x2="0" y2="10" stroke="#2d63a6" stroke-width="2"/><rect x="'+(-a*S)+'" y="'+(-a*S)+'" width="'+(a*S*2)+'" height="'+(a*S*2)+'" fill="none" stroke="#9ab" stroke-dasharray="3 3"/>'+spDots.map(([x,y])=>'<circle cx="'+x*S+'" cy="'+(-y*S)+'" r="4" fill="#e2574c"/>').join('');}
+  $('sp-a').oninput=()=>{spDots=[];sp();};$('sp-go').onclick=()=>{const a=+$('sp-a').value;spDots=[...Array(6)].map(()=>[(Math.random()*2-1)*a,(Math.random()*2-1)*a]);sp();};sp();
+
+  /* 미리 해 보기 */
+  const cv=$('fp-cv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,U=20,sx=x=>W/2+x*U,sy=y=>H/2-y*U;
+  const WALL={x:6,y:0,hw:.5,hh:4.5},XM=W/2/U,YM=H/2/U;
+  let G=null,raf=0,last=0,aim=0,down=false,logs=[],weapon=1,fx=[];
+  function log(t){logs.push(t);if(logs.length>9)logs.shift();$('fp-con').textContent=logs.join('\n');$('fp-con').scrollTop=1e6;}
+  const inWall=(x,y,m)=>Math.abs(x-WALL.x)<WALL.hw+m&&Math.abs(y-WALL.y)<WALL.hh+m;
+  function blocked(x1,y1,x2,y2){const d=Math.hypot(x2-x1,y2-y1),n=Math.ceil(d/.2);for(let i=1;i<n;i++){const t=i/n;if(inWall(x1+(x2-x1)*t,y1+(y2-y1)*t,.3))return true;}return false;}
+  function start(){G={hp:100,t:0,ft:9,st:1.5,es:[],bs:[],kills:0,over:false};logs=[];$('fp-con').innerHTML='<span class="dim">Console 창이 비어 있어요</span>';$('fp-play').textContent='■ Stop';last=performance.now();raf=requestAnimationFrame(tick);}
+  function stop(){cancelAnimationFrame(raf);G=null;$('fp-play').textContent='▶ Play';draw();$('fp-info').textContent='';}
+  function hitEnemy(e,d,how){e.hp-=d;if(e.hp<=0){e.dead=true;G.kills++;log(how+' → Hit('+d+') → hp 0, Destroy');}else log(how+' → Hit('+d+') → hp '+e.hp);}
+  function ray(ang,range,dmg,how){const dx=Math.cos(ang),dy=Math.sin(ang);let x=0,y=0,end=range;
+    for(let s=.1;s<=range;s+=.1){x=dx*s;y=dy*s;if(inWall(x,y,0)){end=s;if(how==='저격총')log('Raycast → Wall에 맞음 (적 앞의 벽)');break;}
+      const e=G.es.find(e=>!e.dead&&Math.hypot(e.x-x,e.y-y)<.5);if(e){end=s;hitEnemy(e,dmg,how+' Raycast');break;}}
+    fx.push({x2:dx*end,y2:dy*end,t:.2,c:how==='저격총'?'#ff5a5a':'#ffd24a'});
+    if(how==='저격총'&&end>=range)log('Raycast → 아무것도 안 맞음 (false)');}
+  function fire(){
+    if(weapon===1){if(G.ft<.1)return;G.ft=0;G.bs.push({x:Math.cos(aim)*.6,y:Math.sin(aim)*.6,vx:Math.cos(aim)*18,vy:Math.sin(aim)*18,life:3});}
+    else if(weapon===2){if(G.ft<1)return;G.ft=0;ray(aim,30,50,'저격총');}
+    else{if(G.ft<.8)return;G.ft=0;for(let i=0;i<6;i++)ray(aim+(Math.random()*2-1)*.12,15,10,'샷건');}
+  }
+  function tick(now){
+    const dt=Math.min(.05,(now-last)/1000);last=now;const g=G;
+    if(!g.over){g.t+=dt;g.ft+=dt;if(down)fire();
+      g.st+=dt;if(g.st>=2.5&&g.es.filter(e=>!e.dead).length<6){g.st=0;const side=Math.floor(Math.random()*4),r=Math.random()*2-1;
+        const p=side===0?[XM-.5,r*(YM-1)]:side===1?[-(XM-.5),r*(YM-1)]:side===2?[r*(XM-1),YM-.5]:[r*(XM-1),-(YM-.5)];
+        if(!inWall(p[0],p[1],.6))g.es.push({x:p[0],y:p[1],hp:100,at:0});}
+      for(const e of g.es){if(e.dead)continue;let tx=0,ty=0;
+        if($('fp-nav').checked&&blocked(e.x,e.y,0,0)){const cs=[[1,1],[1,-1],[-1,1],[-1,-1]].map(([a,b])=>[WALL.x+a*(WALL.hw+.9),WALL.y+b*(WALL.hh+.9)]);
+          let best=null,bd=1e9;for(const c of cs){if(blocked(e.x,e.y,c[0],c[1]))continue;const d=Math.hypot(c[0]-e.x,c[1]-e.y)+Math.hypot(c[0],c[1]);if(d<bd){bd=d;best=c;}}if(best){tx=best[0];ty=best[1];}}
+        const d=Math.hypot(tx-e.x,ty-e.y);if(Math.hypot(e.x,e.y)>1.3&&d>.05){let nx=e.x+(tx-e.x)/d*1.4*dt,ny=e.y+(ty-e.y)/d*1.4*dt;
+          if(inWall(nx,ny,.5)){if(!inWall(nx,e.y,.5))ny=e.y;else if(!inWall(e.x,ny,.5))nx=e.x;else{nx=e.x;ny=e.y;}}e.x=nx;e.y=ny;}
+        e.at+=dt;if(Math.hypot(e.x,e.y)<1.5&&e.at>=1){e.at=0;g.hp-=10;log('적 공격 → Damage(10) → HP '+g.hp);if(g.hp<=0){g.over=true;log('게임 오버');$('fp-note').textContent='게임 오버. 쓰러뜨린 적 '+g.kills+'명.';}}}
+      for(const b of g.bs){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;if(inWall(b.x,b.y,0))b.dead=true;
+        const e=g.es.find(e=>!e.dead&&Math.hypot(e.x-b.x,e.y-b.y)<.55);if(e&&!b.dead){b.dead=true;hitEnemy(e,10,'총알 OnCollisionEnter');}}
+      g.bs=g.bs.filter(b=>!b.dead&&b.life>0&&Math.abs(b.x)<XM&&Math.abs(b.y)<YM);g.es=g.es.filter(e=>!e.dead);
+      if(!$('fp-nav').checked&&g.es.some(e=>blocked(e.x,e.y,0,0)&&inWall(e.x+(e.x<WALL.x?.7:-.7),e.y,.2)))$('fp-note').textContent='NavMesh 없이 곧장 오는 적은 벽에 막혀 비비적거려요.';
+    }
+    fx.forEach(f=>f.t-=dt);fx=fx.filter(f=>f.t>0);
+    draw();$('fp-info').textContent='HP '+Math.max(0,g.hp)+' · 쓰러뜨림 '+g.kills;
+    raf=requestAnimationFrame(tick);
+  }
+  function draw(){
+    ctx.fillStyle='#6f7d5e';ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(255,255,255,.07)';for(let x=0;x<W;x+=U){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=0;y<H;y+=U){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    ctx.fillStyle='#4a4f57';ctx.fillRect(sx(WALL.x-WALL.hw),sy(WALL.y+WALL.hh),WALL.hw*2*U,WALL.hh*2*U);
+    if(!G){ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText('▶ Play를 눌러요',W/2,H/2-30);ctx.textAlign='left';}
+    const g=G||{es:[],bs:[],hp:100};
+    for(const f of fx){ctx.strokeStyle=f.c;ctx.globalAlpha=Math.min(1,f.t*5);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx(0),sy(0));ctx.lineTo(sx(f.x2),sy(f.y2));ctx.stroke();ctx.globalAlpha=1;}
+    for(const b of g.bs){ctx.beginPath();ctx.arc(sx(b.x),sy(b.y),3,0,7);ctx.fillStyle='#ffd24a';ctx.fill();}
+    for(const e of g.es){ctx.beginPath();ctx.arc(sx(e.x),sy(e.y),.5*U,0,7);ctx.fillStyle='#e2574c';ctx.fill();ctx.fillStyle='#000';ctx.fillRect(sx(e.x)-10,sy(e.y)-17,20,4);ctx.fillStyle='#7be0a0';ctx.fillRect(sx(e.x)-10,sy(e.y)-17,20*e.hp/100,4);}
+    ctx.save();ctx.translate(sx(0),sy(0));ctx.rotate(-aim);ctx.fillStyle='rgba(111,195,255,.18)';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,90,-.5,.5);ctx.fill();
+    ctx.fillStyle='#2d63a6';ctx.beginPath();ctx.arc(0,0,.5*U,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(6,-2,10,4);ctx.restore();
+    if(G&&G.over){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,H/2-24,W,48);ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText('게임 오버',W/2,H/2+7);ctx.textAlign='left';}
+  }
+  function aimAt(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;aim=Math.atan2(-(y-H/2),x-W/2);if(!G)draw();}
+  cv.addEventListener('pointermove',aimAt);
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();aimAt(e);down=true;});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>down=false));
+  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{weapon=+b.dataset.w;document.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('fp-note').textContent=weapon===1?'라이플: 누르고 있으면 총알이 날아가요. 날아가는 데 시간이 걸려요.':weapon===2?'저격총: 누르는 순간 레이가 바로 맞혀요. 1초에 한 번, 한 발 50.':'샷건: 레이 6줄이 퍼져요. 가까울수록 많이 맞아요.';});
+  $('fp-play').onclick=()=>{if(G)stop();else start();};
+  draw();
+
+});
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const RX=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|NULL|typedef|new|delete|nullptr)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  const CSK=/^(public|private|protected|class|using|static|string|bool|true|false|foreach|in|var|null|this|override|ref|out|base|namespace)$/;
+  const CK=/^(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|new|delete|typedef)$/;
+  const RXC=/(\/\/[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  function hlCs(src){let out='',last=0;src.replace(RXC,(m,c,s,p,w,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;const kw=w&&(CSK.test(w)||CK.test(w));out+=(w&&!kw)?esc(m):'<span class="'+(c?'c':s?'s':(p||kw)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  function hl(src,cs){if(cs)return hlCs(src);let out='',last=0;src.replace(RX,(m,c,s,p,k,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;out+='<span class="'+(c?'c':s?'s':(p||k)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  window.hlC=hl;
+  document.querySelectorAll('pre.code').forEach(p=>{p.innerHTML=hl(p.textContent,p.classList.contains('cs'))});
+  function build(root,T){
+  if(!T||!root) return;
+  root.className='tracer';
+  root.innerHTML='<div class="tr-body"><div class="tr-code"></div><div class="tr-state"><div><div class="lbl">'+(T.memLabel||'지금 있는 변수')+'</div><div class="tr-mem"></div></div><div><div class="lbl">'+(T.outLabel||'화면에 나온 글자')+'</div><div class="tr-out"></div></div><div class="tr-note" aria-live="polite"></div></div></div><div class="tr-ctrl"><button type="button" data-a="reset">처음으로</button><button type="button" data-a="prev">한 줄 뒤로</button><button type="button" data-a="next" class="primary">다음 줄 실행</button><span class="pos"></span></div>';
+  const q=s=>root.querySelector(s);
+  q('.tr-code').innerHTML=T.code.map((l,i)=>'<div class="tr-line"><span class="ln">'+(i+1)+'</span><span>'+(hl(l,T.cs)||' ')+'</span></div>').join('');
+  const lines=[...root.querySelectorAll('.tr-line')];
+  let step=0;
+  function stateAt(n){const mem={};let out='';for(let i=0;i<n;i++){const s=T.steps[i];if(s.mem)for(const k in s.mem){if(s.mem[k]===null)delete mem[k];else mem[k]=s.mem[k];}if(s.out)out+=s.out;}return{mem,out};}
+  function show(v){
+    if(Array.isArray(v))return '<div class="arr">'+v.map((x,i)=>'<div class="ac"><span class="cell">'+esc(x)+'</span><small>['+i+']</small></div>').join('')+'</div>';
+    if(v&&typeof v==='object'&&v.f)return '<div class="rec">'+Object.keys(v.f).map(k=>'<span>'+esc(k)+' : <b>'+esc(v.f[k])+'</b></span>').join('')+'</div>'+(v.a?'<small>'+esc(v.a)+'</small>':'');
+    if(v&&typeof v==='object')return '<span class="cell">'+esc(v.v)+'</span><small>'+esc(v.a)+'</small>';
+    return '<span class="cell">'+esc(v)+'</span>';
+  }
+  function render(){
+    const cur=stateAt(step),prev=stateAt(Math.max(0,step-1));
+    lines.forEach((el,i)=>el.classList.toggle('on',step>0&&T.steps[step-1].ln===i));
+    const keys=Object.keys(cur.mem);
+    q('.tr-mem').innerHTML=keys.length?keys.map(k=>'<div class="named'+(step>0&&JSON.stringify(cur.mem[k])!==JSON.stringify(prev.mem[k])?' changed':'')+'"><span class="nametag">'+esc(k)+'</span>'+show(cur.mem[k])+'</div>').join(''):'<span class="empty">아직 만든 변수가 없어요</span>';
+    q('.tr-out').textContent=cur.out;
+    q('.tr-note').textContent=step===0?'"다음 줄 실행"을 눌러 시작해요.':T.steps[step-1].note;
+    q('.pos').textContent=step+' / '+T.steps.length;
+    q('[data-a=prev]').disabled=q('[data-a=reset]').disabled=step===0;
+    q('[data-a=next]').disabled=step===T.steps.length;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='next'&&step<T.steps.length)step++;else if(a==='prev'&&step>0)step--;else if(a==='reset')step=0;else return;render();});
+  render();
+  }
+  build(document.getElementById('tracer'),window.TRACE);
+  document.querySelectorAll('[data-trace]').forEach(el=>build(el,(window.TRACES||{})[el.dataset.trace]));
+})();
+</script>
+
+</body>
+</html>

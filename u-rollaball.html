@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}code,pre,kbd,.tr-code,.screen{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<title>유니티 기초 · Roll a Ball 만들기</title>
+
+</head>
+<body>
+<a href="./" style="display:inline-block;margin:14px 16px 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft,#e3edf9);color:var(--accent,#2d63a6);font:600 14px/1.4 'IBM Plex Sans KR','Malgun Gothic',sans-serif;text-decoration:none">← 전체 목차</a>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: C 기초 학습 자료 공통 틀. 한 칼럼, 강의 8단계 섹션, 이름표 상자 그림 */
+:root{--bg:#f3f6fa;--surface:#ffffff;--fg:#1d2533;--muted:#5c6779;--line:#dde3ec;--accent:#2d63a6;--accent-soft:#e3edf9;--tag:#f5c64a;--tag-fg:#3a2c00;--tag-soft:#fdf4d9;--code-bg:#1d2430;--code-fg:#e3e8ef;--code-dim:#8793a3;--code-kw:#8cc2f0;--code-num:#f2b77a;--code-str:#9fd6a8;--ok:#1d7357;--ok-soft:#e1f3ea;--bad:#b23b3b;--bad-soft:#fae5e5;--font-head:"Jua","IBM Plex Sans KR","Malgun Gothic",sans-serif;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:14px;margin-bottom:24px}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.2;text-wrap:balance}
+h1 .sub{display:block;font-size:.5em;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:60ch;font-size:17.5px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:6px 0 30px}
+.hero .eq{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:26px;font-weight:700;padding:8px 18px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.chip.y{background:var(--tag);color:var(--tag-fg)}
+.named{display:grid;justify-items:center;gap:6px}
+.nametag{font-family:var(--font-head);font-size:19px;background:var(--tag);color:var(--tag-fg);padding:2px 16px;border-radius:8px;transform:rotate(-3deg)}
+.cell{font-family:var(--font-mono);font-size:24px;font-weight:700;min-width:80px;text-align:center;padding:10px 14px;border:3px solid var(--accent);border-radius:14px;background:var(--surface)}
+.named small{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
+nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+nav.steps a{font-size:14.5px;text-decoration:none;color:var(--fg);padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.steps a b{color:var(--accent);margin-right:5px}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--accent);outline:none}
+section{margin-bottom:52px;scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:400;font-size:28px;margin:0 0 16px;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:20px;flex-shrink:0}
+h3{font-family:var(--font-head);font-weight:400;font-size:21px;margin:26px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.key{background:var(--tag-soft);border-radius:14px;padding:16px 20px;margin:0 0 18px;font-size:20px;font-weight:700;line-height:1.5}
+.key small{display:block;font-weight:400;font-size:15.5px;color:var(--muted);margin-top:6px}
+code.i{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.story>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.story .who{font-weight:700;margin-bottom:4px}.story .bad{color:var(--bad)}.story .good{color:var(--ok)}
+.story .res{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.story{grid-template-columns:1fr}}
+pre.code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:15px;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:0 0 16px}
+.c{color:var(--code-dim)}.k{color:var(--code-kw)}.nm{color:var(--code-num)}.s{color:var(--code-str)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0 18px}
+.part{display:grid;justify-items:center;gap:6px}
+.part code{font-family:var(--font-mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--surface);border:2px solid var(--line)}
+.part span{font-size:13.5px;color:var(--muted);font-weight:600}
+.part.p-a code{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.part.p-b code{background:var(--tag);border-color:var(--tag);color:var(--tag-fg)}
+.part.p-c code{color:var(--code-num);border-color:var(--code-num)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;display:grid;gap:12px}
+.way.main{border:2px solid var(--accent)}
+.way-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.way-head h3{margin:0}
+.badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--surface)}
+.way pre.code,.way p,.way .tablewrap{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .t{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent)}
+.card .w{font-weight:700}.card .e{font-size:15px;color:var(--muted)}
+.card pre{margin:4px 0 0;font-family:var(--font-mono);font-size:14px;background:var(--bg);padding:7px 11px;border-radius:8px;overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+td.m{font-family:var(--font-mono)}
+.secret{background:var(--surface);border:2px dashed var(--tag);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.secret h3{margin:0 0 8px}.secret pre.code{margin:8px 0}
+.tracer{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:620px){.tr-body{grid-template-columns:1fr}}
+.tr-code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:14.5px;padding:14px 0;overflow-x:auto;min-width:0}
+.tr-line{padding:3px 16px;white-space:pre;display:flex;gap:12px;border-left:4px solid transparent}
+.tr-line .ln{color:var(--code-dim);width:1.4em;text-align:right;flex-shrink:0}
+.tr-line.on{background:rgba(140,194,240,.18);border-left-color:var(--tag)}
+.tr-state{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.tr-mem{display:flex;gap:16px;flex-wrap:wrap;min-height:100px;align-items:flex-end}
+.tr-mem .cell{font-size:20px;min-width:64px}
+.tr-mem .named.changed>.cell,.tr-mem .named.changed .rec,.tr-mem .named.changed .arr{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.arr{display:flex;gap:4px;flex-wrap:wrap}.arr .ac{display:grid;justify-items:center;gap:2px}
+.arr .cell{min-width:48px;font-size:18px;padding:8px}
+.arr small{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.rec{border:3px solid var(--accent);border-radius:14px;background:var(--surface);padding:8px 14px;font-family:var(--font-mono);font-size:15px;display:grid;gap:2px}
+.empty{color:var(--muted);font-size:15px}
+.tr-out{font-family:var(--font-mono);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;min-height:64px;white-space:pre-wrap}
+.tr-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px;min-height:50px}
+.tr-ctrl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-ctrl .pos{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:14px;margin-bottom:16px}
+.lab-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab label{font-weight:700;font-size:14.5px;min-width:7em}
+.lab input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+.lab .val{font-family:var(--font-mono);font-weight:700;font-size:18px;min-width:2em}
+.lab pre.code{margin:0}
+.screen{font-family:var(--font-mono);font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.lab-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.q-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-head b{font-family:var(--font-head);font-weight:400;font-size:22px;color:var(--accent)}
+.q-type{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.q-type.hard{background:var(--tag-soft);color:var(--tag-fg)}
+.q p{margin-bottom:10px}.q ul{margin:0 0 10px;padding-left:22px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .ans{padding-top:8px}details .ans p{margin-bottom:6px}
+.trap{font-size:14.5px;background:var(--tag-soft);border-radius:10px;padding:8px 14px;margin-top:6px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.err-sym{padding:14px 20px;background:var(--bad-soft);display:grid;gap:4px}
+.err-sym .s1{font-weight:700;color:var(--bad);font-size:17.5px}
+.err-sym .msg{font-family:var(--font-mono);font-size:13px;color:var(--fg);opacity:.85;word-break:break-all}
+.err-body{padding:14px 20px;display:grid;gap:8px}
+.err-body .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.err-body .row b{color:var(--muted);font-size:14.5px;padding-top:2px}
+.err-body .row>span{min-width:0}
+.err-body pre.code{margin:6px 0 0;font-size:14px;padding:10px 14px}
+@media (max-width:480px){.err-body .row{grid-template-columns:1fr;gap:0}}
+.note-small{font-size:14px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.lk .when{font-size:13px;color:var(--accent);font-weight:700}
+.lk .what{font-family:var(--font-head);font-size:19px}
+.lk .why{font-size:14.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.step{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 16px;margin:16px 0}
+.step h3{margin-top:0}
+.step .todo{font-weight:700}
+.think{background:var(--tag-soft);border-radius:10px;padding:10px 14px;margin:10px 0}
+.think>b{display:block;font-size:14px;color:var(--muted)}
+.think ul{margin:4px 0 0;padding-left:20px}
+.sample{white-space:pre-wrap;word-break:break-all;font-size:15px}
+.out{white-space:pre;overflow-x:auto;min-height:4.8em;font-size:15px;line-height:1.5}
+.lab select,.lab input[type=text],.lab input[type=number]{max-width:100%;font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.lab .tr-code{border-radius:10px}
+.lab .tr-line.on{background:rgba(245,198,74,.22)}
+.term{display:inline;padding:0 6px;margin:0 1px;border-radius:6px;border:0;border-bottom:2px dashed var(--accent);background:var(--accent-soft);color:var(--accent);font:inherit;font-weight:700;cursor:pointer;line-height:inherit}
+.term::after{content:" ?";font-size:.8em}
+dialog.pop{width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);border:0;border-radius:16px;padding:0;background:var(--surface);color:var(--fg);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog.pop::backdrop{background:rgba(0,0,0,.45)}
+.pop-in{padding:18px 18px 20px;overflow-wrap:anywhere}
+.pop-in h3{margin:0 0 8px}
+.pop-x{float:right;margin:-4px -4px 0 8px}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.uses a,.uses span{font-size:14px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.dg-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.dg-steps label{display:flex;gap:8px;align-items:center;font-size:14.5px;font-weight:600;padding:6px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-width:0}
+.dg-steps label small{color:var(--muted);font-family:var(--font-mono);font-size:12px;margin-left:auto}
+.dg-steps input{accent-color:var(--accent);width:18px;height:18px;flex-shrink:0}
+#rb-cv{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;touch-action:none}
+.rb-pad button{min-width:48px}
+.rb-hero{display:grid;justify-items:center;gap:6px}
+.rb-hero .floor{position:relative;width:min(300px,80vw);height:150px;background:linear-gradient(#5aa469,#3f8a52);border:6px solid #8a6d4a;border-radius:6px;transform:perspective(500px) rotateX(35deg)}
+.rb-hero .floor i{position:absolute;width:16px;height:16px;background:#f5c64a;transform:rotate(45deg);box-shadow:0 2px 0 #b88a1c}
+.rb-hero .floor b{position:absolute;left:46%;top:44%;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fd0ff,#2d63a6)}
+.rb-hero span{font-weight:700;font-size:14px;color:var(--muted)}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="crumb">4개월차 · 3–4주차 · 유니티 실습</div>
+  <h1>Roll a Ball 만들기<span class="sub">3D 공 굴리기에서 핀볼까지, 처음부터 직접</span></h1>
+  <p class="lead">처음 만드는 3D 게임이에요. 공을 <b>힘으로 굴려</b> 아이템을 다 모으고, 점프대와 범퍼를 붙여 핀볼판으로 키워요. 단계마다 먼저 생각하고, 막히면 힌트, 그래도 막히면 정답을 열어 보세요.</p>
+</header>
+
+<div class="hero" aria-label="초록 바닥 위에 파란 공과 노란 아이템 상자들이 있는 그림">
+  <div class="rb-hero"><div class="floor"><i style="left:22%;top:28%"></i><i style="left:66%;top:22%"></i><i style="left:74%;top:64%"></i><i style="left:30%;top:70%"></i><b></b></div><span>아이템: 2 / 4</span></div>
+</div>
+
+<nav class="steps" aria-label="학습 단계">
+  <a href="#s1"><b>1</b>무엇을 만들까?</a><a href="#s2"><b>2</b>1단계: 굴리기</a><a href="#s3"><b>3</b>2단계: 아이템 모으기</a><a href="#s4"><b>4</b>3단계: 점프대·떨어짐 (2/2)</a><a href="#s5"><b>5</b>4단계: 핀볼판 (2/2)</a><a href="#s6"><b>6</b>미리 해 보기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>더 해 보기</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>무엇을 만들까?</h2>
+  <div class="key">방향키로 공에 힘을 줘서 굴리고, 바닥에 흩어진 아이템을 다 먹으면 "클리어!"예요.</div>
+  <div class="cards">
+    <div class="card"><span class="w">Ground · Wall</span><span class="e">Plane 바닥과 Cube 벽 네 개. 공이 밖으로 못 나가요.</span></div>
+    <div class="card"><span class="w">Ball (Player)</span><span class="e">Sphere + Rigidbody. 방향키로 힘을 줘서 굴려요.</span></div>
+    <div class="card"><span class="w">PickUp (프리팹)</span><span class="e">빙글빙글 도는 노란 상자. 닿으면 사라지고 개수가 올라요.</span></div>
+  </div>
+  <div class="uses"><a href="u-3d.html">3D 기초</a><a href="u-rigidbody3d.html">Rigidbody와 물리 재질</a><a href="u-camera.html">카메라 따라가기</a><a href="u-collision.html">충돌과 트리거</a><a href="u-prefab.html">프리팹</a><a href="u-canvas.html">UI (Canvas)</a></div>
+  <div class="think"><b>만들기 전에 생각해 보기</b>2D 피하기 게임에서는 transform.Translate로 움직였어요. 이번엔 왜 Rigidbody의 힘(AddForce)으로 굴릴까요?</div>
+  <details><summary>답 보기</summary><div class="ans"><p>Translate는 순간이동이라 <b>구르지도, 미끄러지지도, 벽에 제대로 막히지도</b> 않아요. 힘으로 밀면 물리 엔진이 굴러가기, 관성, 튕기기를 다 계산해 줘요. 공 게임의 재미는 여기서 나와요.</p><p>순서: ① 판 만들기와 굴리기 → ② 카메라 따라가기 → ③ 아이템과 개수 UI까지가 <b>1/2</b>(3주차). ④ 점프대와 떨어지면 다시 시작 → ⑤ 범퍼로 핀볼판이 <b>2/2</b>(4주차)예요.</p></div></details>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>1단계: 판 만들고 굴리기</h2>
+  <div class="step"><h3>1-1. 바닥, 벽, 공 놓기</h3>
+    <p class="todo">할 일: 3D 프로젝트에서 바닥(Plane, 크기 2배)과 벽 4개(Cube), 공(Sphere)을 놓아요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>Plane은 기본 크기가 10 × 10이에요. Scale 2면 한 변이 몇이에요? 그럼 벽은 x, z가 몇인 곳에 놓아야 할까요?</li><li>공이 바닥에 반쯤 묻히지 않으려면 y는 몇이어야 할까요? (지름 1)</li></ul></div>
+    <details><summary>정답 보기</summary><div class="ans"><ul><li>Ground: 3D Object → Plane, Position (0, 0, 0), Scale (2, 1, 2) → 20 × 20</li><li>Wall 4개: Cube, Scale (20, 1, 0.5)를 z = 10, -10에, Scale (0.5, 1, 20)을 x = 10, -10에 (y는 0.5)</li><li>Ball: Sphere, Position (0, 0.5, 0), 파란 Material</li></ul></div></details>
+  </div>
+  <div class="step"><h3>1-2. 힘으로 굴리기</h3>
+    <p class="todo">할 일: 공에 Rigidbody를 붙이고, 방향키를 누르는 쪽으로 계속 힘을 줘요. 세기는 Inspector에서 바꿀 수 있게.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>↑↓는 3D 바닥에서 X, Y, Z 중 어느 축이에요?</li><li>입력 읽기와 힘 주기는 각각 Update와 FixedUpdate 중 어디에 둘까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><a href="u-rigidbody3d.html">Rigidbody와 물리 재질</a>의 Ball 코드 그대로예요. ↑↓는 <b>Z</b>, 입력은 Update, <code class="i">rb.AddForce</code>는 FixedUpdate.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">using UnityEngine;
+
+public class Ball : MonoBehaviour
+{
+    public float power = 10f;
+    Rigidbody rb;
+    Vector3 input;
+
+    void Start()
+    {
+        rb = GetComponent&lt;Rigidbody&gt;();
+    }
+
+    void Update()
+    {
+        input = new Vector3(Input.GetAxis("Horizontal"), 0f, Input.GetAxis("Vertical"));
+    }
+
+    void FixedUpdate()
+    {
+        rb.AddForce(input * power);
+    }
+}</pre></div></details>
+  </div>
+  <div class="step"><h3>1-3. 카메라가 공 따라가기</h3>
+    <p class="todo">할 일: 카메라를 공 뒤 위쪽 (0, 10, -10)에 놓고 아래로 45도 기울인 뒤, 공과의 거리를 그대로 유지하며 따라가게 해요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>카메라를 공의 자식으로 넣으면 어떻게 될까요? (공은 굴러요!)</li><li>"거리를 유지"하려면 처음에 무엇을 기억해 둘까요? 옮기는 건 Update와 LateUpdate 중?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>자식으로 넣으면 공이 구를 때 카메라도 같이 빙글빙글 돌아요. <a href="u-camera.html">카메라 따라가기</a>의 offset과 LateUpdate를 써요.</p></div></details>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>2단계: 아이템 모으기 (1/2 마무리)</h2>
+  <div class="step"><h3>2-1. 빙글빙글 도는 아이템</h3>
+    <p class="todo">할 일: 작은 노란 Cube(0.5 크기, 45도 기울임)가 제자리에서 계속 돌게 하고, 프리팹으로 만들어 바닥에 8개 흩어 놓아요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>계속 돌리는 함수는? 컴퓨터마다 같은 빠르기로 돌게 하려면?</li><li>공이 아이템에 부딪혀 튕기면 안 되고 "지나가며 먹어야" 해요. 콜라이더 설정은?</li></ul></div>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">public class Rotator : MonoBehaviour
+{
+    void Update()
+    {
+        transform.Rotate(new Vector3(15f, 30f, 45f) * Time.deltaTime);
+    }
+}</pre><p>Box Collider의 <b>Is Trigger</b>를 켜고, 태그 <b>PickUp</b>을 만들어 붙여요. 다 되면 Project 창으로 끌어 프리팹으로.</p></div></details>
+  </div>
+  <div class="step"><h3>2-2. 먹으면 사라지고 개수 세기</h3>
+    <p class="todo">할 일: 공이 아이템에 닿으면 아이템이 사라지고 count가 1 올라요. 화면 위에 "아이템: 3 / 8"을 보여 주고, 다 먹으면 "클리어!"를 띄워요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>3D 트리거 함수 이름은 2D와 무엇이 달라요?</li><li>아이템을 없앨 때 Destroy 말고 다른 방법도 있어요. 나중에 "다시 하기"로 되살리려면 무엇이 편할까요?</li><li>전체 개수 8을 코드에 숫자로 쓰면, 아이템을 10개로 늘렸을 때 무엇을 또 고쳐야 할까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>3D는 <code class="i">OnTriggerEnter(Collider other)</code>(2D가 안 붙어요). 없애기는 <button type="button" class="term" data-pop="active">SetActive(false)</button>도 돼요. 전체 개수는 Start에서 <code class="i">GameObject.FindGameObjectsWithTag("PickUp").Length</code>로 세면 늘려도 안 고쳐요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">using TMPro;                       // Ball 맨 위에 추가
+
+public TMP_Text countText;
+public GameObject winText;          // "클리어!" 글자 (처음엔 꺼 두기)
+int count = 0;
+int total;
+
+void Start()
+{
+    rb = GetComponent&lt;Rigidbody&gt;();
+    total = GameObject.FindGameObjectsWithTag("PickUp").Length;
+    UpdateUI();
+}
+
+void OnTriggerEnter(Collider other)
+{
+    if (other.CompareTag("PickUp"))
+    {
+        other.gameObject.SetActive(false);
+        count++;
+        UpdateUI();
+    }
+}
+
+void UpdateUI()
+{
+    countText.text = "아이템: " + count + " / " + total;
+    if (count &gt;= total) winText.SetActive(true);
+}</pre><p>여기까지가 <b>Roll a Ball 1/2</b>예요.</p></div></details>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>3단계: 점프대와 떨어지면 다시 (2/2)</h2>
+  <div class="step"><h3>3-1. 점프대</h3>
+    <p class="todo">할 일: 납작한 빨간 Cube(점프대)를 밟으면 공이 위로 툭 튀어 오르게 해요. 벽 하나는 높이 2로 키워서, 점프해야 넘을 수 있는 곳에 아이템을 둬요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>"한 번에 툭"은 ForceMode의 무엇이었죠?</li><li>점프대 스크립트는 밟은 상대의 Rigidbody를 어떻게 꺼낼까요? 상대에게 Rigidbody가 없으면?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><a href="u-rigidbody3d.html">Rigidbody와 물리 재질</a>의 JumpPad 코드예요. <code class="i">collision.gameObject.GetComponent&lt;Rigidbody&gt;()</code>가 null이 아닐 때만 <code class="i">AddForce(Vector3.up * jump, ForceMode.Impulse)</code>. 직접 써 보고 그 페이지와 비교해요.</p></div></details>
+  </div>
+  <div class="step"><h3>3-2. 판 밖으로 떨어지면 처음 자리로</h3>
+    <p class="todo">할 일: 점프하다 벽 밖으로 떨어져 y가 -5보다 작아지면, 공이 처음 자리로 돌아와 멈춰 있게 해요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>처음 자리는 언제 기억해 둘까요?</li><li>position만 되돌리면 공은 어떻게 될까요? 떨어지던 빠르기와 구르던 회전은?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>Start에서 <code class="i">startPos = transform.position;</code>. 위치만 옮기면 떨어지던 빠르기 그대로 또 떨어져요. <code class="i">rb.linearVelocity</code>와 <code class="i">rb.angularVelocity</code>(회전 빠르기)도 0으로 해요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">Vector3 startPos;
+
+void Start()
+{
+    // (앞의 코드)
+    startPos = transform.position;
+}
+
+void Update()
+{
+    input = new Vector3(Input.GetAxis("Horizontal"), 0f, Input.GetAxis("Vertical"));
+
+    if (transform.position.y &lt; -5f)
+    {
+        transform.position = startPos;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+    }
+}</pre></div></details>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>4단계: 핀볼판 만들기 (2/2)</h2>
+  <p>이제 바닥을 기울이고, 부딪히면 공을 세게 밀어내는 <b>범퍼</b>를 놓아 핀볼판처럼 만들어요.</p>
+  <div class="step"><h3>4-1. 기울어진 판과 통통 튀는 벽</h3>
+    <p class="todo">할 일: 새 씬에서 판을 X축으로 -8도 기울여 공이 아래(-z)로 굴러 내려오게 하고, 벽에는 잘 튀는 물리 재질을 입혀요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>X축으로 기울일 때 +와 − 중 어느 쪽이 "앞이 낮아지는" 쪽일까요? 직접 돌려 보고 확인해요.</li><li>튀는 정도를 정하는 Physics Material 값은?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>판과 벽을 빈 오브젝트 Board의 자식으로 묶고 Board만 기울이면 한 번에 돼요. Physics Material의 <b>Bounciness 0.8</b>, Bounce Combine <b>Maximum</b>(<a href="u-rigidbody3d.html">물리 재질</a>).</p></div></details>
+  </div>
+  <div class="step"><h3>4-2. 범퍼: 닿으면 반대쪽으로 팡!</h3>
+    <p class="todo">할 일: 둥근 기둥(Cylinder) 범퍼에 공이 닿으면, 범퍼 중심에서 공 쪽으로 세게 밀어내요. 닿을 때마다 점수 +100.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>"범퍼에서 공 쪽" 방향은 두 위치로 어떻게 만들까요? (끝 − 시작)</li><li>그 방향은 거리에 따라 길이가 달라요. 세기를 늘 같게 하려면?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>방향 = <code class="i">공 위치 − 범퍼 위치</code>. 길이를 1로 맞추는 건 <button type="button" class="term" data-pop="norm">normalized</button>예요. 위로 날아가지 않게 y는 0으로 하고 normalized 해요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">public class Bumper : MonoBehaviour
+{
+    public float power = 12f;
+
+    void OnCollisionEnter(Collision collision)
+    {
+        Rigidbody rb = collision.gameObject.GetComponent&lt;Rigidbody&gt;();
+        if (rb == null) return;
+
+        Vector3 dir = collision.transform.position - transform.position;   // 범퍼 → 공
+        dir.y = 0f;
+        rb.AddForce(dir.normalized * power, ForceMode.Impulse);
+
+        FindFirstObjectByType&lt;Ball&gt;().AddScore(100);
+    }
+}</pre><p>Ball에는 <code class="i">public void AddScore(int n)</code>를 만들어 score를 올리고 글자를 고쳐요. 범퍼는 여러 개라도 스크립트는 하나예요.</p></div></details>
+  </div>
+  <div class="q"><div class="q-head"><b>확인</b><span class="q-type">계산하기</span></div><p>범퍼가 (0, 0, 0), 공이 (3, 0, 4)에 있어요. <code class="i">dir</code>과 <code class="i">dir.normalized</code>는?</p>
+    <details><summary>정답 보기</summary><div class="ans"><p>dir = (3, 0, 4), 길이는 5. normalized = (0.6, 0, 0.8)이에요. 방향은 같고 길이만 1이 돼요. 그래서 power를 곱하면 거리와 상관없이 늘 같은 세기예요.</p></div></details></div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>미리 해 보기</h2>
+  <p>위에서 내려다본 판이에요. 판을 한 번 누른 뒤 방향키로(또는 아래 버튼으로) 공에 힘을 줘서 아이템 8개를 다 모아 보세요. 단계를 끄고 켜면 무엇이 달라지는지 보여요.</p>
+  <div class="lab">
+    <div class="dg-steps" id="rb-steps"></div>
+    <div class="lab-row"><label for="rb-drag">Linear Damping</label><input type="range" id="rb-drag" min="0" max="3" step="0.5" value="0.5"><span class="val" id="rb-dragv"></span></div>
+    <canvas id="rb-cv" width="480" height="360" aria-label="Roll a Ball 위에서 본 화면"></canvas>
+    <div class="lab-row rb-pad"><button type="button" data-d="l" aria-label="왼쪽">◀</button><button type="button" data-d="u" aria-label="위">▲</button><button type="button" data-d="d" aria-label="아래">▼</button><button type="button" data-d="r" aria-label="오른쪽">▶</button><button type="button" id="rb-reset">처음으로</button><span class="val" id="rb-info" style="font-size:14px"></span></div>
+    <div class="lab-note" id="rb-note" aria-live="polite">방향키나 버튼을 누르고 있어 보세요.</div>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>이럴 땐?</h2>
+  <div class="err"><div class="err-sym"><span class="s1">방향키를 눌러도 공이 안 움직여요</span><span class="msg">에러 없음</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>① power가 너무 작거나 Inspector에서 0 ② Rigidbody의 Is Kinematic이 켜짐 ③ AddForce를 Start에서 한 번만 함</span></div>
+      <div class="row"><b>어떻게?</b><span>Inspector의 Power를 확인하고, Is Kinematic을 끄고, AddForce는 FixedUpdate에서 매번 해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">카메라가 공이랑 같이 빙글빙글 돌아요</span><span class="msg">화면이 어지러워요</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>카메라를 공의 자식으로 넣었어요. 공이 구르면 자식도 같이 돌아요.</span></div>
+      <div class="row"><b>어떻게?</b><span>카메라를 밖으로 빼고 offset + LateUpdate로 따라가게 해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">아이템을 먹어도 개수가 안 올라요</span><span class="msg">공이 아이템에 부딪혀 튕기거나 그냥 지나가요</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>① Is Trigger가 꺼짐(튕겨요) ② 태그가 PickUp이 아님 ③ 2D 함수 OnTriggerEnter2D를 씀</span></div>
+      <div class="row"><b>어떻게?</b><span>프리팹에서 Is Trigger와 태그를 확인하고, 3D 함수 <code class="i">OnTriggerEnter(Collider other)</code>를 써요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">처음 자리로 돌아왔는데 또 떨어져요</span><span class="msg">순간이동 후에도 휙 날아가요</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>위치만 바꾸고 빠르기(linearVelocity)는 그대로라서요.</span></div>
+      <div class="row"><b>어떻게?</b><span><code class="i">rb.linearVelocity = Vector3.zero;</code>와 <code class="i">rb.angularVelocity = Vector3.zero;</code>를 같이 해요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">범퍼에 닿으면 공이 하늘로 날아가요</span><span class="msg">dir에 y가 섞여 있어요</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>공 중심이 범퍼 중심보다 높아서 dir에 위쪽(y)이 섞였어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>normalized 하기 전에 <code class="i">dir.y = 0f;</code></span></div></div></div>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>더 해 보기</h2>
+  <div class="q"><div class="q-head"><b>도전 1</b><span class="q-type">시간</span></div><p>아이템을 다 모은 시간을 재서 "12.3초 클리어!"로 보여 주고, 최고 기록을 저장해 보세요.</p>
+    <details><summary>힌트</summary><div class="ans"><p>Update에서 <code class="i">time += Time.deltaTime;</code>, 클리어 때 <code class="i">PlayerPrefs.GetFloat("best", 999f)</code>보다 작으면 SetFloat(<a href="u-save.html">저장하기</a>).</p></div></details></div>
+  <div class="q"><div class="q-head"><b>도전 2</b><span class="q-type hard">물리</span></div><p>스페이스로 휘두르는 핀볼 플리퍼(막대)를 만들어 보세요.</p>
+    <details><summary>힌트</summary><div class="ans"><p>긴 Cube에 Rigidbody와 <b>Hinge Joint</b>를 붙이면 한 점을 축으로 돌아요. Hinge Joint의 <b>Use Spring</b>을 켜고, 스페이스를 누르는 동안 Spring의 targetPosition을 45, 떼면 0으로 바꿔요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>도전 3</b><span class="q-type">프리팹</span></div><p>움직이는 장애물(좌우로 왕복하는 벽)을 만들어 보세요.</p>
+    <details><summary>힌트</summary><div class="ans"><p>슈팅 게임 지그재그 적처럼 <code class="i">startX + Mathf.Sin(Time.time * 2f) * 3f</code>를 x에 넣어요. 공을 제대로 밀어내려면 벽에 Rigidbody(Is Kinematic)를 붙이고 <code class="i">rb.MovePosition</code>으로 옮기면 더 좋아요.</p></div></details></div>
+  <div class="links">
+    <div class="lk"><span class="when">5개월차 1주차</span><span class="what">마우스로 화면 돌리기</span><span class="why">이번엔 공 대신 내가 직접 3D 세상 안을 걸어 다녀요</span></div>
+    <div class="lk"><span class="when">5개월차</span><span class="what">FPS 만들기</span><span class="why">3D 판 위에서 총과 적을 만드는 다음 미션이에요</span></div>
+    <div class="lk"><span class="when">6개월차</span><span class="what">멀티플레이</span><span class="why">같은 판 위에서 친구의 공과 함께 굴려요</span></div>
+  </div>
+</section>
+<dialog class="pop" id="pop-active" aria-labelledby="pop-active-t"><div class="pop-in">
+  <button type="button" class="pop-x" data-close>닫기 ✕</button>
+  <h3 id="pop-active-t">SetActive(false)와 Destroy는 뭐가 달라요?</h3>
+  <div class="tablewrap"><table><thead><tr><th></th><th>SetActive(false)</th><th>Destroy</th></tr></thead><tbody>
+    <tr><td>보이기</td><td>안 보이고 안 부딪혀요</td><td>안 보이고 안 부딪혀요</td></tr>
+    <tr><td>Hierarchy</td><td>회색으로 <b>남아 있어요</b></td><td>사라져요</td></tr>
+    <tr><td>되살리기</td><td><code class="i">SetActive(true)</code> 한 줄</td><td>다시 Instantiate</td></tr>
+    <tr><td>이럴 때</td><td>다시 쓸 것 (아이템 리셋, UI 패널)</td><td>다시 안 쓸 것 (총알, 죽은 적)</td></tr></tbody></table></div>
+  <p>Inspector 맨 위 이름 옆 체크박스를 끄는 것과 같아요. 꺼진 오브젝트는 <code class="i">FindGameObjectsWithTag</code>에도 안 잡혀요.</p>
+</div></dialog>
+<dialog class="pop" id="pop-norm" aria-labelledby="pop-norm-t"><div class="pop-in">
+  <button type="button" class="pop-x" data-close>닫기 ✕</button>
+  <h3 id="pop-norm-t">normalized가 뭐예요?</h3>
+  <p>화살표의 <b>방향은 그대로, 길이만 1</b>로 바꾼 값이에요. 멀리 있든 가까이 있든 "어느 쪽인지"만 남겨요.</p>
+  <div class="lab-row"><label for="nm-x" style="min-width:0">공 x</label><input type="range" id="nm-x" min="-4" max="4" step="1" value="3" style="max-width:140px"><label for="nm-z" style="min-width:0">공 z</label><input type="range" id="nm-z" min="-4" max="4" step="1" value="4" style="max-width:140px"></div>
+  <svg id="nm-svg" viewBox="-110 -110 220 220" width="200" height="200" aria-hidden="true" style="display:block;margin:4px auto"></svg>
+  <div class="screen" id="nm-txt" style="font-size:14px;white-space:pre"></div>
+  <p style="margin-top:12px">빨간 화살표(dir)는 공이 멀수록 길지만, 파란 화살표(normalized)는 늘 길이 1이에요. 여기에 power를 곱하면 늘 같은 세기로 밀어요.</p>
+</div></dialog>
+<footer>유니티 기초 학습 자료 · Roll a Ball 만들기 · 이전: 카메라 따라가기 · 다음: 마우스로 화면 돌리기</footer>
+
+</div>
+<script>
+window.addEventListener('DOMContentLoaded',function(){
+  const $=id=>document.getElementById(id);
+  const hl=(s,cs)=>window.hlC?window.hlC(s,cs):s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  document.querySelectorAll('[data-pop]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById('pop-'+b.dataset.pop);if(!d)return;if(d.showModal)d.showModal();else d.setAttribute('open','');}));
+  document.querySelectorAll('dialog.pop').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close?d.close():d.removeAttribute('open');d.addEventListener('click',e=>{if(e.target===d)d.close();});});
+  /* normalized 창 */
+  function nm(){const x=+$('nm-x').value,z=+$('nm-z').value,l=Math.hypot(x,z),S=22;
+    const nx=l?x/l:0,nz=l?z/l:0;
+    const arr=(x2,y2,c,w)=>'<line x1="0" y1="0" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"/><circle cx="'+x2+'" cy="'+y2+'" r="4" fill="'+c+'"/>';
+    $('nm-svg').innerHTML='<circle r="'+S+'" fill="none" stroke="#9ab" stroke-dasharray="3 3"/>'+arr(x*S,-z*S,'#e2574c',3)+arr(nx*S,-nz*S,'#2d63a6',5)+'<circle r="12" fill="#888"/><circle cx="'+x*S+'" cy="'+(-z*S)+'" r="9" fill="#6fa8ff"/>';
+    $('nm-txt').textContent=l?'dir = ('+x+', 0, '+z+')   길이 '+l.toFixed(2)+'\ndir.normalized = ('+nx.toFixed(2)+', 0, '+nz.toFixed(2)+')   길이 1':'공과 범퍼가 같은 자리면 방향이 없어요 (0, 0, 0)';}
+  $('nm-x').oninput=nm;$('nm-z').oninput=nm;nm();
+
+  /* 미리 해 보기 */
+  const STEPS=[['force','힘으로 굴리기 (AddForce)','1-2'],['walls','벽 4개','1-1'],['trigger','아이템 Is Trigger','2-1'],['reset','떨어지면 처음 자리','3-2'],['bumper','범퍼','4-2']];
+  const ON={force:true,walls:true,trigger:true,reset:false,bumper:false};
+  $('rb-steps').innerHTML=STEPS.map(([k,t,n])=>'<label><input type="checkbox" data-k="'+k+'"'+(ON[k]?' checked':'')+'>'+t+'<small>'+n+'</small></label>').join('');
+  $('rb-steps').querySelectorAll('input').forEach(el=>el.onchange=()=>{ON[el.dataset.k]=el.checked;reset();});
+  const cv=$('rb-cv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,U=W/22,sx=x=>W/2+x*U,sy=z=>H/2-z*U;
+  const XM=10,ZM=7,PK=[[-7,4],[-3,5],[3,4.5],[7,3],[-6,-4],[-2,-5],[4,-4.5],[7,-2]],BP=[[-3,0],[3,1]];
+  let S,K={},last=0;
+  function reset(){S={x:0,z:0,vx:0,vz:0,got:PK.map(()=>false),score:0,fell:false,t:0};$('rb-note').textContent='방향키나 버튼을 누르고 있어 보세요.';}
+  function step(dt){
+    const ix=(K.r?1:0)-(K.l?1:0),iz=(K.u?1:0)-(K.d?1:0),damp=+$('rb-drag').value;
+    if(S.fell)return;
+    if(ON.force){S.vx+=ix*10*dt;S.vz+=iz*10*dt;S.vx/=1+damp*dt;S.vz/=1+damp*dt;}
+    else{S.vx=ix*5;S.vz=iz*5;}
+    S.x+=S.vx*dt;S.z+=S.vz*dt;
+    if(ON.walls){if(Math.abs(S.x)>XM-.5){S.x=Math.sign(S.x)*(XM-.5);S.vx*=-.5;}if(Math.abs(S.z)>ZM-.5){S.z=Math.sign(S.z)*(ZM-.5);S.vz*=-.5;}}
+    else if(Math.abs(S.x)>XM+.3||Math.abs(S.z)>ZM+.3){
+      if(ON.reset){S.x=0;S.z=0;S.vx=0;S.vz=0;$('rb-note').textContent='떨어져서 처음 자리로 돌아왔어요. 빠르기도 0으로 했어요.';}
+      else{S.fell=true;$('rb-note').textContent='벽이 없어서 판 밖으로 떨어졌어요. 끝없이 떨어지는 중… 3-2를 켜 보세요.';}}
+    PK.forEach(([px,pz],i)=>{if(S.got[i])return;const dx=S.x-px,dz=S.z-pz,d=Math.hypot(dx,dz);if(d<.8){
+      if(ON.trigger){S.got[i]=true;const n=S.got.filter(Boolean).length;$('rb-note').textContent=n===PK.length?'클리어! winText.SetActive(true)':'OnTriggerEnter → SetActive(false), count = '+n;}
+      else{S.x=px+dx/d*.8;S.z=pz+dz/d*.8;const dot=(S.vx*dx+S.vz*dz)/d;if(dot<0){S.vx-=1.6*dot*dx/d;S.vz-=1.6*dot*dz/d;}$('rb-note').textContent='Is Trigger가 꺼져 있어서 아이템에 부딪혀 튕겨요.';}}});
+    if(ON.bumper)BP.forEach(([bx,bz])=>{const dx=S.x-bx,dz=S.z-bz,d=Math.hypot(dx,dz);if(d<1.1&&d>0){S.x=bx+dx/d*1.1;S.z=bz+dz/d*1.1;S.vx=dx/d*12;S.vz=dz/d*12;S.score+=100;$('rb-note').textContent='범퍼! dir.normalized * 12로 팡, 점수 +100';}});
+    if(!ON.force&&(ix||iz))$('rb-note').textContent='Translate처럼 움직이면 키를 떼는 순간 딱 멈추고, 구르는 느낌이 없어요.';
+  }
+  function draw(){
+    ctx.fillStyle='#2b2f36';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#4f9a5f';ctx.fillRect(sx(-XM),sy(ZM),XM*2*U,ZM*2*U);
+    if(ON.walls){ctx.strokeStyle='#8a6d4a';ctx.lineWidth=8;ctx.strokeRect(sx(-XM)+4,sy(ZM)+4,XM*2*U-8,ZM*2*U-8);}
+    PK.forEach(([px,pz],i)=>{if(S.got[i])return;ctx.save();ctx.translate(sx(px),sy(pz));ctx.rotate(performance.now()/600);ctx.fillStyle='#f5c64a';ctx.fillRect(-7,-7,14,14);ctx.restore();});
+    if(ON.bumper)BP.forEach(([bx,bz])=>{ctx.beginPath();ctx.arc(sx(bx),sy(bz),.7*U,0,7);ctx.fillStyle='#e2574c';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();});
+    if(!S.fell){ctx.beginPath();ctx.arc(sx(S.x),sy(S.z),.5*U,0,7);const g=ctx.createRadialGradient(sx(S.x)-4,sy(S.z)-4,2,sx(S.x),sy(S.z),.5*U);g.addColorStop(0,'#bfe0ff');g.addColorStop(1,'#2d63a6');ctx.fillStyle=g;ctx.fill();}
+    const n=S.got.filter(Boolean).length;ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.fillText('아이템: '+n+' / '+PK.length+(ON.bumper?'   점수: '+S.score:''),10,20);
+    if(n===PK.length){ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,H/2-24,W,48);ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText('클리어!',W/2,H/2+7);ctx.textAlign='left';}
+    $('rb-info').textContent='빠르기 '+Math.hypot(S.vx,S.vz).toFixed(1);
+  }
+  function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!document.hidden&&cv.getBoundingClientRect().bottom>0){step(dt);draw();}requestAnimationFrame(loop);}
+  const KM={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'};let focus=false;
+  cv.addEventListener('pointerdown',()=>focus=true);
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#s6 .lab'))focus=false;});
+  document.addEventListener('keydown',e=>{if(focus&&KM[e.key]){K[KM[e.key]]=true;e.preventDefault();}});
+  document.addEventListener('keyup',e=>{if(KM[e.key])K[KM[e.key]]=false;});
+  document.querySelectorAll('.rb-pad [data-d]').forEach(b=>{const d=b.dataset.d;b.addEventListener('pointerdown',e=>{e.preventDefault();focus=true;K[d]=true;});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>K[d]=false));});
+  $('rb-drag').oninput=()=>$('rb-dragv').textContent=$('rb-drag').value;$('rb-dragv').textContent=$('rb-drag').value;
+  $('rb-reset').onclick=reset;
+  reset();last=performance.now();requestAnimationFrame(loop);
+
+});
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const RX=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|NULL|typedef|new|delete|nullptr)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  const CSK=/^(public|private|protected|class|using|static|string|bool|true|false|foreach|in|var|null|this|override|ref|out|base|namespace)$/;
+  const CK=/^(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|new|delete|typedef)$/;
+  const RXC=/(\/\/[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  function hlCs(src){let out='',last=0;src.replace(RXC,(m,c,s,p,w,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;const kw=w&&(CSK.test(w)||CK.test(w));out+=(w&&!kw)?esc(m):'<span class="'+(c?'c':s?'s':(p||kw)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  function hl(src,cs){if(cs)return hlCs(src);let out='',last=0;src.replace(RX,(m,c,s,p,k,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;out+='<span class="'+(c?'c':s?'s':(p||k)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  window.hlC=hl;
+  document.querySelectorAll('pre.code').forEach(p=>{p.innerHTML=hl(p.textContent,p.classList.contains('cs'))});
+  function build(root,T){
+  if(!T||!root) return;
+  root.className='tracer';
+  root.innerHTML='<div class="tr-body"><div class="tr-code"></div><div class="tr-state"><div><div class="lbl">'+(T.memLabel||'지금 있는 변수')+'</div><div class="tr-mem"></div></div><div><div class="lbl">'+(T.outLabel||'화면에 나온 글자')+'</div><div class="tr-out"></div></div><div class="tr-note" aria-live="polite"></div></div></div><div class="tr-ctrl"><button type="button" data-a="reset">처음으로</button><button type="button" data-a="prev">한 줄 뒤로</button><button type="button" data-a="next" class="primary">다음 줄 실행</button><span class="pos"></span></div>';
+  const q=s=>root.querySelector(s);
+  q('.tr-code').innerHTML=T.code.map((l,i)=>'<div class="tr-line"><span class="ln">'+(i+1)+'</span><span>'+(hl(l,T.cs)||' ')+'</span></div>').join('');
+  const lines=[...root.querySelectorAll('.tr-line')];
+  let step=0;
+  function stateAt(n){const mem={};let out='';for(let i=0;i<n;i++){const s=T.steps[i];if(s.mem)for(const k in s.mem){if(s.mem[k]===null)delete mem[k];else mem[k]=s.mem[k];}if(s.out)out+=s.out;}return{mem,out};}
+  function show(v){
+    if(Array.isArray(v))return '<div class="arr">'+v.map((x,i)=>'<div class="ac"><span class="cell">'+esc(x)+'</span><small>['+i+']</small></div>').join('')+'</div>';
+    if(v&&typeof v==='object'&&v.f)return '<div class="rec">'+Object.keys(v.f).map(k=>'<span>'+esc(k)+' : <b>'+esc(v.f[k])+'</b></span>').join('')+'</div>'+(v.a?'<small>'+esc(v.a)+'</small>':'');
+    if(v&&typeof v==='object')return '<span class="cell">'+esc(v.v)+'</span><small>'+esc(v.a)+'</small>';
+    return '<span class="cell">'+esc(v)+'</span>';
+  }
+  function render(){
+    const cur=stateAt(step),prev=stateAt(Math.max(0,step-1));
+    lines.forEach((el,i)=>el.classList.toggle('on',step>0&&T.steps[step-1].ln===i));
+    const keys=Object.keys(cur.mem);
+    q('.tr-mem').innerHTML=keys.length?keys.map(k=>'<div class="named'+(step>0&&JSON.stringify(cur.mem[k])!==JSON.stringify(prev.mem[k])?' changed':'')+'"><span class="nametag">'+esc(k)+'</span>'+show(cur.mem[k])+'</div>').join(''):'<span class="empty">아직 만든 변수가 없어요</span>';
+    q('.tr-out').textContent=cur.out;
+    q('.tr-note').textContent=step===0?'"다음 줄 실행"을 눌러 시작해요.':T.steps[step-1].note;
+    q('.pos').textContent=step+' / '+T.steps.length;
+    q('[data-a=prev]').disabled=q('[data-a=reset]').disabled=step===0;
+    q('[data-a=next]').disabled=step===T.steps.length;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='next'&&step<T.steps.length)step++;else if(a==='prev'&&step>0)step--;else if(a==='reset')step=0;else return;render();});
+  render();
+  }
+  build(document.getElementById('tracer'),window.TRACE);
+  document.querySelectorAll('[data-trace]').forEach(el=>build(el,(window.TRACES||{})[el.dataset.trace]));
+})();
+</script>
+
+</body>
+</html>

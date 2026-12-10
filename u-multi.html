@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}code,pre,kbd,.tr-code,.screen{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}</style>
+<title>유니티 기초 · 멀티 술래잡기 만들기</title>
+
+</head>
+<body>
+<a href="./" style="display:inline-block;margin:14px 16px 0;padding:6px 12px;border-radius:999px;background:var(--accent-soft,#e3edf9);color:var(--accent,#2d63a6);font:600 14px/1.4 'IBM Plex Sans KR','Malgun Gothic',sans-serif;text-decoration:none">← 전체 목차</a>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: C 기초 학습 자료 공통 틀. 한 칼럼, 강의 8단계 섹션, 이름표 상자 그림 */
+:root{--bg:#f3f6fa;--surface:#ffffff;--fg:#1d2533;--muted:#5c6779;--line:#dde3ec;--accent:#2d63a6;--accent-soft:#e3edf9;--tag:#f5c64a;--tag-fg:#3a2c00;--tag-soft:#fdf4d9;--code-bg:#1d2430;--code-fg:#e3e8ef;--code-dim:#8793a3;--code-kw:#8cc2f0;--code-num:#f2b77a;--code-str:#9fd6a8;--ok:#1d7357;--ok-soft:#e1f3ea;--bad:#b23b3b;--bad-soft:#fae5e5;--font-head:"Jua","IBM Plex Sans KR","Malgun Gothic",sans-serif;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--surface:#1a2029;--fg:#e7ebf1;--muted:#9ba6b6;--line:#2b3340;--accent:#82b2ea;--accent-soft:#1c2a3c;--tag:#e9bb45;--tag-fg:#2a2000;--tag-soft:#30291a;--code-bg:#0d1117;--ok:#6cc9a3;--ok-soft:#18302a;--bad:#f08a8a;--bad-soft:#3a1f22;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:14px;margin-bottom:24px}
+.crumb{font-size:13px;color:var(--muted);font-weight:600}
+h1{margin:0;font-family:var(--font-head);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.2;text-wrap:balance}
+h1 .sub{display:block;font-size:.5em;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:60ch;font-size:17.5px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:6px 0 30px}
+.hero .eq{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:26px;font-weight:700;padding:8px 18px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.chip.y{background:var(--tag);color:var(--tag-fg)}
+.named{display:grid;justify-items:center;gap:6px}
+.nametag{font-family:var(--font-head);font-size:19px;background:var(--tag);color:var(--tag-fg);padding:2px 16px;border-radius:8px;transform:rotate(-3deg)}
+.cell{font-family:var(--font-mono);font-size:24px;font-weight:700;min-width:80px;text-align:center;padding:10px 14px;border:3px solid var(--accent);border-radius:14px;background:var(--surface)}
+.named small{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
+nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+nav.steps a{font-size:14.5px;text-decoration:none;color:var(--fg);padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.steps a b{color:var(--accent);margin-right:5px}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--accent);outline:none}
+section{margin-bottom:52px;scroll-margin-top:16px}
+h2{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:400;font-size:28px;margin:0 0 16px;text-wrap:balance}
+h2 .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:20px;flex-shrink:0}
+h3{font-family:var(--font-head);font-weight:400;font-size:21px;margin:26px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.key{background:var(--tag-soft);border-radius:14px;padding:16px 20px;margin:0 0 18px;font-size:20px;font-weight:700;line-height:1.5}
+.key small{display:block;font-weight:400;font-size:15.5px;color:var(--muted);margin-top:6px}
+code.i{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:5px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.story>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.story .who{font-weight:700;margin-bottom:4px}.story .bad{color:var(--bad)}.story .good{color:var(--ok)}
+.story .res{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.story{grid-template-columns:1fr}}
+pre.code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:15px;line-height:1.7;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:0 0 16px}
+.c{color:var(--code-dim)}.k{color:var(--code-kw)}.nm{color:var(--code-num)}.s{color:var(--code-str)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:4px 0 18px}
+.part{display:grid;justify-items:center;gap:6px}
+.part code{font-family:var(--font-mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--surface);border:2px solid var(--line)}
+.part span{font-size:13.5px;color:var(--muted);font-weight:600}
+.part.p-a code{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.part.p-b code{background:var(--tag);border-color:var(--tag);color:var(--tag-fg)}
+.part.p-c code{color:var(--code-num);border-color:var(--code-num)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px;display:grid;gap:12px}
+.way.main{border:2px solid var(--accent)}
+.way-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.way-head h3{margin:0}
+.badge{font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--accent);color:var(--surface)}
+.way pre.code,.way p,.way .tablewrap{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .t{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--accent)}
+.card .w{font-weight:700}.card .e{font-size:15px;color:var(--muted)}
+.card pre{margin:4px 0 0;font-family:var(--font-mono);font-size:14px;background:var(--bg);padding:7px 11px;border-radius:8px;overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--bg)}
+td.m{font-family:var(--font-mono)}
+.secret{background:var(--surface);border:2px dashed var(--tag);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+.secret h3{margin:0 0 8px}.secret pre.code{margin:8px 0}
+.tracer{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.tr-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:620px){.tr-body{grid-template-columns:1fr}}
+.tr-code{background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:14.5px;padding:14px 0;overflow-x:auto;min-width:0}
+.tr-line{padding:3px 16px;white-space:pre;display:flex;gap:12px;border-left:4px solid transparent}
+.tr-line .ln{color:var(--code-dim);width:1.4em;text-align:right;flex-shrink:0}
+.tr-line.on{background:rgba(140,194,240,.18);border-left-color:var(--tag)}
+.tr-state{padding:16px 18px;display:grid;gap:14px;align-content:start;min-width:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.tr-mem{display:flex;gap:16px;flex-wrap:wrap;min-height:100px;align-items:flex-end}
+.tr-mem .cell{font-size:20px;min-width:64px}
+.tr-mem .named.changed>.cell,.tr-mem .named.changed .rec,.tr-mem .named.changed .arr{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+.arr{display:flex;gap:4px;flex-wrap:wrap}.arr .ac{display:grid;justify-items:center;gap:2px}
+.arr .cell{min-width:48px;font-size:18px;padding:8px}
+.arr small{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.rec{border:3px solid var(--accent);border-radius:14px;background:var(--surface);padding:8px 14px;font-family:var(--font-mono);font-size:15px;display:grid;gap:2px}
+.empty{color:var(--muted);font-size:15px}
+.tr-out{font-family:var(--font-mono);font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px;min-height:64px;white-space:pre-wrap}
+.tr-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px;min-height:50px}
+.tr-ctrl{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-ctrl .pos{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+button{font-family:var(--font-body);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:14px;margin-bottom:16px}
+.lab-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lab label{font-weight:700;font-size:14.5px;min-width:7em}
+.lab input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
+.lab .val{font-family:var(--font-mono);font-weight:700;font-size:18px;min-width:2em}
+.lab pre.code{margin:0}
+.screen{font-family:var(--font-mono);font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.lab-note{font-size:15.5px;background:var(--tag-soft);border-radius:10px;padding:10px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.q-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.q-head b{font-family:var(--font-head);font-weight:400;font-size:22px;color:var(--accent)}
+.q-type{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.q-type.hard{background:var(--tag-soft);color:var(--tag-fg)}
+.q p{margin-bottom:10px}.q ul{margin:0 0 10px;padding-left:22px}
+details{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .ans{padding-top:8px}details .ans p{margin-bottom:6px}
+.trap{font-size:14.5px;background:var(--tag-soft);border-radius:10px;padding:8px 14px;margin-top:6px}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.err-sym{padding:14px 20px;background:var(--bad-soft);display:grid;gap:4px}
+.err-sym .s1{font-weight:700;color:var(--bad);font-size:17.5px}
+.err-sym .msg{font-family:var(--font-mono);font-size:13px;color:var(--fg);opacity:.85;word-break:break-all}
+.err-body{padding:14px 20px;display:grid;gap:8px}
+.err-body .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px}
+.err-body .row b{color:var(--muted);font-size:14.5px;padding-top:2px}
+.err-body .row>span{min-width:0}
+.err-body pre.code{margin:6px 0 0;font-size:14px;padding:10px 14px}
+@media (max-width:480px){.err-body .row{grid-template-columns:1fr;gap:0}}
+.note-small{font-size:14px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.lk .when{font-size:13px;color:var(--accent);font-weight:700}
+.lk .what{font-family:var(--font-head);font-size:19px}
+.lk .why{font-size:14.5px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.step{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 16px;margin:16px 0}
+.step h3{margin-top:0}
+.step .todo{font-weight:700}
+.think{background:var(--tag-soft);border-radius:10px;padding:10px 14px;margin:10px 0}
+.think>b{display:block;font-size:14px;color:var(--muted)}
+.think ul{margin:4px 0 0;padding-left:20px}
+.sample{white-space:pre-wrap;word-break:break-all;font-size:15px}
+.out{white-space:pre;overflow-x:auto;min-height:4.8em;font-size:15px;line-height:1.5}
+.lab select,.lab input[type=text],.lab input[type=number]{max-width:100%;font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.lab .tr-code{border-radius:10px}
+.lab .tr-line.on{background:rgba(245,198,74,.22)}
+.term{display:inline;padding:0 6px;margin:0 1px;border-radius:6px;border:0;border-bottom:2px dashed var(--accent);background:var(--accent-soft);color:var(--accent);font:inherit;font-weight:700;cursor:pointer;line-height:inherit}
+.term::after{content:" ?";font-size:.8em}
+dialog.pop{width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);border:0;border-radius:16px;padding:0;background:var(--surface);color:var(--fg);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog.pop::backdrop{background:rgba(0,0,0,.45)}
+.pop-in{padding:18px 18px 20px;overflow-wrap:anywhere}
+.pop-in h3{margin:0 0 8px}
+.pop-x{float:right;margin:-4px -4px 0 8px}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.uses a,.uses span{font-size:14px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.dg-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.dg-steps label{display:flex;gap:8px;align-items:center;font-size:14.5px;font-weight:600;padding:6px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-width:0}
+.dg-steps label small{color:var(--muted);font-family:var(--font-mono);font-size:12px;margin-left:auto}
+.dg-steps input{accent-color:var(--accent);width:18px;height:18px;flex-shrink:0}
+.lbl{font-size:13px;color:var(--muted);font-weight:700}
+.ucon3{font-family:var(--font-mono);font-size:12.5px;background:#1b1f27;color:#e6e9ef;border-radius:10px;padding:8px 10px;min-height:60px;max-height:150px;overflow:auto;white-space:pre-wrap}
+.ucon3 .dim{color:#9ab}
+.mt-pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.mt-pcs{grid-template-columns:1fr}}
+.mt-pc{border:2px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;min-width:0}
+.mt-pc .hd{display:flex;justify-content:space-between;gap:6px;font-size:13.5px;font-weight:700;flex-wrap:wrap}
+.mt-pc .hd span{font-family:var(--font-mono);color:var(--accent)}
+.mt-pc canvas{width:100%;height:auto;border-radius:8px;display:block}
+.mt-pc .pad{display:flex;gap:4px;justify-content:center}
+.mt-pc .pad button{min-width:44px;padding:6px 10px}
+.mt-hero{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.mt-hero .pc{display:grid;gap:4px;justify-items:center}
+.mt-hero .pc small{font-size:12px;color:var(--muted);font-weight:700}
+.mt-hero .fl{position:relative;width:140px;height:90px;border-radius:8px;background:#cfd8c4;border:3px solid #39414d}
+.mt-hero .fl i{position:absolute;width:18px;height:18px;border-radius:50%}
+.mt-hero .fl .r{background:#e2574c}.mt-hero .fl .b{background:#2d63a6}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="crumb">6개월차 · 1–2주차 · 유니티 실습</div>
+  <h1>멀티 술래잡기 만들기<span class="sub">Photon으로 친구와 같은 판에서, 처음부터 직접</span></h1>
+  <p class="lead">각자의 컴퓨터에서 같은 방에 들어가 술래잡기를 해요. 접속 → 방 → 큐브 동기화까지 만들고, 메시지(RPC)로 술래를 넘기고, 방장이 시작하면 다 같이 씬을 옮기고, 모두가 같은 남은 시간을 보게 해요. 테스트는 <b>빌드한 게임 + 에디터</b>처럼 두 개를 켜고 해요.</p>
+</header>
+
+<div class="hero" aria-label="PC 두 대 화면에 같은 판, 빨간 술래와 파란 플레이어가 같은 자리에 보이는 그림">
+  <div class="mt-hero"><div class="pc"><small>PC A (방장)</small><div class="fl"><i class="r" style="left:30%;top:40%"></i><i class="b" style="left:62%;top:58%"></i></div></div><span class="eq">⇄</span><div class="pc"><small>PC B</small><div class="fl"><i class="r" style="left:30%;top:40%"></i><i class="b" style="left:62%;top:58%"></i></div></div></div>
+</div>
+
+<nav class="steps" aria-label="학습 단계">
+  <a href="#s1"><b>1</b>무엇을 만들까?</a><a href="#s2"><b>2</b>1단계: 접속과 큐브 동기화</a><a href="#s3"><b>3</b>2단계: 로비와 씬 전환 (2/2)</a><a href="#s4"><b>4</b>3단계: 술래 넘기기 RPC</a><a href="#s5"><b>5</b>4단계: 시간 동기화</a><a href="#s6"><b>6</b>미리 해 보기</a><a href="#s7"><b>7</b>이럴 땐?</a><a href="#s8"><b>8</b>더 해 보기</a>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>무엇을 만들까?</h2>
+  <div class="key">2~4명이 같은 방에 모이면 방장이 "시작"을 눌러요. 처음 술래(빨강)가 다른 사람에게 닿으면 술래가 넘어가고, 60초가 끝났을 때 술래인 사람이 져요.</div>
+  <div class="cards">
+    <div class="card"><span class="w">Lobby 씬</span><span class="e">접속하고 방에 들어가요. 몇 명 모였는지 보이고, 방장에게만 "시작" 버튼이 보여요.</span></div>
+    <div class="card"><span class="w">Game 씬</span><span class="e">각자 자기 캐릭터(Capsule)를 만들고 움직여요. 술래는 빨간색, 위에 남은 시간.</span></div>
+    <div class="card"><span class="w">NetPlayer (Resources 프리팹)</span><span class="e">Photon View, Photon Transform View, 이동·술래 스크립트.</span></div>
+  </div>
+  <div class="uses"><a href="u-photon.html">멀티플레이와 Photon 기초</a><a href="u-3d.html">3D 기초</a><a href="u-scene.html">씬 전환</a><a href="u-canvas.html">UI (Canvas)</a><a href="u-fps.html">FPS (Distance)</a></div>
+  <div class="think"><b>만들기 전에 생각해 보기</b>"술래가 누구인지"는 컴퓨터마다 따로 있는 값이에요. PC A에서 술래가 바뀌었을 때, PC B도 같이 바뀌려면 무엇이 필요할까요?</div>
+  <details><summary>답 보기</summary><div class="ans"><p>PC A가 "이제 B가 술래야"라고 <b>모두에게 메시지를 보내야</b> 해요. 그게 RPC예요. 위치는 Photon Transform View가 계속 보내 주지만, 술래 같은 "사건"은 직접 보내야 해요.</p><p>순서: ① 접속·방 ② 캐릭터 만들고 내 것만 움직이기(큐브 동기화)까지가 <b>1/2</b>(1주차). ③ 로비와 다 같이 씬 전환 ④ RPC로 술래 넘기기 ⑤ 같은 남은 시간이 <b>2/2</b>(2주차)예요.</p></div></details>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>1단계: 접속과 큐브 동기화 (1/2)</h2>
+  <div class="step"><h3>1-1. 준비</h3>
+    <p class="todo">할 일: PUN 2를 넣고 App ID를 넣어요. 바닥(Plane), 위에서 내려다보는 카메라 (0, 15, -8), 회전 X 60을 놓아요.</p>
+    <details><summary>힌트</summary><div class="ans"><p>설치와 App ID 넣는 법은 <a href="u-photon.html">멀티플레이와 Photon 기초</a>에 있어요. 이번 판은 모두가 같은 화면을 보는 고정 카메라라서 카메라 동기화는 필요 없어요.</p></div></details>
+  </div>
+  <div class="step"><h3>1-2. 접속하고 방에 들어가기</h3>
+    <p class="todo">할 일: Launcher 스크립트로 시작하자마자 서버에 접속하고, 접속되면 "Tag" 방에 들어가요(없으면 만들기, 최대 4명). 화면에 "접속 중…" → "방 입장! 2명"처럼 상태를 보여 줘요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>"접속이 끝나면" 알려 주는 함수는 우리가 부르는 걸까요, Photon이 불러 주는 걸까요? 그런 함수를 받으려면 무엇을 상속해요?</li><li>방에 들어간 순간 알려 주는 함수 이름은?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><code class="i">MonoBehaviourPunCallbacks</code>를 상속하고 <code class="i">override</code>로 <code class="i">OnConnectedToMaster</code>, <code class="i">OnJoinedRoom</code>을 받아요. 인원은 <code class="i">PhotonNetwork.CurrentRoom.PlayerCount</code>.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">using UnityEngine;
+using Photon.Pun;
+using Photon.Realtime;
+using TMPro;
+
+public class Launcher : MonoBehaviourPunCallbacks
+{
+    public TMP_Text stateText;
+
+    void Start()
+    {
+        stateText.text = "접속 중…";
+        PhotonNetwork.ConnectUsingSettings();
+    }
+
+    public override void OnConnectedToMaster()
+    {
+        stateText.text = "방 찾는 중…";
+        PhotonNetwork.JoinOrCreateRoom("Tag", new RoomOptions { MaxPlayers = 4 }, TypedLobby.Default);
+    }
+
+    public override void OnJoinedRoom()
+    {
+        stateText.text = "방 입장! " + PhotonNetwork.CurrentRoom.PlayerCount + "명";
+    }
+}</pre></div></details>
+  </div>
+  <div class="step"><h3>1-3. 내 캐릭터 만들고 내 것만 움직이기</h3>
+    <p class="todo">할 일: Capsule 프리팹(NetPlayer)에 Photon View와 Photon Transform View를 붙여 <b>Resources</b> 폴더에 넣고, 방에 들어가면 각자 하나씩 만들어요. 방향키로는 <b>내 캐릭터만</b> 움직여요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>그냥 Instantiate로 만들면 다른 사람 화면에도 생길까요?</li><li>방에 3명이 있으면 내 화면에 NetPlayer가 3개예요. 셋 다 같은 스크립트가 붙어 있는데, 방향키를 누르면?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>모두의 화면에 생기게 하려면 <code class="i">PhotonNetwork.Instantiate("NetPlayer", …)</code>, 프리팹은 Resources 폴더에. 움직이기 전에 <code class="i">if (!photonView.IsMine) return;</code>로 남의 것은 건너뛰어요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">// Launcher의 OnJoinedRoom 안에 추가 (2단계에서 Game 씬으로 옮겨요)
+Vector3 pos = new Vector3(Random.Range(-4f, 4f), 1f, Random.Range(-4f, 4f));
+PhotonNetwork.Instantiate("NetPlayer", pos, Quaternion.identity);</pre>
+<pre class="code cs">using UnityEngine;
+using Photon.Pun;
+
+public class NetPlayer : MonoBehaviourPun
+{
+    public float speed = 5f;
+
+    void Update()
+    {
+        if (!photonView.IsMine) return;            // 남의 캐릭터는 건드리지 않아요
+
+        float h = Input.GetAxis("Horizontal");
+        float v = Input.GetAxis("Vertical");
+        transform.Translate(new Vector3(h, 0f, v) * speed * Time.deltaTime);
+    }
+}</pre><p>Photon View의 Observed Components에 Photon Transform View가 들어 있는지 확인해요. 빌드한 게임 하나와 에디터 Play를 같이 켜서 서로 움직이는 게 보이면 <b>큐브 동기화 완성, 1/2 끝</b>이에요.</p></div></details>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>2단계: 로비와 다 같이 씬 전환 (2/2)</h2>
+  <div class="step"><h3>2-1. 방장만 보이는 시작 버튼</h3>
+    <p class="todo">할 일: 지금 씬 이름을 Lobby로 하고 "시작" 버튼을 놓아요. 버튼은 <b>방장(Master Client)</b>에게만 보이고, 사람이 들어오거나 나가면 인원 글자가 바뀌어요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>내가 방장인지는 어떻게 알까요?</li><li>다른 사람이 들어오거나 나간 걸 알려 주는 콜백이 있어요. 이름을 짐작해 보세요.</li><li>방장이 나가면 방장이 바뀌어요. 그때 버튼은?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><code class="i">PhotonNetwork.IsMasterClient</code>. 콜백은 <code class="i">OnPlayerEnteredRoom</code>, <code class="i">OnPlayerLeftRoom</code>, 방장이 바뀌면 <code class="i">OnMasterClientSwitched</code>. 세 곳에서 같은 함수 <code class="i">Refresh()</code>를 불러요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">public GameObject startButton;
+
+public override void OnJoinedRoom() { Refresh(); }
+public override void OnPlayerEnteredRoom(Player p) { Refresh(); }
+public override void OnPlayerLeftRoom(Player p) { Refresh(); }
+public override void OnMasterClientSwitched(Player p) { Refresh(); }
+
+void Refresh()
+{
+    stateText.text = "방 입장! " + PhotonNetwork.CurrentRoom.PlayerCount + "명";
+    startButton.SetActive(PhotonNetwork.IsMasterClient);
+}</pre><p><code class="i">Player</code>는 <code class="i">using Photon.Realtime;</code>에 있는 "방에 들어온 사람"이에요.</p></div></details>
+  </div>
+  <div class="step"><h3>2-2. 다 같이 Game 씬으로</h3>
+    <p class="todo">할 일: 방장이 시작을 누르면 방 안 <b>모두가</b> Game 씬으로 가요. 캐릭터 만들기는 Game 씬으로 옮겨요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li><code class="i">SceneManager.LoadScene("Game")</code>을 쓰면 누가 씬을 옮길까요?</li><li>캐릭터를 Lobby에서 만들면 씬이 바뀔 때 어떻게 될까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>SceneManager는 <b>내 컴퓨터만</b> 옮겨요. 모두 같이 가려면 접속 전에 <code class="i">PhotonNetwork.AutomaticallySyncScene = true;</code>, 방장이 <code class="i">PhotonNetwork.LoadLevel("Game")</code>. 캐릭터는 씬이 바뀌면 사라지니까 Game 씬의 스크립트 Start에서 만들어요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">// Launcher
+void Start()
+{
+    PhotonNetwork.AutomaticallySyncScene = true;   // 접속 전에!
+    stateText.text = "접속 중…";
+    PhotonNetwork.ConnectUsingSettings();
+}
+
+public void OnClickStart()                         // 시작 버튼 On Click ()
+{
+    PhotonNetwork.CurrentRoom.IsOpen = false;      // 게임 중엔 새로 못 들어오게
+    PhotonNetwork.LoadLevel("Game");
+}</pre>
+<pre class="code cs">// Game 씬의 빈 오브젝트 GameSpawner
+public class GameSpawner : MonoBehaviour
+{
+    void Start()
+    {
+        Vector3 pos = new Vector3(Random.Range(-4f, 4f), 1f, Random.Range(-4f, 4f));
+        PhotonNetwork.Instantiate("NetPlayer", pos, Quaternion.identity);
+    }
+}</pre><p>OnJoinedRoom에 있던 Instantiate는 지워요. Lobby와 Game 둘 다 <b>Build Profiles</b>의 씬 목록에 넣어요.</p></div></details>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>3단계: RPC로 술래 넘기기 (메시지 보내기)</h2>
+  <div class="step"><h3>3-1. 처음 술래 정하고 모두에게 알리기</h3>
+    <p class="todo">할 일: NetPlayer에 <code class="i">isTagger</code>와 SetTagger(bool) 함수를 만들어요. 술래면 빨강, 아니면 파랑. 게임이 시작되면 <b>방장의 캐릭터</b>가 첫 술래예요. 모든 PC에서 똑같이 보여야 해요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>SetTagger(true)를 그냥 부르면 누구 화면에서만 빨개질까요?</li><li>RPC로 받을 함수에는 무슨 표시를 붙여야 했죠?</li><li>방장보다 늦게 Game 씬에 들어온 사람은 이미 지나간 RPC를 못 받아요. 어떻게 할까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p><code class="i">[PunRPC]</code>를 붙이고 <code class="i">photonView.RPC("SetTagger", …, true)</code>. 늦게 온 사람도 받게 하려면 <button type="button" class="term" data-pop="buffered">RpcTarget.AllBuffered</button>를 써요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">public bool isTagger = false;
+float noTag = 0f;                                  // 술래가 된 직후 잠깐 못 잡게
+
+void Start()
+{
+    if (photonView.IsMine &amp;&amp; PhotonNetwork.IsMasterClient)
+        photonView.RPC("SetTagger", RpcTarget.AllBuffered, true);
+}
+
+[PunRPC]
+void SetTagger(bool on)
+{
+    isTagger = on;
+    GetComponent&lt;Renderer&gt;().material.color = on ? Color.red : Color.blue;
+    if (on) noTag = 1f;                            // 1초 동안은 다시 못 잡아요
+}</pre></div></details>
+  </div>
+  <div class="step"><h3>3-2. 닿으면 술래 넘기기</h3>
+    <p class="todo">할 일: 내가 술래이고 다른 플레이어와 1.2보다 가까우면, 그 사람을 술래로, 나는 술래 아님으로 바꿔요. 모든 PC에 알려요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>이 검사를 모든 PC의 모든 NetPlayer가 하면 한 번 잡을 때 RPC가 몇 번 갈까요? 누구 한 명만 하면 될까요?</li><li>다른 플레이어들은 어떻게 찾을까요? 그 사람의 SetTagger는 누구의 photonView로 불러야 할까요?</li><li>잡자마자 바로 되잡기를 막으려면? (3-1의 noTag)</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>검사는 <b>술래 본인의 컴퓨터에서, 자기 캐릭터(IsMine)만</b> 해요. 다른 플레이어는 <code class="i">FindObjectsByType&lt;NetPlayer&gt;(FindObjectsSortMode.None)</code>, 거리는 <code class="i">Vector3.Distance</code>. 상대를 바꿀 땐 <b>상대의</b> photonView로 RPC를 보내요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">void Update()
+{
+    if (!photonView.IsMine) return;
+    // (이동 코드)
+
+    noTag -= Time.deltaTime;
+    if (!isTagger || noTag &gt; 0f) return;
+
+    foreach (NetPlayer other in FindObjectsByType&lt;NetPlayer&gt;(FindObjectsSortMode.None))
+    {
+        if (other == this) continue;
+        if (Vector3.Distance(transform.position, other.transform.position) &lt; 1.2f)
+        {
+            other.photonView.RPC("SetTagger", RpcTarget.AllBuffered, true);   // 너 술래
+            photonView.RPC("SetTagger", RpcTarget.AllBuffered, false);        // 나는 해방
+            break;
+        }
+    }
+}</pre><p>잡힌 사람은 SetTagger(true)에서 noTag가 1이 돼서, 1초 동안 되잡지 못해요.</p></div></details>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>4단계: 모두 같은 남은 시간 (시간 동기화)</h2>
+  <div class="step"><h3>4-1. 시작 시각을 한 번만 보내기</h3>
+    <p class="todo">할 일: 화면 위에 "남은 시간 42"를 보여 줘요. 모든 PC에서 같은 숫자여야 해요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>각자 <code class="i">Time.time</code>으로 60초를 세면 왜 PC마다 숫자가 다를까요?</li><li>모두가 같은 값을 보는 시계가 있다면, 무엇을 딱 한 번만 보내면 될까요?</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>Time.time은 <b>각자 게임을 켠 뒤</b>부터 센 시간이라 다 달라요. 모두가 같은 값을 보는 시계는 <button type="button" class="term" data-pop="ptime">PhotonNetwork.Time</button>이에요. 방장이 "시작 시각"을 RPC로 한 번 보내고, 각자 <code class="i">60 - (지금 - 시작)</code>을 계산해요.</p></div></details>
+    <details><summary>정답 코드 보기</summary><div class="ans"><pre class="code cs">// Game 씬의 TagTimer (이 오브젝트에도 Photon View를 붙여요)
+using UnityEngine;
+using Photon.Pun;
+using TMPro;
+
+public class TagTimer : MonoBehaviourPun
+{
+    public TMP_Text timeText;
+    double startTime = -1;
+
+    void Start()
+    {
+        if (PhotonNetwork.IsMasterClient)
+            photonView.RPC("SetStart", RpcTarget.AllBuffered, PhotonNetwork.Time);
+    }
+
+    [PunRPC]
+    void SetStart(double t)
+    {
+        startTime = t;
+    }
+
+    void Update()
+    {
+        if (startTime &lt; 0) return;                 // 아직 시작 시각을 못 받았어요
+        double remain = 60 - (PhotonNetwork.Time - startTime);
+        timeText.text = "남은 시간 " + Mathf.Max(0, (int)remain);
+    }
+}</pre><p>PhotonNetwork.Time은 <b>double</b>(아주 정밀한 실수)이라 변수도 double로 받아요.</p></div></details>
+  </div>
+  <div class="step"><h3>4-2. 끝나면 결과 보여 주기</h3>
+    <p class="todo">할 일: 남은 시간이 0이 되면 움직임을 멈추고, 내가 술래면 "졌어요!", 아니면 "살았어요!"를 보여 줘요.</p>
+    <div class="think"><b>생각해 보기</b><ul><li>"내 캐릭터"는 NetPlayer 여러 개 중 어떻게 골라요?</li><li>결과는 RPC로 보내야 할까요, 각자 계산해도 될까요? (술래 정보와 시간이 이미 모두 같아요)</li></ul></div>
+    <details><summary>힌트</summary><div class="ans"><p>NetPlayer 중 <code class="i">photonView.IsMine</code>인 것이 내 것이에요. 술래와 시간이 모든 PC에서 같으니 결과는 <b>각자 계산해도 같아요</b>. 멈추기는 NetPlayer에 <code class="i">public static bool over</code>를 두고 이동 앞에서 검사해요.</p></div></details>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>미리 해 보기</h2>
+  <p>컴퓨터 두 대를 나란히 흉내 냈어요. 왼쪽 PC A는 방장이고 빨간 술래를, 오른쪽 PC B는 파란 플레이어를 조종해요. 체크를 끄면 그 코드를 안 쓴 상태예요. PC B는 A보다 <b>7초 늦게</b> 게임을 켰어요.</p>
+  <div class="lab">
+    <div class="dg-steps" id="mt-steps"></div>
+    <div class="mt-pcs" id="mt-pcs"></div>
+    <div><div class="lbl">Console</div><div class="ucon3" id="mt-con"></div></div>
+    <div class="lab-row"><button type="button" id="mt-reset">처음으로</button></div>
+    <div class="lab-note" id="mt-note" aria-live="polite">PC A의 버튼으로 빨간 술래를 파랑에게 붙여 보세요.</div>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>이럴 땐?</h2>
+  <div class="err"><div class="err-sym"><span class="s1">상대 화면에 내 캐릭터가 안 생겨요</span><span class="msg">내 화면에만 Capsule 하나</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>보통 Instantiate를 썼거나, 프리팹이 Resources 폴더에 없어요(이때는 Console에 에러).</span></div>
+      <div class="row"><b>어떻게?</b><span><code class="i">PhotonNetwork.Instantiate("NetPlayer", …)</code>, 프리팹은 Assets/Resources 안에. 이름 글자도 똑같이.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">방향키로 남의 캐릭터까지 움직여요</span><span class="msg">상대 캐릭터가 덜덜 떨려요</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">if (!photonView.IsMine) return;</code>이 없어서 내 화면의 모든 NetPlayer가 내 키를 받아요. 주인 PC가 보내는 위치와 싸워서 떨려요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Update 맨 앞에 IsMine 검사를 넣어요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">상대가 안 움직이는 것처럼 보여요</span><span class="msg">상대 화면에선 잘 움직인대요</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Photon Transform View가 없거나, Photon View의 Observed Components에 안 들어 있어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>프리팹에 Photon Transform View를 붙이고, Photon View의 Observed 목록에 넣어요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">RPC를 못 찾는다는 에러</span><span class="msg">RPC method 'SetTagger(Boolean)' not found …</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>받는 함수에 <code class="i">[PunRPC]</code>를 안 붙였거나, 글자 이름이 달라요(대소문자도).</span></div>
+      <div class="row"><b>어떻게?</b><span>함수 바로 위에 [PunRPC], RPC("…")의 이름을 함수 이름과 똑같이.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">늦게 들어온 사람 화면에서만 술래가 파래요</span><span class="msg">다른 PC에선 빨간데…</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">RpcTarget.All</code>은 <b>보낸 순간 방에 있던 사람</b>에게만 가요. 그 뒤에 들어온 사람은 못 받아요.</span></div>
+      <div class="row"><b>어떻게?</b><span>술래·시작 시각처럼 "지금 상태"를 알려 주는 RPC는 <code class="i">RpcTarget.AllBuffered</code>로 보내요.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">시작을 눌렀는데 방장만 Game 씬으로 가요</span><span class="msg">다른 사람은 Lobby에 그대로</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span><code class="i">SceneManager.LoadScene</code>을 썼거나, AutomaticallySyncScene을 접속 <b>전에</b> true로 안 했어요.</span></div>
+      <div class="row"><b>어떻게?</b><span>Start 맨 앞에 <code class="i">PhotonNetwork.AutomaticallySyncScene = true;</code>, 시작은 <code class="i">PhotonNetwork.LoadLevel("Game")</code>.</span></div></div></div>
+  <div class="err"><div class="err-sym"><span class="s1">남은 시간이 PC마다 달라요</span><span class="msg">A는 42, B는 49</span></div>
+    <div class="err-body"><div class="row"><b>왜?</b><span>Time.time이나 각자 deltaTime으로 셌어요. PC마다 켠 시각이 달라요.</span></div>
+      <div class="row"><b>어떻게?</b><span>방장이 <code class="i">PhotonNetwork.Time</code>으로 시작 시각을 한 번 보내고, 다들 PhotonNetwork.Time으로 빼서 계산해요.</span></div></div></div>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>더 해 보기</h2>
+  <div class="q"><div class="q-head"><b>도전 1</b><span class="q-type">UI</span></div><p>Lobby에서 닉네임을 입력받아, 캐릭터 머리 위에 이름을 띄워 보세요.</p>
+    <details><summary>힌트</summary><div class="ans"><p>접속 전에 <code class="i">PhotonNetwork.NickName = 입력칸.text;</code>. NetPlayer에서는 <code class="i">photonView.Owner.NickName</code>으로 그 캐릭터 주인의 이름을 읽어요. 머리 위 글자는 World Space Canvas나 3D TextMeshPro로.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>도전 2</b><span class="q-type">RPC</span></div><p>술래가 바뀔 때 모든 PC에서 "철수가 술래!" 알림이 2초 동안 떠요.</p>
+    <details><summary>힌트</summary><div class="ans"><p>SetTagger(true) 안에서 <code class="i">photonView.Owner.NickName</code>을 알림 글자에 넣어요. SetTagger 자체가 이미 모든 PC에서 불리니까 RPC를 또 보낼 필요가 없어요.</p></div></details></div>
+  <div class="q"><div class="q-head"><b>도전 3</b><span class="q-type hard">방</span></div><p>방 이름을 입력해서 친구끼리만 같은 방에 들어가게 해 보세요.</p>
+    <details><summary>힌트</summary><div class="ans"><p><code class="i">JoinOrCreateRoom(방이름칸.text, …)</code>. 버튼을 눌렀을 때 들어가도록, OnConnectedToMaster에서는 버튼만 켜 둬요. 방이 꽉 찼을 때 불리는 <code class="i">OnJoinRoomFailed</code>도 받아서 알려 줘요.</p></div></details></div>
+  <div class="links">
+    <div class="lk"><span class="when">6개월차 3–4주차</span><span class="what">간단한 게임 제작</span><span class="why">지금까지 만든 게임 중 하나를 골라 멀티로 바꿔 봐도 좋아요</span></div>
+    <div class="lk"><span class="when">5개월차</span><span class="what">FPS 만들기</span><span class="why">Distance로 가까운지 재는 방법을 처음 쓴 곳이에요</span></div>
+    <div class="lk"><span class="when">6개월차 1주차</span><span class="what">멀티플레이와 Photon 기초</span><span class="why">IsMine, RPC를 두 PC로 직접 눌러 보는 실습이 있어요</span></div>
+  </div>
+</section>
+<dialog class="pop" id="pop-buffered" aria-labelledby="pop-buffered-t"><div class="pop-in">
+  <button type="button" class="pop-x" data-close>닫기 ✕</button>
+  <h3 id="pop-buffered-t">RpcTarget.All과 AllBuffered</h3>
+  <p><b>All</b>은 방송이에요. 지금 방에 있는 사람만 들어요. <b>AllBuffered</b>는 방송하면서 <b>게시판에도 붙여 두는</b> 거예요. 나중에 들어온 사람은 게시판에 붙은 메시지를 차례로 받아요.</p>
+  <div class="lab-row"><button type="button" id="bf-send" class="primary">A: SetTagger RPC 보내기</button><button type="button" id="bf-join">C: 늦게 입장</button><label for="bf-buf" style="min-width:0"><input type="checkbox" id="bf-buf" checked> AllBuffered</label><button type="button" id="bf-reset">처음으로</button></div>
+  <div class="screen" id="bf-out" style="white-space:pre;font-size:14px"></div>
+  <p class="note-small" style="margin-top:10px">게시판에 붙은 RPC는 보낸 사람이 방을 나가면 같이 지워져요. 계속 바뀌는 위치 같은 건 RPC 말고 Photon Transform View로 보내요.</p>
+</div></dialog>
+<dialog class="pop" id="pop-ptime" aria-labelledby="pop-ptime-t"><div class="pop-in">
+  <button type="button" class="pop-x" data-close>닫기 ✕</button>
+  <h3 id="pop-ptime-t">PhotonNetwork.Time이 뭐예요?</h3>
+  <p>방 안 <b>모든 컴퓨터가 같은 값을 보는 시계</b>예요(초, double). 각자의 Time.time은 "내가 게임을 켠 뒤 몇 초"라서 사람마다 달라요.</p>
+  <div class="tablewrap"><table><thead><tr><th></th><th>PC A (먼저 켬)</th><th>PC B (7초 늦게)</th></tr></thead><tbody id="pt-body"></tbody></table></div>
+  <p>그래서 "시작 시각" 하나만 PhotonNetwork.Time으로 보내면, 각자 <code class="i">PhotonNetwork.Time - 시작 시각</code>으로 똑같이 몇 초 지났는지 알 수 있어요.</p>
+</div></dialog>
+<footer>유니티 기초 학습 자료 · 멀티 술래잡기 만들기 · 이전: 멀티플레이와 Photon 기초</footer>
+
+</div>
+<script>
+window.addEventListener('DOMContentLoaded',function(){
+  const $=id=>document.getElementById(id);
+  const hl=(s,cs)=>window.hlC?window.hlC(s,cs):s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  document.querySelectorAll('[data-pop]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById('pop-'+b.dataset.pop);if(!d)return;if(d.showModal)d.showModal();else d.setAttribute('open','');}));
+  document.querySelectorAll('dialog.pop').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close?d.close():d.removeAttribute('open');d.addEventListener('click',e=>{if(e.target===d)d.close();});});
+  /* AllBuffered 창 */
+  let BF;
+  function bfReset(){BF={inRoom:['A','B'],got:{A:false,B:false,C:false},buffer:false,sent:false};bfDraw('A, B가 방에 있어요.');}
+  function bfDraw(msg){$('bf-out').textContent=msg+'\n\n'+['A','B','C'].map(p=>'PC '+p+': '+(BF.inRoom.includes(p)?'방 안':'아직 밖')+'  술래 '+(BF.got[p]?'빨강 (받음)':'파랑 (못 받음)')).join('\n')+(BF.buffer?'\n\n게시판: SetTagger(true) 붙어 있음':'');}
+  $('bf-send').onclick=()=>{BF.inRoom.forEach(p=>BF.got[p]=true);BF.buffer=$('bf-buf').checked;BF.sent=true;bfDraw('A가 RPC를 보냈어요 ('+(BF.buffer?'AllBuffered':'All')+').');};
+  $('bf-join').onclick=()=>{if(BF.inRoom.includes('C'))return;BF.inRoom.push('C');if(BF.buffer)BF.got.C=true;bfDraw(BF.buffer?'C가 들어오자마자 게시판의 RPC를 받았어요.':BF.sent?'C는 이미 지나간 방송을 못 들었어요. C 화면만 술래가 파래요.':'C가 들어왔어요.');};
+  $('bf-reset').onclick=bfReset;bfReset();
+  /* PhotonNetwork.Time 창 */
+  const T0=performance.now();
+  setInterval(()=>{if(!$('pop-ptime').open)return;const e=(performance.now()-T0)/1000;
+    $('pt-body').innerHTML='<tr><td>Time.time</td><td class="m">'+(e+30).toFixed(1)+'</td><td class="m">'+(e+23).toFixed(1)+'</td></tr><tr><td>PhotonNetwork.Time</td><td class="m">'+(81234.5+e).toFixed(1)+'</td><td class="m">'+(81234.5+e).toFixed(1)+'</td></tr>';},100);
+
+  /* 미리 해 보기: PC 두 대 */
+  const STEPS=[['mine','if (!photonView.IsMine) return;','1-3'],['sync','Photon Transform View','1-3'],['rpc','SetTagger를 RPC로','3-2'],['ptime','PhotonNetwork.Time으로 시간','4-1']];
+  const ON={mine:true,sync:true,rpc:true,ptime:true};
+  $('mt-steps').innerHTML=STEPS.map(([k,t,n])=>'<label><input type="checkbox" data-k="'+k+'"'+(ON[k]?' checked':'')+'>'+t+'<small>'+n+'</small></label>').join('');
+  $('mt-steps').querySelectorAll('input').forEach(el=>el.onchange=()=>{ON[el.dataset.k]=el.checked;reset();});
+  const NM=['A','B'];
+  $('mt-pcs').innerHTML=NM.map((n,k)=>'<div class="mt-pc" id="mt-pc'+k+'"><div class="hd">PC '+n+(k?' (7초 늦게 켬)':' (방장)')+'<span id="mt-t'+k+'"></span></div><canvas id="mt-cv'+k+'" width="240" height="160" aria-label="PC '+n+' 화면"></canvas><div class="pad">'+[['l','◀'],['u','▲'],['d','▼'],['r','▶']].map(([d,s])=>'<button type="button" data-pc="'+k+'" data-d="'+d+'" aria-label="PC '+n+' '+d+'">'+s+'</button>').join('')+'</div></div>').join('');
+  let V,TG,cool,t0,logs=[],K=[{},{}];
+  function log(t){logs.push(t);if(logs.length>6)logs.shift();$('mt-con').textContent=logs.join('\n');$('mt-con').scrollTop=1e6;}
+  function reset(){V=[[{x:-3,y:0},{x:3,y:1}],[{x:-3,y:0},{x:3,y:1}]];TG=[0,0];cool=0;t0=performance.now();logs=[];$('mt-con').innerHTML='<span class="dim">Console 창이 비어 있어요</span>';$('mt-note').textContent='PC A의 버튼으로 빨간 술래를 파랑에게 붙여 보세요.';}
+  const D={l:[-1,0],r:[1,0],u:[0,1],d:[0,-1]};
+  function tick(){
+    const dt=.05;cool-=dt;
+    for(let k=0;k<2;k++)for(const d in K[k])if(K[k][d]){const [dx,dy]=D[d];const who=ON.mine?[k]:[0,1];
+      who.forEach(i=>{V[k][i].x=Math.max(-5.5,Math.min(5.5,V[k][i].x+dx*4*dt));V[k][i].y=Math.max(-3.5,Math.min(3.5,V[k][i].y+dy*4*dt));});
+      if(!ON.mine)$('mt-note').textContent='IsMine 검사가 없어서 PC '+NM[k]+'의 키가 두 캐릭터를 다 움직여요. 남의 캐릭터는 주인이 보낸 위치와 싸워서 떨려요.';}
+    if(ON.sync){for(let i=0;i<2;i++){const o=V[i][i],c=V[1-i][i];if(!ON.mine&&(c.x!==o.x||c.y!==o.y)){c.x+=(o.x-c.x)*.5;c.y+=(o.y-c.y)*.5;}else{c.x=o.x;c.y=o.y;}}}
+    else if(Object.values(K[0]).some(Boolean)||Object.values(K[1]).some(Boolean))$('mt-note').textContent='Transform View가 없어서 상대 화면의 내 캐릭터는 처음 자리에 그대로예요.';
+    for(let k=0;k<2;k++){if(TG[k]!==k||cool>0)continue;const a=V[k][0],b=V[k][1];if(Math.hypot(a.x-b.x,a.y-b.y)<1.2){const nt=1-k;cool=1;
+      if(ON.rpc){TG[0]=TG[1]=nt;log('PC '+NM[k]+': photonView.RPC("SetTagger", AllBuffered) → A, B 모두 '+NM[nt]+'가 술래');$('mt-note').textContent='잡았어요! 두 화면 모두 술래가 바뀌었어요. 이제 PC '+NM[nt]+'가 쫓아요.';}
+      else{TG[k]=nt;log('PC '+NM[k]+': SetTagger(true)를 그냥 호출 → PC '+NM[k]+' 화면에서만 바뀜');$('mt-note').textContent='RPC 없이 함수만 불러서 PC '+NM[k]+' 화면에서만 술래가 바뀌었어요. 두 화면의 술래가 달라요!';}}}
+    const e=(performance.now()-t0)/1000;
+    for(let k=0;k<2;k++){const r=ON.ptime?60-e:60-e+(k?7:0);$('mt-t'+k).textContent='남은 시간 '+Math.max(0,Math.ceil(r));draw(k);}
+    if(!ON.ptime&&e<4)$('mt-note').textContent='Time.time으로 세서 PC B가 7초 더 남았다고 보여요.';
+  }
+  function draw(k){const c=$('mt-cv'+k),x=c.getContext('2d'),W=c.width,H=c.height,U=20,sx=v=>W/2+v*U,sy=v=>H/2-v*U;
+    x.fillStyle='#cfd8c4';x.fillRect(0,0,W,H);x.strokeStyle='#39414d';x.lineWidth=4;x.strokeRect(2,2,W-4,H-4);
+    for(let i=0;i<2;i++){const p=V[k][i];x.beginPath();x.arc(sx(p.x),sy(p.y),9,0,7);x.fillStyle=TG[k]===i?'#e2574c':'#2d63a6';x.fill();
+      if(i===k){x.lineWidth=3;x.strokeStyle='#f5c64a';x.stroke();}x.fillStyle='#1d2533';x.font='bold 10px sans-serif';x.textAlign='center';x.fillText(NM[i]+'의 것',sx(p.x),sy(p.y)-13);x.textAlign='left';}}
+  document.querySelectorAll('.mt-pc [data-d]').forEach(b=>{const k=+b.dataset.pc,d=b.dataset.d;b.addEventListener('pointerdown',e=>{e.preventDefault();K[k][d]=true;});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>K[k][d]=false));});
+  $('mt-reset').onclick=reset;reset();
+  setInterval(()=>{if(!document.hidden)tick();},50);
+
+});
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const RX=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|NULL|typedef|new|delete|nullptr)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  const CSK=/^(public|private|protected|class|using|static|string|bool|true|false|foreach|in|var|null|this|override|ref|out|base|namespace)$/;
+  const CK=/^(int|float|double|char|void|if|else|for|while|do|return|switch|case|break|continue|default|struct|const|long|unsigned|sizeof|new|delete|typedef)$/;
+  const RXC=/(\/\/[^\n]*)|(\$?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(#\w+)|\b([A-Za-z_]\w*)\b|\b(\d+(?:\.\d+)?f?)\b/g;
+  function hlCs(src){let out='',last=0;src.replace(RXC,(m,c,s,p,w,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;const kw=w&&(CSK.test(w)||CK.test(w));out+=(w&&!kw)?esc(m):'<span class="'+(c?'c':s?'s':(p||kw)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  function hl(src,cs){if(cs)return hlCs(src);let out='',last=0;src.replace(RX,(m,c,s,p,k,n,i)=>{out+=esc(src.slice(last,i));last=i+m.length;out+='<span class="'+(c?'c':s?'s':(p||k)?'k':'nm')+'">'+esc(m)+'</span>';return m;});return out+esc(src.slice(last));}
+  window.hlC=hl;
+  document.querySelectorAll('pre.code').forEach(p=>{p.innerHTML=hl(p.textContent,p.classList.contains('cs'))});
+  function build(root,T){
+  if(!T||!root) return;
+  root.className='tracer';
+  root.innerHTML='<div class="tr-body"><div class="tr-code"></div><div class="tr-state"><div><div class="lbl">'+(T.memLabel||'지금 있는 변수')+'</div><div class="tr-mem"></div></div><div><div class="lbl">'+(T.outLabel||'화면에 나온 글자')+'</div><div class="tr-out"></div></div><div class="tr-note" aria-live="polite"></div></div></div><div class="tr-ctrl"><button type="button" data-a="reset">처음으로</button><button type="button" data-a="prev">한 줄 뒤로</button><button type="button" data-a="next" class="primary">다음 줄 실행</button><span class="pos"></span></div>';
+  const q=s=>root.querySelector(s);
+  q('.tr-code').innerHTML=T.code.map((l,i)=>'<div class="tr-line"><span class="ln">'+(i+1)+'</span><span>'+(hl(l,T.cs)||' ')+'</span></div>').join('');
+  const lines=[...root.querySelectorAll('.tr-line')];
+  let step=0;
+  function stateAt(n){const mem={};let out='';for(let i=0;i<n;i++){const s=T.steps[i];if(s.mem)for(const k in s.mem){if(s.mem[k]===null)delete mem[k];else mem[k]=s.mem[k];}if(s.out)out+=s.out;}return{mem,out};}
+  function show(v){
+    if(Array.isArray(v))return '<div class="arr">'+v.map((x,i)=>'<div class="ac"><span class="cell">'+esc(x)+'</span><small>['+i+']</small></div>').join('')+'</div>';
+    if(v&&typeof v==='object'&&v.f)return '<div class="rec">'+Object.keys(v.f).map(k=>'<span>'+esc(k)+' : <b>'+esc(v.f[k])+'</b></span>').join('')+'</div>'+(v.a?'<small>'+esc(v.a)+'</small>':'');
+    if(v&&typeof v==='object')return '<span class="cell">'+esc(v.v)+'</span><small>'+esc(v.a)+'</small>';
+    return '<span class="cell">'+esc(v)+'</span>';
+  }
+  function render(){
+    const cur=stateAt(step),prev=stateAt(Math.max(0,step-1));
+    lines.forEach((el,i)=>el.classList.toggle('on',step>0&&T.steps[step-1].ln===i));
+    const keys=Object.keys(cur.mem);
+    q('.tr-mem').innerHTML=keys.length?keys.map(k=>'<div class="named'+(step>0&&JSON.stringify(cur.mem[k])!==JSON.stringify(prev.mem[k])?' changed':'')+'"><span class="nametag">'+esc(k)+'</span>'+show(cur.mem[k])+'</div>').join(''):'<span class="empty">아직 만든 변수가 없어요</span>';
+    q('.tr-out').textContent=cur.out;
+    q('.tr-note').textContent=step===0?'"다음 줄 실행"을 눌러 시작해요.':T.steps[step-1].note;
+    q('.pos').textContent=step+' / '+T.steps.length;
+    q('[data-a=prev]').disabled=q('[data-a=reset]').disabled=step===0;
+    q('[data-a=next]').disabled=step===T.steps.length;
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='next'&&step<T.steps.length)step++;else if(a==='prev'&&step>0)step--;else if(a==='reset')step=0;else return;render();});
+  render();
+  }
+  build(document.getElementById('tracer'),window.TRACE);
+  document.querySelectorAll('[data-trace]').forEach(el=>build(el,(window.TRACES||{})[el.dataset.trace]));
+})();
+</script>
+
+</body>
+</html>
