@@ -157,6 +157,13 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .stage .box.hide::after{content:"안 보임";position:absolute;top:48px;left:-8px;font-size:11px;color:#a33;white-space:nowrap}
 .bld .con{font-family:var(--font-mono);font-size:12.5px;background:#1b1f27;color:#e6e9ef;border-radius:10px;padding:8px 10px;min-height:56px;white-space:pre-wrap}
 .bld .con .e{color:#ff8a80}
+.term{display:inline;padding:0 6px;margin:0 1px;border-radius:6px;border:0;border-bottom:2px dashed var(--accent);background:var(--accent-soft);color:var(--accent);font:inherit;font-weight:700;cursor:pointer;line-height:inherit}
+.term::after{content:" ?";font-size:.8em}
+dialog.pop{width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);border:0;border-radius:16px;padding:0;background:var(--surface);color:var(--fg);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog.pop::backdrop{background:rgba(0,0,0,.45)}
+.pop-in{padding:18px 18px 20px;overflow-wrap:anywhere}
+.pop-in h3{margin:0 0 8px}
+.pop-x{float:right;margin:-4px -4px 0 8px}
 </style>
 
 <div class="wrap">
@@ -223,6 +230,7 @@ public class Player : MonoBehaviour       // MonoBehaviour → 붙일 수 있는
         transform.position = new Vector3(0, 2, 0);  // Transform은 바로 transform
     }
 }</pre>
+  <p class="note-small">처음 보는 말: <button type="button" class="term" data-pop="vec3">new Vector3(0, 2, 0)</button> <button type="button" class="term" data-pop="destroy">Destroy</button></p>
   </div>
   <div class="tablewrap"><table>
     <thead><tr><th>코드</th><th>뜻</th></tr></thead>
@@ -232,7 +240,7 @@ public class Player : MonoBehaviour       // MonoBehaviour → 붙일 수 있는
       <tr><td class="m">transform</td><td>내 Transform. 모든 오브젝트에 있어서 GetComponent 없이 바로 써요</td></tr>
       <tr><td class="m">gameObject</td><td>이 부품이 붙어 있는 오브젝트 자신</td></tr>
       <tr><td class="m">enabled = false</td><td>이 부품만 끄기 (Inspector 체크 해제와 같아요)</td></tr>
-      <tr><td class="m">Destroy(sr)</td><td>부품 떼어 내기. <code class="i">Destroy(gameObject)</code>는 오브젝트 통째로 삭제</td></tr>
+      <tr><td class="m">Destroy(sr)</td><td>부품 떼어 내기 (<button type="button" class="term" data-pop="destroy">Destroy</button>). <code class="i">Destroy(gameObject)</code>는 오브젝트 통째로 삭제</td></tr>
     </tbody></table></div>
 </section>
 
@@ -327,6 +335,20 @@ void Start()
   </div>
 </section>
 <footer>유니티 기초 학습 자료 · 컴포넌트 · 이전: printf와 Debug.Log · 다음: C와 C#의 배열 · 함수</footer>
+<dialog class="pop" id="pop-vec3" aria-labelledby="pop-vec3-t"><div class="pop-in">
+  <button type="button" class="pop-x" data-close>닫기 ✕</button>
+  <h3 id="pop-vec3-t">new Vector3(0, 2, 0)</h3>
+  <p><b>Vector3</b>는 숫자 3개(x, y, z)를 한 묶음으로 들고 다니는 자료형이에요. C에서 배운 구조체처럼 생각하면 돼요.</p>
+  <p><code class="i">new Vector3(0, 2, 0)</code>는 "x는 0, y는 2, z는 0인 묶음을 새로 만들어요"라는 뜻이에요. 이걸 <code class="i">transform.position</code>에 넣으면 오브젝트가 그 자리로 순간이동해요.</p>
+  <p class="note-small">2D 게임에서도 z가 있어요. 2D에선 보통 0으로 둬요. 자세한 건 <a href="u-transform.html">Transform과 Vector3</a>에서 배워요.</p>
+</div></dialog>
+<dialog class="pop" id="pop-destroy" aria-labelledby="pop-destroy-t"><div class="pop-in">
+  <button type="button" class="pop-x" data-close>닫기 ✕</button>
+  <h3 id="pop-destroy-t">Destroy</h3>
+  <p>괄호 안에 넣은 것을 <b>지워요</b>.</p>
+  <ul><li><code class="i">Destroy(sr)</code>: 부품 하나만 떼어 내요. 오브젝트는 남아요.</li><li><code class="i">Destroy(gameObject)</code>: 이 스크립트가 붙은 오브젝트를 통째로 지워요.</li><li><code class="i">Destroy(gameObject, 2f)</code>: 2초 뒤에 지워요.</li></ul>
+  <p class="note-small">바로 그 줄에서 사라지는 게 아니라 이번 프레임이 끝날 때 지워져요. 총알·적을 지울 때 많이 써요. 자세한 건 <a href="u-prefab.html">프리팹과 Instantiate · Destroy</a>에서 배워요.</p>
+</div></dialog>
 </div>
 <script>
 (function(){
@@ -404,5 +426,9 @@ void Start()
 })();
 </script>
 
+<script>
+document.querySelectorAll('[data-pop]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById('pop-'+b.dataset.pop);if(!d)return;if(d.showModal)d.showModal();else d.setAttribute('open','');}));
+document.querySelectorAll('dialog.pop').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close?d.close():d.removeAttribute('open');d.addEventListener('click',e=>{if(e.target===d)d.close();});});
+</script>
 </body>
 </html>
